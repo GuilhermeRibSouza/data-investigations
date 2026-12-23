@@ -10,6 +10,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 |---|---|---|
 | [01: O sumiço no armazém](casos/01-o-sumico-no-armazem/README.md) | SQL (SQLite) | Básico |
 | [02: O caixa que não fecha](casos/02-o-caixa-que-nao-fecha/README.md) | SQL (SQLite) | Iniciante |
+| [03: Os leitores fantasmas](casos/03-os-leitores-fantasmas/README.md) | SQL (SQLite) | Intermediário |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
