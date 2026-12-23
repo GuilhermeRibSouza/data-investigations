@@ -136,6 +136,27 @@ FROM vendas;
 
 A repetição acrescentou 5464 − 5044 = **R$ 420**.
 
+**E se o cliente tiver pagado duas vezes?** Vale descartar essa hipótese. Compare o valor de cada venda com a soma dos seus pagamentos:
+
+```sql
+SELECT v.id, v.valor, SUM(p.valor) AS pago, COUNT(DISTINCT p.forma) AS formas
+FROM vendas AS v
+JOIN pagamentos AS p ON p.venda_id = v.id
+GROUP BY v.id, v.valor
+HAVING COUNT(*) > 1
+ORDER BY v.id;
+```
+
+As três primeiras das 15 linhas:
+
+| id | valor | pago | formas |
+|---|---|---|---|
+| 30 | 36 | 36 | 2 |
+| 35 | 22 | 22 | 2 |
+| 38 | 38 | 38 | 2 |
+
+Nas 15 vendas, `pago` é igual a `valor`, e há sempre uma parte em Pix e outra em dinheiro. Ninguém foi cobrado em dobro: a repetição só existe na consulta do relatório.
+
 ## Missão 6: vendas sem pagamento
 
 ```sql
@@ -227,6 +248,8 @@ ORDER BY b.nome;
 
 O Pix bate em todas as barracas. A diferença está só no dinheiro, espalhada em valores pequenos, e em uma barraca sobrou. Isso combina com erros de troco, mas não prova que foram eles.
 
+No pastel, faltaram R$ 6. Igor assumiu a barraca às 20h, mas houve um único fechamento, no fim da festa. Por isso, os dados não dizem se a diferença surgiu no período de Duda ou no de Igor.
+
 ## Conclusão modelo
 
 > **De onde vêm os R$ 486:**
@@ -237,11 +260,11 @@ O Pix bate em todas as barracas. A diferença está só no dinheiro, espalhada e
 > | Vendas canceladas que entraram no total | R$ 48 | Alta |
 > | Diferença no dinheiro, talvez por erro de troco | R$ 18 | Baixa quanto à causa |
 >
-> **Evidências:** o relatório soma 15 linhas a mais do que as vendas existentes; 15 vendas têm dois pagamentos; as quatro vendas sem pagamento estão canceladas; o Pix confere em todas as barracas.
+> **Evidências:** o relatório soma 15 linhas a mais do que as vendas existentes; 15 vendas têm dois pagamentos, que somam exatamente o valor de cada uma; as quatro vendas sem pagamento estão canceladas; o Pix confere em todas as barracas.
 >
 > **Por que o pastel parecia suspeito:** nove das 15 vendas repetidas são de lá. Os pedidos eram maiores, e Duda contou que famílias juntavam Pix com dinheiro.
 >
-> **O que os dados não mostram:** a causa dos R$ 18 e qualquer venda que não tenha sido registrada. A bicicleta não aparece em nenhuma tabela e não é evidência de nada.
+> **O que os dados não mostram:** a causa dos R$ 18, em que turno do pastel surgiram os R$ 6 e qualquer venda que não tenha sido registrada. A bicicleta não aparece em nenhuma tabela e não é evidência de nada.
 >
 > **O que eu diria no grupo:** "O relatório tinha um erro de cálculo. A diferença real é de R$ 18, espalhada pelas barracas, e não aponta para ninguém."
 
