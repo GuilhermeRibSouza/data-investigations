@@ -151,6 +151,25 @@ ORDER BY dia;
 
 Neide costuma ir à sala no começo e no fim do turno. Na noite do caso houve uma visita extra, às 22:33.
 
+**Pista extra:** a rotina dela no Depósito também ajuda.
+
+```sql
+SELECT date(horario) AS dia, time(horario) AS entrada
+FROM acessos
+WHERE funcionario_id = 8
+  AND local = 'Depósito'
+  AND direcao = 'entrada'
+ORDER BY horario;
+```
+
+| dia | entrada |
+|---|---|
+| 2026-03-09 | 22:14 |
+| 2026-03-10 | 22:12 |
+| 2026-03-11 | 22:13 |
+
+Nas três noites anteriores, Neide entrou no Depósito por volta das 22:15. No dia 12 não há registro, mas a falha do leitor cobre justamente esse horário, e foi ela quem abriu o chamado da goteira às 22:18. É provável que estivesse lá, como de costume.
+
 ## Missão 9: o que estava embaixo da goteira?
 
 ```sql
@@ -166,7 +185,7 @@ Só a cafeteira. Lembre que `NULL` se compara com `IS NULL`, e não com `= NULL`
 
 > **O que provavelmente aconteceu:** não houve furto. Neide encontrou uma goteira sobre a P-07 e levou a caixa para a Sala de Manutenção, para que não molhasse. Como a caixa não tinha identificação, ela não sabia que era a cafeteira.
 >
-> **Evidências:** o chamado da goteira às 22:18; a visita fora da rotina à Sala de Manutenção às 22:33; a cafeteira como único item pendente nas prateleiras atingidas; o depoimento de Neide, que viu "caixa de papelão".
+> **Evidências:** o chamado da goteira às 22:18; o costume dela de entrar no Depósito por volta das 22:15; a visita fora da rotina à Sala de Manutenção às 22:33; a cafeteira como único item pendente nas prateleiras atingidas; o depoimento de Neide, que viu "caixa de papelão".
 >
 > **Confiança:** média para alta. As pistas se encaixam, mas são indiretas.
 >
