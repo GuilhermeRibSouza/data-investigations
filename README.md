@@ -15,12 +15,13 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [03: Os leitores fantasmas](casos/03-os-leitores-fantasmas/README.md) | SQL (SQLite) | Intermediário |
 | [04: O pão de queijo salgado](casos/04-o-pao-de-queijo-salgado/README.md) | SQL (SQLite) | Avançado |
 | [05: O sequestro do Comendador](casos/05-o-sequestro-do-comendador/README.md) | SQL (SQLite) | Difícil |
+| [06: O amigo secreto](casos/06-o-amigo-secreto/README.md) | Python | Básico |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
 ## Como funciona um caso
 
-1. Leia a história e baixe o banco de dados.
+1. Leia a história e baixe os dados.
 2. Resolva as missões. Cada uma tem dicas, se você travar.
 3. Escreva a sua conclusão, com as evidências e o grau de confiança.
 4. Compare com o gabarito comentado.
