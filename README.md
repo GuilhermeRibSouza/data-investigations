@@ -18,6 +18,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [06: O amigo secreto](casos/06-o-amigo-secreto/README.md) | Python | Básico |
 | [07: As gorjetas que encolheram](casos/07-as-gorjetas-que-encolheram/README.md) | Python (pandas) | Iniciante |
 | [08: A horta que bebia de madrugada](casos/08-a-horta-que-bebia-de-madrugada/README.md) | Python (pandas e matplotlib) | Intermediário |
+| [09: A torta de três nomes](casos/09-a-torta-de-tres-nomes/README.md) | Python (pandas e matplotlib) | Avançado |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
@@ -30,4 +31,4 @@ O curso está em construção, e novos casos serão publicados aqui.
 
 ---
 
-**In English:** all the cases are also available in English. [Start here](en/README.md).
+**In English:** Cases 01 to 08 are also available in English. [Start here](en/README.md).
