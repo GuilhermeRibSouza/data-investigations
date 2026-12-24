@@ -38,12 +38,12 @@ The library has a single copy of each book, and loans last 14 days.
 |---|---|---|
 | `readers` | The official registry | `id`, `name`, `birth_year`, `phone`, `address` |
 | `books` | The collection | `id`, `title` |
-| `notebook` | The old records, as they were written | `id`, `date` (`DD/MM/YYYY`), `type` (`checkout` or `return`), `book_id`, `reader`, `phone` |
+| `notebook` | The old records, as they were written | `id`, `date` (`MM/DD/YYYY`), `type` (`checkout` or `return`), `book_id`, `reader`, `phone` |
 | `system` | The new records | `id`, `date` (`YYYY-MM-DD`), `type`, `book_id`, `reader`, `phone` |
 | `outstanding` | The report of outstanding loans | `id`, `book_id`, `reader`, `checked_out` (`YYYY-MM-DD`) |
 | `statements` | What people said | `id`, `name`, `role`, `text` |
 
-In `notebook` and `system`, the person is identified by the name written at the desk, not by an `id`. In Brazil, dates are written with the day first.
+In `notebook` and `system`, the person is identified by the name written at the desk, not by an `id`. The notebook's dates have the month first: `03/16/2026` is March 16.
 
 ### How the report decides
 

@@ -116,40 +116,40 @@ The first `REPLACE` reduces the double space. The second fixes the inverted orde
 
 ## Step 4: fixing dates
 
-Texts are compared character by character, from left to right. In the `DD/MM/YYYY` format, that goes wrong. Let's ask whether March 5 comes before February 19 (`1` means true):
+Texts are compared character by character, from left to right. In the `MM/DD/YYYY` format, that goes wrong when the year changes. Let's ask whether December 25, 2025 comes before January 5, 2026 (`1` means true):
 
 ```sql
-SELECT '05/03/2026' < '19/02/2026' AS old_format,
-       '2026-03-05' < '2026-02-19' AS iso_format;
+SELECT '12/25/2025' < '01/05/2026' AS old_format,
+       '2025-12-25' < '2026-01-05' AS iso_format;
 ```
 
 | old_format | iso_format |
 |---|---|
-| 1 | 0 |
+| 0 | 1 |
 
-The old format answered yes, which is false. With the year first, the comparison works.
+The old format answered no, which is wrong. With the year first, the comparison works.
 
 `substr(text, start, length)` cuts out a piece. Counting starts at 1:
 
 ```sql
-SELECT substr('25/12/2025', 1, 2) AS day,
-       substr('25/12/2025', 4, 2) AS month,
-       substr('25/12/2025', 7, 4) AS year;
+SELECT substr('12/25/2025', 1, 2) AS month,
+       substr('12/25/2025', 4, 2) AS day,
+       substr('12/25/2025', 7, 4) AS year;
 ```
 
-| day | month | year |
+| month | day | year |
 |---|---|---|
-| 25 | 12 | 2025 |
+| 12 | 25 | 2025 |
 
-**Practice 3.** Use `substr` and `||` to turn `'25/12/2025'` into `2025-12-25`.
+**Practice 3.** Use `substr` and `||` to turn `'12/25/2025'` into `2025-12-25`.
 
 <details>
 <summary>Show answer</summary>
 
 ```sql
-SELECT substr('25/12/2025', 7, 4) || '-' ||
-       substr('25/12/2025', 4, 2) || '-' ||
-       substr('25/12/2025', 1, 2) AS date;
+SELECT substr('12/25/2025', 7, 4) || '-' ||
+       substr('12/25/2025', 1, 2) || '-' ||
+       substr('12/25/2025', 4, 2) AS date;
 ```
 
 | date |
@@ -160,6 +160,39 @@ SELECT substr('25/12/2025', 7, 4) || '-' ||
 **Now in the case:** do **Mission 4**. The comparison should find three different dates.
 
 > **Investigator's question:** why are only some of the dates wrong, and not all of them?
+
+<details>
+<summary>Open only after Mission 4: what if the day comes first?</summary>
+
+In much of the world, including Brazil, dates are written as `DD/MM/YYYY`. The pieces are the same, but the day and the month trade places:
+
+| Piece | In `MM/DD/YYYY` | In `DD/MM/YYYY` |
+|---|---|---|
+| Month | `substr(date, 1, 2)` | `substr(date, 4, 2)` |
+| Day | `substr(date, 4, 2)` | `substr(date, 1, 2)` |
+| Year | `substr(date, 7, 4)` | `substr(date, 7, 4)` |
+
+This is how December 25, 2025, written with the day first, becomes an ISO date and a month-first date:
+
+```sql
+SELECT substr('25/12/2025', 7, 4) || '-' ||
+       substr('25/12/2025', 4, 2) || '-' ||
+       substr('25/12/2025', 1, 2) AS iso_date,
+       substr('25/12/2025', 4, 2) || '/' ||
+       substr('25/12/2025', 1, 2) || '/' ||
+       substr('25/12/2025', 7, 4) AS month_first;
+```
+
+| iso_date | month_first |
+|---|---|
+| 2025-12-25 | 12/25/2025 |
+
+To go from month first to day first, use the same expression: it swaps the first two pieces.
+
+A date such as `03/04/2026` doesn't tell you which format it is in. Before converting, check the documentation or look for a value above 12: it can only be the day.
+
+You will need this in Case 05.
+</details>
 
 ## Step 5: stacking tables
 
@@ -390,7 +423,7 @@ LIMIT 3;
 
 ```sql
 WITH checkouts AS (
-    SELECT substr(date, 7, 4) || '-' || substr(date, 4, 2) AS month
+    SELECT substr(date, 7, 4) || '-' || substr(date, 1, 2) AS month
     FROM notebook
     WHERE type = 'checkout'
     UNION ALL
