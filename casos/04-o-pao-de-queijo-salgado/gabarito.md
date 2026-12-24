@@ -254,6 +254,35 @@ As oito massas batem. Repetindo a consulta com as outras versões dos horários:
 | Tablet inteiro com 47 minutos a menos | 1 (sábado, 7h05) |
 | Só os eventos 5 a 12 corrigidos | 0 |
 
+## Outro caminho: a prova sem relógio
+
+Dá para provar quem mexeu primeiro sem usar **nenhum** horário corrigido. O mesmo toque do alarme chega a todos os aparelhos no mesmo instante, e o contador mostra se cada alteração veio antes ou depois dele:
+
+```sql
+SELECT f.nome, a.quantidade AS sal,
+       MAX(CASE WHEN l.sequencia < a.sequencia THEN l.toque END) AS depois_do_toque,
+       MIN(CASE WHEN l.sequencia > a.sequencia THEN l.toque END) AS antes_do_toque
+FROM alteracoes AS a
+JOIN funcionarios AS f ON f.id = a.funcionario_id
+JOIN alarmes AS l ON l.aparelho_id = a.aparelho_id
+WHERE a.ingrediente = 'sal'
+  AND a.horario >= '2026-08-08 00:00'
+GROUP BY a.id, f.nome, a.quantidade
+ORDER BY depois_do_toque;
+```
+
+| nome | sal | depois_do_toque | antes_do_toque |
+|---|---|---|---|
+| Jonas Prado | 40 | 3 | 4 |
+| Mirtes Azevedo | 80 | 4 | 5 |
+| Lia Monteiro | 40 | 6 | 7 |
+
+Um `CASE` sem `ELSE` devolve `NULL`, que `MAX` e `MIN` ignoram.
+
+Jonas mexeu no sal **antes** do toque 4, e Mirtes, **depois** dele. A ordem está decidida, mesmo para quem nunca descobriu os 47 minutos. O que esse caminho não dá é a hora exata, só o intervalo.
+
+Ele depende de os contadores estarem completos. Vale conferir que nenhum número falta ou se repete, e é o que acontece nos quatro aparelhos.
+
 ## Missão 9: a linha do tempo
 
 ```sql
@@ -310,6 +339,15 @@ ORDER BY horario;
 | Nilo: faltou luz na sexta à noite | **Sem registro:** pode explicar o relógio do tablet, mas é só uma hipótese |
 | Cida: Jonas recebeu proposta da rival | **Não é evidência.** Ele não nega, e isso não diz nada sobre o sal |
 
+### Cuidado ao contar a história
+
+O ponto em aberto costuma escapar na hora de escrever. Compare:
+
+- ❌ "Mirtes dobrou o sal **sem saber** que ele já estava dobrado."
+- ✅ "Mirtes dobrou o sal de novo. **Não sabemos** se o aviso de Jonas chegou até ela."
+
+A primeira frase parece neutra, mas adota a versão de Mirtes e sugere que Jonas mentiu. Releia a sua conclusão e procure palavras como "sem saber", "esqueceu", "fingiu" ou "de propósito". Todas falam do que alguém pensou, e nenhuma tabela registra isso.
+
 ## Conclusão modelo
 
 > **O que aconteceu:** a receita foi dobrada para o concurso. Jonas mudou o sal de 20 para 40 g às 5h58. Às 6h18, Mirtes mudou de 40 para 80 g. A massa das 7h05 seguiu a receita e levou o dobro do sal necessário.
@@ -322,7 +360,7 @@ ORDER BY horario;
 >
 > **Confiança:** alta na ordem dos fatos e nas quantidades. Baixa quanto ao motivo do relógio errado.
 >
-> **O que os dados não mostram:** se Jonas avisou Mirtes, por que o tablet adiantou, e a intenção de cada um. O que existe é compatível com dois descuidos de boa-fé, e nada aponta para sabotagem.
+> **O que os dados não mostram:** se Jonas avisou Mirtes, por que o tablet adiantou, e a intenção de cada um. O que existe é compatível com uma falha de comunicação, e nenhum dado aponta para sabotagem.
 >
 > **O que mudar:** usar um único relógio para todos os registros, mostrar o valor anterior ao lado do novo e avisar quando alguém alterar algo que acabou de ser alterado.
 
@@ -337,5 +375,6 @@ Jonas recusou a proposta da rival. Quanto ao aviso, ele jura que deu, Mirtes jur
 - **O registro mais recente pode não ser o último fato.** O horário depende do relógio que o marcou.
 - **Contradição é pista.** Quando duas fontes confiáveis discordam, procure o que está entre elas.
 - **Meça o erro antes de corrigir.** Descubra o tamanho dele, onde começa e onde termina.
+- **Um evento em comum vale mais que um relógio.** O alarme ordenou os fatos sem depender da hora de ninguém.
 - **Corrigir demais também é errar.** Descontar 47 minutos de tudo criaria uma nova história falsa.
 - **Teste a correção em dados que você não usou para criá-la.** As oito massas da semana valem mais do que uma só.
