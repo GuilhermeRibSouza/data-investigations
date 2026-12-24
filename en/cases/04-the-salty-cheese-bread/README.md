@@ -26,7 +26,7 @@ The recipe is kept in a system, and anyone on the team can change it from the co
 SELECT * FROM employees;
 ```
 
-If five people show up, you are all set.
+If you get five rows, you are all set.
 
 The new commands are explained in [this case's lesson](lesson.md). If you already know them, this guide is all you need.
 

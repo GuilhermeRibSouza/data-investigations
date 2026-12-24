@@ -317,7 +317,7 @@ Vicente também mora no 5º andar e pesa cerca de 76 kg. Sozinho, com o chaveiro
 
 Os dados tornam essa versão improvável, mas não impossível.
 
-**E a Wanda?** Ela mora no mesmo andar e pesa cerca de 63 kg, quase o mesmo que Beatriz. O elevador, sozinho, não separa as duas. Quem separa é o caderno, que nunca entregou o 17 a Wanda. Por isso uma fonte só não basta.
+**E a Wanda?** Ela mora no mesmo andar e pesa cerca de 63 kg, quase o mesmo que Beatriz. O elevador, sozinho, não separa as duas. Quem separa é o caderno, que nunca entregou o 17 a Wanda. Além disso, o chaveiro dela, o 4, sobe às 23h17 de sábado e não aparece mais, e a própria Beatriz conta que subiu por volta da meia-noite e meia. Por isso uma fonte só não basta.
 
 ## Pergunta 3: onde ele está agora?
 

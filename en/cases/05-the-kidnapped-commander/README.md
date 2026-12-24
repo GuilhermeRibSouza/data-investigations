@@ -8,19 +8,19 @@
 
 ## The story
 
-Sunday, October 18, 2026. Commander Alcides, garden gnome and mascot of the Jabuticabeira Building, vanished during Dona Zulmira's 80th birthday party. In his place, only an empty pedestal was left. In the elevator, a note appeared:
+In the early hours of Sunday, October 18, 2026, Commander Alcides, garden gnome and mascot of the Jabuticabeira Building, vanished during Dona Zulmira's 80th birthday party, which had started on Saturday evening. In his place, only an empty pedestal was left. In the elevator, a note appeared:
 
 > *I have the Commander. I want 30 brigadeiros on the ground-floor stairs by 18:00. No beijinhos.*
 >
 > *The Kidnapper*
 
-The garden has only one way in, a gate that opens with an electronic key fob. Eunice, the building manager, pulled the night's report: **nobody went through the gate between midnight and one in the morning.** And yet, at ten past midnight, the Commander still appeared in a photo and, at 00:41, he was no longer there.
+The garden has only one way in, a gate that opens with an electronic key fob. Eunice, the building manager, pulled the night's report: **nobody went through the gate between midnight and one in the morning.** And yet a photo taken at 00:10 still shows the Commander, and by 00:41 he was gone.
 
-Eunice can't explain the gate, but she already has a culprit. Valdir, from 302, complained about the gnome at three residents' meetings, and the note was printed under his username. The next residents' meeting is set for 11:00.
+Eunice can't explain the gate, but she has already settled on a culprit. Valdir, from 302, complained about the gnome at three residents' meetings, and the note was printed under his username. The next residents' meeting is set for 11:00.
 
 **Your task:** find out what happened to the Commander before the meeting.
 
-> **Local vocabulary:** *brigadeiros* are chocolate fudge balls served at every Brazilian birthday party. *Beijinhos* are the coconut version.
+> **Local vocabulary:** *brigadeiros* are chocolate fudge balls served at every Brazilian birthday party. *Beijinhos* are the coconut version. *Dona* is a respectful title used before a woman's first name.
 
 ## Getting started
 
@@ -32,7 +32,7 @@ Eunice can't explain the gate, but she already has a culprit. Valdir, from 302, 
 SELECT * FROM people;
 ```
 
-If 20 people show up, you are all set.
+If you get 20 rows, you are all set.
 
 > Don't open `solution.md` or `generate_database.py` before you finish: both give away the ending.
 
@@ -43,17 +43,17 @@ The data runs from September 21, 2026 to October 18, 2026, at 10:00, when it was
 | Table | What it contains | Columns |
 |---|---|---|
 | `people` | Residents and the night doorman | `id`, `name`, `birth_year`, `apartment`, `role` |
-| `fob_notebook` | The key fob handovers, as they were written by hand | `id`, `date` (`DD/MM/YYYY`), `fob` (the number), `given_to`, `reason` |
+| `fob_notebook` | The key fob handovers, copied exactly from the handwritten notebook | `id`, `date` (`DD/MM/YYYY`), `fob` (the number), `given_to`, `reason` |
 | `access_log` | Records from the fob readers | `id`, `reader` (`entrance`, `garden`, `office` or `workshop`), `logged_at`, `fob`, `direction` (`in` or `out`) |
-| `elevator` | The elevator's trips | `id`, `logged_at`, `fob`, `origin`, `destination`, `weight_kg` (everything that was in the car) |
+| `elevator` | The elevator's trips | `id`, `logged_at`, `fob`, `origin`, `destination`, `weight_kg` (the total load in the elevator) |
 | `print_jobs` | What came out of the office printer | `id`, `logged_at`, `username`, `pages` |
 | `photos` | Photos from the party and the following morning | `id`, `taken_at`, `author_id`, `description` |
-| `property` | The building's belongings | `id`, `item`, `location`, `weight_kg`, `since` |
+| `inventory` | The building's belongings | `id`, `item`, `location`, `weight_kg`, `since` |
 | `statements` | What people said | `id`, `person_id`, `text` |
 
 How it works:
 
-- **Times** are in the format `YYYY-MM-DD HH:MM`. Photos use the phone's time, set over the internet.
+- **Times** are in the format `YYYY-MM-DD HH:MM`. Photos use the phone's clock, which is synced over the internet.
 - **Fobs** change hands. When one fails, the person returns it and gets another; the old one is repaired and goes back into circulation. Each handover is valid from the day written in the notebook until the same fob is given to someone else.
 - **For the `entrance` reader**, `in` means entering the building. For the others, it means entering the garden, the office or the workshop.
 - **In the elevator**, floors go from 1 to 6, `0` is the ground floor and `-1` is the basement, where the workshop is. The garden and the office are on the ground floor. The first digit of the apartment number is the floor. The elevator only runs with a fob, and the weight can vary by 1 kg either way.
@@ -68,7 +68,7 @@ Answer in any order you like:
 2. Who had the fob that was used to take him?
 3. Where is he probably now, at 10:00?
 4. Who probably printed the note? Is it the same person who took the Commander?
-5. What is there against Valdir, and what is left of it after your investigation?
+5. What is the evidence against Valdir, and how much of it still holds up?
 
 **The house rule:** no name goes to the meeting based on a single source. For each accusation, bring at least two independent pieces of evidence, meaning that a mistake in the first would not cause the same mistake in the second. Two queries on the same records count as one.
 

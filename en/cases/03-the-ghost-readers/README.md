@@ -24,7 +24,7 @@ The notebook was typed up by Otávio, a volunteer who collects old books. The jo
 SELECT * FROM outstanding;
 ```
 
-If 14 rows show up, you are all set.
+If you get 14 rows, you are all set.
 
 The new commands are explained in [this case's lesson](lesson.md). If you already know them, this guide is all you need.
 

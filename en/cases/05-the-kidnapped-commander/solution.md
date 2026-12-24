@@ -152,7 +152,7 @@ Neither mistake gives a warning, and both incriminate the same person.
 
 ### Who went up heavier?
 
-The Commander weighs 14 kg, according to `property`. The elevator records the weight of each trip, and a month of data shows each person's normal weight. The average uses only the trips before the party:
+The Commander weighs 14 kg, according to `inventory`. The elevator records the weight of each trip, and a month of data shows each person's normal weight. The average uses only the trips before the party:
 
 ```sql
 WITH handovers AS (
@@ -317,7 +317,7 @@ Vicente also lives on the 5th floor and weighs about 76 kg. On his own, with fob
 
 The data makes this version unlikely, but not impossible.
 
-**And Wanda?** She lives on the same floor and weighs about 63 kg, almost the same as Beatriz. The elevator alone can't tell the two apart. What does is the notebook, which never gave fob 17 to Wanda. That is why a single source isn't enough.
+**And Wanda?** She lives on the same floor and weighs about 63 kg, almost the same as Beatriz. The elevator alone can't tell the two apart. What does is the notebook, which never gave fob 17 to Wanda. Her own fob, number 4, goes up at 23:17 on Saturday and doesn't appear again, and Beatriz herself says she went up at around half past midnight. That is why a single source isn't enough.
 
 ## Question 3: where is he now?
 
@@ -479,7 +479,7 @@ No evidence links Valdir to the disappearance. Three of these points existed onl
 
 At 10:20, Eunice opened the workshop. On the workbench, drying, stood Commander Alcides: red hat freshly painted, rosy cheeks and, around his neck, a little sign saying "30 years".
 
-The clue was in `property`. He arrived in the garden on October 18, 1996. Beatriz wanted to return him as good as new on his anniversary, and the surprise was planned for the 11:00 meeting.
+The clue was in `inventory`. He arrived in the garden on October 18, 1996. Beatriz wanted to return him as good as new on his anniversary, and the surprise was planned for the 11:00 meeting.
 
 Théo confessed before the second question. When he saw the empty pedestal through the window, he thought it was a business opportunity. He apologized to Valdir, who spent half an hour pretending to be angry.
 

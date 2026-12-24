@@ -25,7 +25,7 @@ By 08:00, the hallway already has a suspect: Caio was seen leaving late at night
 SELECT * FROM employees;
 ```
 
-If 12 people show up, you are all set.
+If you get 12 rows, you are all set.
 
 > Don't open `solution.md` or `generate_database.py` before you finish: both give away the ending.
 

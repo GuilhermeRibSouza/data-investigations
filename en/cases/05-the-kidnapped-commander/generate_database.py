@@ -64,7 +64,7 @@ CREATE TABLE photos (
     author_id INTEGER NOT NULL REFERENCES people(id),
     description TEXT NOT NULL
 );
-CREATE TABLE property (
+CREATE TABLE inventory (
     id INTEGER PRIMARY KEY,
     item TEXT NOT NULL,
     location TEXT NOT NULL,
@@ -134,7 +134,7 @@ PHOTOS = [
     (f"{SUNDAY} 08:52", EUNICE, "Empty pedestal, close up"),
 ]
 
-PROPERTY = [
+INVENTORY = [
     ("Folding table", "party room", 9, "2015-03-02"),
     ("Speaker", "party room", 20, "2021-11-20"),
     ("Aluminum ladder", "workshop", 11, "2018-06-14"),
@@ -144,16 +144,16 @@ PROPERTY = [
 ]
 
 STATEMENTS = [
-    (EUNICE, "I pulled the gate report: nobody went through the garden between midnight and one "
+    (EUNICE, "I pulled the gate report: nobody went through the gate between midnight and one "
      "in the morning. And the note came out of our printer, under Valdir's username. To "
      "me, it's clear."),
     (VALDIR, "I complained about that gnome three times and I'd do it a fourth: he keeps staring "
-     "at me. But I never touched him. I was the last to leave the party, taking the "
-     "speaker home to store it. This morning I went for a walk at 7 and came back at 9."),
-    (JURANDIR, "I do my rounds every two hours, always at the same pace and along the same route: "
+     "at me. But I never touched him. I was the last to leave the party, and I took "
+     "the speaker home to store it. This morning I went for a walk at 7 and came back at 9."),
+    (JURANDIR, "I do my rounds every two hours, always the same pace, always the same route: "
      "entrance, garden, office and workshop. At midnight, the Commander was there. On "
      "the two o'clock round, it was drizzling and I didn't notice."),
-    (BEATRIZ, "I stayed at the party until half past midnight, more or less, and went up. I love "
+    (BEATRIZ, "I stayed at the party until about half past midnight, then went up. I love "
      "the Commander, everyone knows that. I'd rather not say anything else for now."),
     (THEO, "All I know is that when I woke up, I looked out of the window and the pedestal was "
      "empty."),
@@ -441,7 +441,7 @@ def main():
         insert(connection, "elevator", [(text(q), *r) for q, *r in sorted(building.trips)])
         insert(connection, "print_jobs", [(text(q), *r) for q, *r in sorted(building.prints)])
         insert(connection, "photos", [(h, ids[n], d) for h, n, d in PHOTOS])
-        insert(connection, "property", PROPERTY)
+        insert(connection, "inventory", INVENTORY)
         insert(connection, "statements", [(ids[n], t) for n, t in STATEMENTS])
         connection.commit()
     finally:

@@ -5,7 +5,7 @@ This case brings no new commands. What changes is that nobody will tell you whic
 ## How to investigate without a list of missions
 
 1. **Get to know the sources.** Look at a few rows of each table. What is a row? Who recorded it, a person or a machine?
-2. **Write small questions.** "Who did it?" is too big. "Who came through here during this interval?" can already become a query.
+2. **Write small questions.** "Who did it?" is too big. "Who came through here during this interval?" is small enough to turn into a query.
 3. **Write down what you are assuming.** Every query assumes something, such as "the clock is right" or "this name belongs to this person". Test each assumption.
 4. **Look for what contradicts your idea.** If it survives, it gets stronger.
 5. **Confirm it by another path.** Two queries on the same table can repeat the same mistake. Prefer different sources.
@@ -110,7 +110,7 @@ ORDER BY week;
 | 3 | 2026-10-06 15:18 | 9 |
 | 4 | 2026-10-12 18:28 | 9 |
 
-A week has 604,800 seconds. Dividing whole numbers drops the remainder.
+A week has 604,800 seconds. In SQLite, dividing one integer by another drops the remainder.
 </details>
 
 ## Before opening the solution

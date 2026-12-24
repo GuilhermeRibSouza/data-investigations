@@ -8,7 +8,7 @@
 
 ## A história
 
-Domingo, 18 de outubro de 2026. O Comendador Alcides, anão de jardim e mascote do Edifício Jabuticabeira, sumiu durante a festa de 80 anos de dona Zulmira. No lugar dele, ficou um pedestal vazio. No elevador, apareceu um bilhete:
+Na madrugada de domingo, 18 de outubro de 2026, o Comendador Alcides, anão de jardim e mascote do Edifício Jabuticabeira, sumiu durante a festa de 80 anos de dona Zulmira, que tinha começado no sábado à noite. No lugar dele, ficou um pedestal vazio. No elevador, apareceu um bilhete:
 
 > *Estou com o Comendador. Quero 30 brigadeiros na escada do térreo até as 18h. Nada de beijinho.*
 >

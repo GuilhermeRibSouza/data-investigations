@@ -32,7 +32,7 @@ The biggest gap is at the pastel stall, run by Duda, who left the party early an
 SELECT * FROM stalls;
 ```
 
-If five stalls show up, you are all set.
+If you get five rows, you are all set.
 
 The new commands are explained in [this case's lesson](lesson.md). If you already know them, this guide is all you need.
 
