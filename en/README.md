@@ -16,10 +16,11 @@ You don't need to know how to program. Open the first case and follow the instru
 | [04: The salty cheese bread](cases/04-the-salty-cheese-bread/README.md) | SQL (SQLite) | Advanced |
 | [05: The kidnapped Commander](cases/05-the-kidnapped-commander/README.md) | SQL (SQLite) | Hard |
 | [06: The Secret Santa](cases/06-the-secret-santa/README.md) | Python | Basic |
+| [07: The shrinking tips](cases/07-the-shrinking-tips/README.md) | Python (pandas) | Beginner |
 
 The course is under construction, and new cases will be published here.
 
-The stories take place in Brazil. Names and places stay in Portuguese, and local terms are explained in each case. Dates written with slashes have the month first up to the intermediate level. Harder cases may keep the Brazilian format, with the day first, and their guides say so.
+The stories take place in Brazil and in the United States. Brazilian names and places stay in Portuguese, and local terms are explained in each case. Dates written with slashes have the month first up to the intermediate level. Harder cases may keep the Brazilian format, with the day first, and their guides say so.
 
 ## How a case works
 
