@@ -1,0 +1,28 @@
+# Data Investigations
+
+A free, self-paced course that teaches SQL, Python and Power BI (or Tableau) through fictional investigations and, later, real business problems. Here you learn to investigate, to question what the data doesn't show and to support decisions.
+
+*[Leia em português](../README.md)*
+
+## Start here
+
+You don't need to know how to program. Open the first case and follow the instructions:
+
+| Case | Tool | Level |
+|---|---|---|
+| [01: The warehouse disappearance](cases/01-the-warehouse-disappearance/README.md) | SQL (SQLite) | Basic |
+| [02: The till that won't balance](cases/02-the-till-that-wont-balance/README.md) | SQL (SQLite) | Beginner |
+| [03: The ghost readers](cases/03-the-ghost-readers/README.md) | SQL (SQLite) | Intermediate |
+| [04: The salty cheese bread](cases/04-the-salty-cheese-bread/README.md) | SQL (SQLite) | Advanced |
+| [05: The kidnapped Commander](cases/05-the-kidnapped-commander/README.md) | SQL (SQLite) | Hard |
+
+The course is under construction, and new cases will be published here.
+
+The stories take place in Brazil. Names and places stay in Portuguese, and local terms are explained in each case.
+
+## How a case works
+
+1. Read the story and download the database.
+2. Solve the missions. In most cases, there are hints if you get stuck.
+3. Write your conclusion, with the evidence and your level of confidence.
+4. Compare it with the annotated solution.
