@@ -12,6 +12,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [02: O caixa que não fecha](casos/02-o-caixa-que-nao-fecha/README.md) | SQL (SQLite) | Iniciante |
 | [03: Os leitores fantasmas](casos/03-os-leitores-fantasmas/README.md) | SQL (SQLite) | Intermediário |
 | [04: O pão de queijo salgado](casos/04-o-pao-de-queijo-salgado/README.md) | SQL (SQLite) | Avançado |
+| [05: O sequestro do Comendador](casos/05-o-sequestro-do-comendador/README.md) | SQL (SQLite) | Difícil |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
