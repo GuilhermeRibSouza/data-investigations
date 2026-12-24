@@ -1,0 +1,13 @@
+codigo_jogo,nome_jogo,tamanho_pecas
+J01,Castelos de Bolso,pequenas
+J02,Corrida dos Dados,pequenas
+J03,Fazenda em Miniatura,pequenas
+J04,Ilhas e Navios,pequenas
+J05,Damas,médias
+J06,Dominó,médias
+J07,Trilha,médias
+J08,Xadrez,médias
+J09,Cartas Gigantes,grandes
+J10,Letras de Madeira,grandes
+J11,Quebra-Cabeça da Cidade,grandes
+J12,Torre de Blocos,grandes
