@@ -1,0 +1,41 @@
+pessoa,nome,idade,bairro,ocupacao
+P01,Alice Moura,34,Centro,dentista
+P02,Benedito Reis,66,Praia,pescador
+P03,Carla Nunes,41,Vila Nova,costureira
+P04,Celso Braga,52,Coqueiral,pedreiro
+P05,Cida Rocha,58,Morro do Farol,feirante
+P06,Diego Matos,27,Praia,surfista
+P07,Nair Lopes,78,Morro do Farol,cozinheira de marmitas
+P08,Edite Campos,63,Centro,professora aposentada
+P09,Fábio Leal,38,Centro,bancário
+P10,Gilda Torres,49,Vila Nova,enfermeira
+P11,Hélio Prado,71,Coqueiral,músico
+P12,Regina Alves,36,Centro,professora de academia
+P13,Iara Pinto,30,Praia,bióloga
+P14,Jairo Melo,45,Vila Nova,motorista
+P15,Davi Castro,24,Coqueiral,corredor
+P16,Juliana Dias,33,Centro,arquiteta
+P17,Kátia Ramos,55,Morro do Farol,cabeleireira
+P18,Lauro Vieira,60,Praia,garçom
+P19,Leila Costa,43,Coqueiral,jornalista
+P20,Márcio Luz,39,Vila Nova,eletricista
+P21,Marta Freitas,68,Centro,florista
+P22,Nelson Barros,57,Praia,barqueiro
+P23,Evaldo Pires,61,Centro,relojoeiro
+P24,Neide Cunha,46,Morro do Farol,padeira
+P25,Otto Farias,29,Vila Nova,programador
+P26,Paula Rios,37,Coqueiral,veterinária
+P27,Raul Teles,64,Praia,vigia
+P28,Rita Gomes,50,Centro,contadora
+P29,Sandra Melo,42,Vila Nova,fotógrafa
+P30,Sérgio Paiva,59,Morro do Farol,carteiro
+P31,Bruna Lins,26,Praia,triatleta
+P32,Tânia Porto,47,Coqueiral,advogada
+P33,Tomé Araújo,73,Morro do Farol,marceneiro
+P34,Vera Duarte,53,Centro,bibliotecária
+P35,Vitor Sales,31,Vila Nova,mecânico
+P36,Wanda Peixoto,69,Praia,doceira
+P37,Yara Brito,28,Coqueiral,estudante
+P38,Zeca Fontes,56,Morro do Farol,jardineiro
+P39,Zilda Matias,75,Vila Nova,tricoteira
+P40,Ângela Serra,40,Praia,guia de turismo

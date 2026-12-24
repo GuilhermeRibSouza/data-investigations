@@ -23,6 +23,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [11: Os picolés de uva](casos/11-os-picoles-de-uva/README.md) | Power BI ou Tableau | Básico |
 | [12: As peças que faltam](casos/12-as-pecas-que-faltam/README.md) | Power BI ou Tableau | Iniciante |
 | [13: As meias sem par](casos/13-as-meias-sem-par/README.md) | Power BI ou Tableau | Intermediário |
+| [14: Os passos impossíveis](casos/14-os-passos-impossiveis/README.md) | Power BI ou Tableau | Avançado |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
