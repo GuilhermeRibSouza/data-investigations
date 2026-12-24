@@ -21,6 +21,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [09: A torta de três nomes](casos/09-a-torta-de-tres-nomes/README.md) | Python (pandas e matplotlib) | Avançado |
 | [10: O fantasma do Teatro Aurora](casos/10-o-fantasma-do-teatro-aurora/README.md) | Python (pandas e matplotlib) | Difícil |
 | [11: Os picolés de uva](casos/11-os-picoles-de-uva/README.md) | Power BI ou Tableau | Básico |
+| [12: As peças que faltam](casos/12-as-pecas-que-faltam/README.md) | Power BI ou Tableau | Iniciante |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
