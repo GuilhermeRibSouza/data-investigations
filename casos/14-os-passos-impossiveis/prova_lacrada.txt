@@ -1,0 +1,13 @@
+RELOJOARIA PIRES
+Ficha de conserto 0312
+
+Peça: relógio de parede, com pêndulo
+Cliente: Hotel Farol
+Entrada: 14 de abril de 2027
+Defeito: atrasava. Regulado para 120 batidas por minuto.
+Devolvido ao cliente: 11 de maio, de manhã cedo
+Voltou para a oficina: 13 de maio, no fim do dia
+
+Observação, com a letra da recepcionista do hotel:
+"O tique-taque está certinho, obrigada. Só trouxemos de volta porque ficou um
+aparelhinho amarrado no pêndulo. É do senhor? Ele não para de contar."
