@@ -106,27 +106,29 @@ ANDAR = {p[0]: p[2] // 100 for p in PESSOAS if p[2]}
 
 JURANDIR, EUNICE, HUGO, RAQUEL, CIRO, VALDIR, BEATRIZ, THEO = (p[0] for p in PESSOAS[:8])
 ZULMIRA, OLGA, INGRID = "Zulmira Teles", "Olga Teles", "Ingrid Sales"
+MURILO = "Murilo Dantas"
 
 RECADASTRO = "recadastramento"
+GAVETA = [4, 5, 7, 10, 13, 16, 22, 25, 29, 31]
+TROCAS_COMUNS = 48
+# Trocas da história. O 17 passa por três pessoas antes da festa.
 TROCAS = [
-    (date(2026, 10, 2), 30, VALDIR, "troca: o 17 falhava"),
-    (date(2026, 10, 3), 17, BEATRIZ, "perda do 12"),
-    (date(2026, 10, 8), 31, CIRO, "troca: o 9 estava riscado"),
-    (date(2026, 10, 10), 9, RAQUEL, "perda do 14"),
+    (date(2026, 9, 25), 30, VALDIR, "o 17 falhava"),
+    (date(2026, 9, 26), 17, MURILO, "o 11 falhava"),
+    (date(2026, 10, 2), 32, MURILO, "o 17 falhava"),
+    (date(2026, 10, 3), 17, BEATRIZ, "o 12 falhava"),
 ]
-# Como cada entrega foi escrita no caderno, quando não foi com o nome certinho.
-GRAFIAS = {
-    (17, BEATRIZ): "Moura, Beatriz", (30, VALDIR): "Rocha, Valdir",
-    (31, CIRO): " Ciro Fontes", (9, RAQUEL): "RAQUEL NUNES",
-    (12, BEATRIZ): "beatriz moura", (8, HUGO): "HUGO BASTOS",
-    (24, "Wanda Freire"): "Wanda  Freire", (18, "Renan Coelho"): "RENAN COELHO ",
-}
+# Estas pessoas só trocam de chaveiro nas datas acima.
+FORA_DO_SORTEIO = {JURANDIR, VALDIR, MURILO, BEATRIZ}
+# Como cada entrega da história foi escrita no caderno.
+GRAFIAS = {(17, BEATRIZ): "Moura, Beatriz", (30, VALDIR): "Rocha, Valdir",
+           (17, MURILO): "MURILO DANTAS", (12, BEATRIZ): "beatriz moura"}
 
 FOTOS = [
     (f"{FESTA} 20:15", OLGA, "Mesa de doces no salão"),
     (f"{FESTA} 21:32", INGRID, "Selfie no jardim, com o Comendador"),
     (f"{FESTA} 22:47", OLGA, "Dona Zulmira dançando no salão"),
-    (f"{FESTA} 23:20", RAQUEL, "Turma no jardim, com o Comendador de chapéu de festa"),
+    (f"{FESTA} 23:20", RAQUEL, "Só eu e o Comendador no jardim, ele de chapéu de festa"),
     (f"{DOMINGO} 00:10", HUGO, "Luzinhas da festa no jardim, com o Comendador ao fundo"),
     (f"{DOMINGO} 00:41", OLGA, "Flores do jardim à noite, com um pedestal vazio no canto"),
     (f"{DOMINGO} 08:52", EUNICE, "Pedestal vazio, de perto"),
@@ -145,19 +147,19 @@ DEPOIMENTOS = [
     (EUNICE, "Tirei o relatório do portão: ninguém passou pelo jardim entre meia-noite e uma da "
              "manhã. E o bilhete saiu da nossa impressora, no usuário do Valdir. Para mim, está claro."),
     (VALDIR, "Reclamei desse anão três vezes e reclamaria a quarta: ele fica me olhando. Mas não "
-             "encostei nele. Saí da festa por último, levando a caixa de som para consertar. "
+             "encostei nele. Saí da festa por último, levando a caixa de som para guardar em casa. "
              "Hoje cedo, fui caminhar às 7h e voltei às 9h."),
     (JURANDIR, "Faço a ronda de duas em duas horas, sempre no mesmo passo e no mesmo caminho: "
                "portaria, jardim, escritório e oficina. À meia-noite, o Comendador estava lá. "
                "Na das duas, chovia fino e não reparei."),
     (BEATRIZ, "Fiquei na festa até meia-noite e meia, mais ou menos, e subi. Eu adoro o "
               "Comendador, todo mundo sabe. Não quero falar mais nada por enquanto."),
-    (THEO, "Não sei de nada. Nem cheguei perto do escritório hoje. Mas, se fosse eu, também "
-           "pediria brigadeiro."),
+    (THEO, "Só sei que, quando acordei, olhei pela janela e o pedestal "
+           "estava vazio."),
     (ZULMIRA, "Achei o bilhete no elevador às 8h40, quando descia para buscar o jornal. Era uma "
               "folha só. Estragaram o fim da minha festa!"),
-    (HUGO, "Desci à oficina hoje de manhã atrás de uma chave de fenda. Estava com cheiro de "
-           "tinta. Peguei a chave e saí."),
+    (HUGO, "Desci à oficina hoje de manhã atrás de uma chave de fenda. Tinha alguma coisa "
+           "coberta com um pano na bancada. Peguei a chave e saí."),
     (RAQUEL, "Subi com um prato de bolo e duas garrafas de suco. Isso é crime?"),
 ]
 
@@ -166,23 +168,49 @@ def momento(dia, hora, minuto=0):
     return datetime(dia.year, dia.month, dia.day, hora, minuto)
 
 
-def entregas():
-    """Todas as entregas de chaveiro, em ordem."""
-    primeiras = [(date(2026, 8, 28 + i % 2), p[5], p[0], RECADASTRO)
-                 for i, p in enumerate(PESSOAS) if p[0] != VALDIR]
-    primeiras.append((date(2026, 8, 28), 17, VALDIR, RECADASTRO))
-    return sorted(primeiras) + TROCAS
+def escrever(nome, sorteio):
+    """Imita as variações de quem anota à mão."""
+    formas = [nome, nome, nome.lower(), f" {nome}", f"{nome} ", nome.replace(" ", "  ")]
+    if nome.isascii():  # O LOWER do SQLite não converte maiúsculas acentuadas.
+        formas.append(nome.upper())
+    return sorteio.choice(formas)
+
+
+def entregas(sorteio):
+    """Todas as entregas de chaveiro, em ordem: data, chaveiro, nome, como foi escrito, motivo.
+
+    Quem recebe um chaveiro devolve o anterior, que só volta a circular em outro dia.
+    """
+    lista = [(date(2026, 8, 28 + (i % 2 if p[0] != VALDIR else 0)), p[5], p[0], RECADASTRO)
+             for i, p in enumerate(PESSOAS)]
+    atual = {p[0]: p[5] for p in PESSOAS}
+    livres = {chaveiro: date(2026, 8, 28) for chaveiro in GAVETA}
+    participantes = [nome for nome in atual if nome not in FORA_DO_SORTEIO]
+    dias = sorted(INICIO + timedelta(days=sorteio.randint(1, 25)) for _ in range(TROCAS_COMUNS))
+    trocaram = set()
+    for dia in dias:
+        nome = sorteio.choice([n for n in participantes if (n, dia) not in trocaram])
+        chaveiro = sorteio.choice([c for c, desde in livres.items() if desde < dia])
+        del livres[chaveiro]
+        livres[atual[nome]] = dia
+        lista.append((dia, chaveiro, nome, f"o {atual[nome]} falhava"))
+        atual[nome] = chaveiro
+        trocaram.add((nome, dia))
+    return [(dia, chaveiro, nome,
+             GRAFIAS.get((chaveiro, nome)) or (nome if nome == VALDIR else escrever(nome, sorteio)),
+             motivo)
+            for dia, chaveiro, nome, motivo in sorted(lista + TROCAS, key=lambda e: e[:2])]
 
 
 class Predio:
     """Guarda os eventos com a hora real."""
 
-    def __init__(self):
+    def __init__(self, sorteio):
         self.acessos, self.viagens, self.impressoes = [], [], []
-        self.entregas = entregas()
+        self.entregas = entregas(sorteio)
 
     def chaveiro(self, nome, quando):
-        return [c for dia, c, dono, _ in self.entregas
+        return [c for dia, c, dono, *_ in self.entregas
                 if dono == nome and dia <= quando.date()][-1]
 
     def passar(self, leitor, nome, entrada, saida):
@@ -226,7 +254,7 @@ def gerar_rotina(predio, sorteio):
             desce = momento(dia, 7) + minutos(sorteio.randint(0, 150))
             companhia = sorteio.randint(48, 80) if acompanhado else 0
             predio.viajar(nome, desce, andar, TERREO, sorteio.randint(-1, 1) + companhia)
-            predio.portaria(nome, desce + minutos(2), "saida")
+            predio.portaria(nome, desce + minutos(sorteio.randint(1, 5)), "saida")
             voltas.append((momento(dia, 15) + minutos(sorteio.randint(0, 210)), nome))
         for volta, nome in sorted(voltas):
             predio.portaria(nome, volta, "entrada")
@@ -244,7 +272,7 @@ def gerar_rotina(predio, sorteio):
                 escritorio_livre = agora + minutos(demora + 1)
                 agora = escritorio_livre
             compras = sorteio.randint(2, 6) if sorteio.random() < 0.15 else 0
-            predio.viajar(nome, agora + minutos(1), TERREO, ANDAR[nome],
+            predio.viajar(nome, agora + minutos(sorteio.randint(0, 5)), TERREO, ANDAR[nome],
                           sorteio.randint(-1, 1) + compras)
             if sorteio.random() < 0.06:
                 desce = momento(dia, 19, 10) + minutos(sorteio.randint(0, 20))
@@ -279,23 +307,23 @@ def gerar_noite_do_sumico(predio):
     """O que aconteceu de verdade no domingo, minuto a minuto."""
     h = lambda hora, minuto: momento(DOMINGO, hora, minuto)
     predio.passar("jardim", HUGO, h(0, 7), h(0, 16))
-    predio.viajar(HUGO, h(0, 18), TERREO, 2, 1)
+    predio.viajar(HUGO, h(0, 19), TERREO, 2, 1)
     predio.passar("jardim", RAQUEL, h(0, 12), h(0, 21))
-    predio.viajar(RAQUEL, h(0, 23), TERREO, 1, 5)
+    predio.viajar(RAQUEL, h(0, 26), TERREO, 1, 5)
 
     # Beatriz leva o Comendador para casa e, cedo, para a oficina.
     predio.passar("jardim", BEATRIZ, h(0, 24), h(0, 33))
-    predio.viajar(BEATRIZ, h(0, 35), TERREO, 5, PESO_DO_ANAO)
-    predio.viajar(BEATRIZ, h(6, 20), 5, SUBSOLO, PESO_DO_ANAO)
-    predio.passar("oficina", BEATRIZ, h(6, 22), h(7, 10))
-    predio.viajar(BEATRIZ, h(7, 12), SUBSOLO, 5)
+    predio.viajar(BEATRIZ, h(0, 37), TERREO, 5, PESO_DO_ANAO - 1)
+    predio.viajar(BEATRIZ, h(6, 20), 5, SUBSOLO, PESO_DO_ANAO + 1)
+    predio.passar("oficina", BEATRIZ, h(6, 23), h(7, 10))
+    predio.viajar(BEATRIZ, h(7, 14), SUBSOLO, 5, 1)
 
     predio.passar("jardim", OLGA, h(0, 37), h(0, 52))
-    predio.viajar(OLGA, h(0, 54), TERREO, 6)
+    predio.viajar(OLGA, h(0, 53), TERREO, 6, -1)
 
     # Valdir sobe com a caixa de som, logo depois da saída de 1h33 que o leitor marcou.
     predio.viajar(VALDIR, h(1, 36), TERREO, 3, 20)
-    predio.viajar(VALDIR, h(7, 0), 3, TERREO)
+    predio.viajar(VALDIR, h(6, 59), 3, TERREO, 1)
     predio.portaria(VALDIR, h(7, 2), "saida")
     predio.portaria(VALDIR, h(9, 5), "entrada")
     predio.viajar(VALDIR, h(9, 7), TERREO, 3)
@@ -309,13 +337,13 @@ def gerar_noite_do_sumico(predio):
     predio.viajar(THEO, h(8, 2), 4, TERREO)
     predio.passar("escritório", THEO, h(8, 5), h(8, 16))
     predio.impressoes.append((h(8, 11), "valdir rocha", 1))
-    predio.viajar(THEO, h(8, 18), TERREO, 4)
+    predio.viajar(THEO, h(8, 20), TERREO, 4, 1)
 
     predio.viajar(ZULMIRA, h(8, 40), 6, TERREO)
     predio.viajar(ZULMIRA, h(8, 44), TERREO, 6)
     predio.viajar(HUGO, h(8, 46), 2, SUBSOLO)
     predio.passar("oficina", HUGO, h(8, 48), h(8, 57))
-    predio.viajar(HUGO, h(8, 59), SUBSOLO, 2, 1)
+    predio.viajar(HUGO, h(9, 1), SUBSOLO, 2, 1)
     predio.viajar(EUNICE, h(8, 48), 2, TERREO)
     predio.passar("jardim", EUNICE, h(8, 50), h(8, 54))
     predio.passar("escritório", EUNICE, h(9, 15), h(9, 30))
@@ -331,7 +359,7 @@ def hora_marcada(leitor, quando):
 def conferir(predio):
     """Garante que o caso tem uma única solução e que as pistas falsas funcionam."""
     def dono(chaveiro, quando):
-        return [n for d, c, n, _ in predio.entregas
+        return [n for d, c, n, *_ in predio.entregas
                 if c == chaveiro and d <= quando.date()][-1]
 
     def exigir(condicao, mensagem):
@@ -343,6 +371,15 @@ def conferir(predio):
     exigir(not [m for m in marcados if f"{DOMINGO} 00:00" <= m < f"{DOMINGO} 01:00"],
            "O leitor do jardim mostra alguém entre 0h e 1h.")
 
+    # O período de posse calculado pelo caderno sempre leva ao morador do andar certo.
+    for quando, chaveiro, origem, destino, _ in predio.viagens:
+        exigir(ANDAR[dono(chaveiro, quando)] == max(origem, destino),
+               f"O dono do {chaveiro} em {quando} não mora no andar da viagem.")
+
+    # Ordenadas como texto, as datas do 17 apontam para Valdir.
+    exigir(max((d.strftime("%d/%m/%Y"), n) for d, c, n, *_ in predio.entregas
+               if c == 17)[1] == VALDIR, "A pista falsa do 17 deixou de funcionar.")
+
     # Só Beatriz viaja com o peso do anão a mais, na noite e na manhã.
     noite = momento(FESTA, 20)
     pesos = {}
@@ -352,7 +389,7 @@ def conferir(predio):
     suspeitas = [(dono(c, q), q.strftime("%H:%M")) for q, c, _, _, p in sorted(predio.viagens)
                  if q >= noite
                  and abs(p - sum(pesos[dono(c, q)]) / len(pesos[dono(c, q)]) - PESO_DO_ANAO) <= 3]
-    exigir(suspeitas == [(BEATRIZ, "00:35"), (BEATRIZ, "06:20")],
+    exigir(suspeitas == [(BEATRIZ, "00:37"), (BEATRIZ, "06:20")],
            f"Viagens com o peso do anão: {suspeitas}")
 
     # Toda impressão, menos a do bilhete, bate com quem estava no escritório.
@@ -377,7 +414,7 @@ def inserir(conexao, tabela, linhas):
 
 def main():
     sorteio = random.Random(5)
-    predio = Predio()
+    predio = Predio(sorteio)
     gerar_rondas(predio)
     gerar_rotina(predio, sorteio)
     gerar_festa(predio, sorteio)
@@ -386,8 +423,8 @@ def main():
 
     ids = {p[0]: i for i, p in enumerate(PESSOAS, 1)}
     texto = lambda quando: quando.strftime("%Y-%m-%d %H:%M")
-    caderno = [(dia.strftime("%d/%m/%Y"), chaveiro, GRAFIAS.get((chaveiro, nome), nome), motivo)
-               for dia, chaveiro, nome, motivo in predio.entregas]
+    caderno = [(dia.strftime("%d/%m/%Y"), chaveiro, escrito, motivo)
+               for dia, chaveiro, _, escrito, motivo in predio.entregas]
     acessos = sorted(((leitor, hora_marcada(leitor, quando), chaveiro, direcao)
                       for leitor, quando, chaveiro, direcao in predio.acessos),
                      key=lambda a: (a[1], a[0], a[2]))

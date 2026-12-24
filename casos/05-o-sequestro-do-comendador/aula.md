@@ -51,14 +51,14 @@ ORDER BY destino;
 
 | destino | viagens |
 |---|---|
-| -1 | 29 |
-| 0 | 454 |
-| 1 | 76 |
-| 2 | 84 |
-| 3 | 76 |
-| 4 | 100 |
-| 5 | 69 |
-| 6 | 77 |
+| -1 | 27 |
+| 0 | 455 |
+| 1 | 74 |
+| 2 | 70 |
+| 3 | 74 |
+| 4 | 108 |
+| 5 | 75 |
+| 6 | 80 |
 </details>
 
 **2.** Em que dias houve mais de três impressões?
@@ -76,9 +76,9 @@ ORDER BY dia;
 
 | dia | impressoes |
 |---|---|
-| 2026-09-30 | 5 |
-| 2026-10-13 | 4 |
-| 2026-10-14 | 4 |
+| 2026-09-30 | 4 |
+| 2026-10-01 | 5 |
+| 2026-10-06 | 4 |
 </details>
 
 **3.** Qual foi a maior impressão de cada semana? Conte as semanas a partir de 21/09/2026 e, no empate, fique com a mais antiga.
@@ -105,10 +105,10 @@ ORDER BY semana;
 
 | semana | horario | paginas |
 |---|---|---|
-| 1 | 2026-09-23 15:13 | 9 |
-| 2 | 2026-09-30 17:37 | 9 |
-| 3 | 2026-10-11 16:37 | 8 |
-| 4 | 2026-10-14 15:41 | 9 |
+| 1 | 2026-09-22 15:21 | 9 |
+| 2 | 2026-09-30 16:22 | 9 |
+| 3 | 2026-10-06 15:18 | 9 |
+| 4 | 2026-10-12 18:28 | 9 |
 
 Uma semana tem 604.800 segundos. A divisão entre números inteiros descarta o resto.
 </details>
@@ -116,7 +116,7 @@ Uma semana tem 604.800 segundos. A divisão entre números inteiros descarta o r
 ## Antes de abrir o gabarito
 
 - [ ] você respondeu às cinco perguntas de Eunice;
-- [ ] você testou os relógios e os nomes antes de confiar neles;
+- [ ] você testou o que estava supondo;
 - [ ] cada acusação tem pelo menos duas evidências independentes;
 - [ ] você procurou outra explicação para cada evidência;
 - [ ] você separou o que os dados mostram do que você imagina;

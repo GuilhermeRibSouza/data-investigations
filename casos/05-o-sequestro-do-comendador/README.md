@@ -51,10 +51,11 @@ Os dados vão de 21/09/2026 a 18/10/2026, às 10h, quando foram extraídos.
 
 Como funciona:
 
-- **Horários** estão no formato `AAAA-MM-DD HH:MM`. Cada leitor de chaveiro tem o próprio relógio. As fotos usam a hora do celular, acertada pela internet.
-- **Chaveiros** podem mudar de mão. Cada entrega vale a partir do dia anotado no caderno, até que o mesmo chaveiro seja entregue a outra pessoa.
+- **Horários** estão no formato `AAAA-MM-DD HH:MM`. As fotos usam a hora do celular, acertada pela internet.
+- **Chaveiros** mudam de mão. Quando um falha, a pessoa o devolve e recebe outro; o antigo é consertado e volta a circular. Cada entrega vale a partir do dia anotado no caderno, até que o mesmo chaveiro seja entregue a outra pessoa.
 - **No `leitor` da portaria**, `entrada` é entrar no prédio. Nos outros, é entrar no jardim, no escritório ou na oficina.
 - **No elevador**, os andares vão de 1 a 6, `0` é o térreo e `-1` é o subsolo, onde fica a oficina. O jardim e o escritório ficam no térreo. O primeiro número do apartamento é o andar. O elevador só anda com um chaveiro, e o peso pode variar 1 kg para mais ou para menos.
+- **A escada** vai do subsolo ao 6º andar e não tem leitor.
 - **Na impressora**, cada pessoa digita o próprio nome de usuário. Não há senha.
 
 ## O que Eunice precisa saber
@@ -67,7 +68,7 @@ Responda na ordem que quiser:
 4. Quem provavelmente imprimiu o bilhete? É a mesma pessoa que levou o Comendador?
 5. O que há contra Valdir, e o que resta depois da sua investigação?
 
-**A regra da casa:** nenhum nome vai para a reunião com base em uma única fonte. Para cada acusação, traga pelo menos duas evidências que não dependam uma da outra.
+**A regra da casa:** nenhum nome vai para a reunião com base em uma única fonte. Para cada acusação, traga pelo menos duas evidências independentes, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Duas consultas sobre os mesmos registros contam como uma só.
 
 ## Sua conclusão
 
