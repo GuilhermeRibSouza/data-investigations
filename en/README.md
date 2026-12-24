@@ -17,6 +17,7 @@ You don't need to know how to program. Open the first case and follow the instru
 | [05: The kidnapped Commander](cases/05-the-kidnapped-commander/README.md) | SQL (SQLite) | Hard |
 | [06: The Secret Santa](cases/06-the-secret-santa/README.md) | Python | Basic |
 | [07: The shrinking tips](cases/07-the-shrinking-tips/README.md) | Python (pandas) | Beginner |
+| [08: The garden that drank before dawn](cases/08-the-garden-that-drank-before-dawn/README.md) | Python (pandas and matplotlib) | Intermediate |
 
 The course is under construction, and new cases will be published here.
 

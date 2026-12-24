@@ -486,7 +486,7 @@ O portão continua aberto.
 - **Um aumento pode ter mais de uma causa.** Dois degraus no gráfico pediam duas explicações.
 - **Um total esconde o ritmo.** A conta do mês dizia "dobrou". Foi a hora do dia que mostrou o que tinha acontecido.
 - **Olhe para o que deveria ser zero.** O vazamento só ficou claro nas horas em que ninguém usava água.
-- **Quem viu certo pode explicar errado.** Ivo, Bento e Odete contaram fatos verdadeiros. As conclusões é que não se sustentavam.
+- **Quem viu certo pode explicar errado.** Ivo e Odete contaram fatos verdadeiros. As conclusões é que não se sustentavam.
 - **Compare tamanhos antes de acusar.** Vinte litros não explicam 24 mil.
 - **O que mais pesou até agora pode não ser o que mais vai pesar.** Para decidir o conserto, olhe para a frente.
 - **Silêncio não é confissão.** Anselmo tinha um segredo, e era uma gentileza.
