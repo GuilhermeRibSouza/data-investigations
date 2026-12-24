@@ -1,6 +1,6 @@
 # Caso 01: O sumiço no armazém
 
-**Nível:** iniciante · **Ferramenta:** SQL (SQLite)
+**Nível:** básico · **Ferramenta:** SQL (SQLite)
 
 **Você vai praticar:** `SELECT`, `WHERE`, `LIKE`, `ORDER BY`, `JOIN`, `BETWEEN`, `GROUP BY` e `NULL`
 

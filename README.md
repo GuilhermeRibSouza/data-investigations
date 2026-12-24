@@ -2,6 +2,8 @@
 
 Curso gratuito, no seu ritmo, que ensina SQL, Python e Power BI (ou Tableau) por meio de investigações fictícias e, depois, de problemas reais de negócio. Aqui você aprende a investigar, a questionar o que os dados não mostram e a apoiar decisões.
 
+*[Read this in English](en/README.md)*
+
 ## Comece por aqui
 
 Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
@@ -25,4 +27,4 @@ O curso está em construção, e novos casos serão publicados aqui.
 
 ---
 
-**In English:** a free, self-paced course that teaches SQL, Python and Power BI (or Tableau) through fictional investigations, then real-world business problems. The first release is in Portuguese.
+**In English:** the five SQL cases are also available in English. [Start here](en/README.md).

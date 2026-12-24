@@ -164,9 +164,9 @@ ORDER BY horario;
 
 | dia | entrada |
 |---|---|
-| 2026-03-09 | 22:14 |
-| 2026-03-10 | 22:12 |
-| 2026-03-11 | 22:13 |
+| 2026-03-09 | 22:14:00 |
+| 2026-03-10 | 22:12:00 |
+| 2026-03-11 | 22:13:00 |
 
 Nas três noites anteriores, Neide entrou no Depósito por volta das 22:15. No dia 12 não há registro, mas a falha do leitor cobre justamente esse horário, e foi ela quem abriu o chamado da goteira às 22:18. É provável que estivesse lá, como de costume.
 
