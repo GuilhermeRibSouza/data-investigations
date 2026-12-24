@@ -1,0 +1,13 @@
+game_code,game_name,piece_size
+G01,Pocket Castles,small
+G02,Dice Dash,small
+G03,Tiny Farm,small
+G04,Islands and Ships,small
+G05,Checkers,medium
+G06,Dominoes,medium
+G07,Nine Men's Morris,medium
+G08,Chess,medium
+G09,Giant Cards,large
+G10,Wooden Letters,large
+G11,City Puzzle,large
+G12,Block Tower,large
