@@ -1,0 +1,13 @@
+PIRES WATCH AND CLOCK REPAIR
+Repair ticket 0312
+
+Item: wall clock, with a pendulum
+Client: Hotel Farol
+Received: April 14, 2027
+Problem: it ran slow. Set to 120 beats per minute.
+Returned to the client: May 11, early in the morning
+Back at the workshop: May 13, at the end of the day
+
+Note, in the hotel receptionist's handwriting:
+"The ticking is just right, thank you. We only brought it back because there was a
+little gadget tied to the pendulum. Is it yours? It never stops counting."
