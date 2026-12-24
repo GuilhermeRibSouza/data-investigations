@@ -20,6 +20,7 @@ You don't need to know how to program. Open the first case and follow the instru
 | [08: The garden that drank before dawn](cases/08-the-garden-that-drank-before-dawn/README.md) | Python (pandas and matplotlib) | Intermediate |
 | [09: The pie with three names](cases/09-the-pie-with-three-names/README.md) | Python (pandas and matplotlib) | Advanced |
 | [10: The ghost of Teatro Aurora](cases/10-the-ghost-of-teatro-aurora/README.md) | Python (pandas and matplotlib) | Hard |
+| [11: The grape popsicles](cases/11-the-grape-popsicles/README.md) | Power BI or Tableau | Basic |
 
 The course is under construction, and new cases will be published here.
 
