@@ -196,7 +196,9 @@ WHERE telefone = '99871-5566';
 |---|---|---|---|
 | Aurora Lins | 2009 | 99871-5566 | Rua do Sol, 48 |
 
-É a Aurora mais nova, da Rua do Sol, 48. Quem parou na Missão 7 e ligou para a primeira Aurora da lista cobrou a pessoa errada, que devolveu tudo e disse isso no depoimento.
+É a Aurora mais nova, da Rua do Sol, 48. Quem parou na Missão 7 e ligou para a primeira Aurora da lista cobrou a pessoa errada: pelos registros, ela devolveu tudo.
+
+Cuidado com o depoimento de "Aurora Lins", que diz ter devolvido todos os livros. Ele só traz o nome, então **não dá para saber qual das duas falou**. É a mesma armadilha, agora em outra tabela.
 
 Isso também muda a resposta da Missão 2: os quatro fantasmas não são uma leitora, mas **duas**, com os registros misturados.
 
@@ -259,6 +261,74 @@ ORDER BY l.titulo;
 
 São oito livros. Dois deles aparecem com duas pendências: são as retiradas anotadas duas vezes, que já contamos no primeiro grupo.
 
+Outra divisão também está certa, desde que some 14 e não repita nenhuma pendência. Por exemplo: seis só por grafia, quatro por grafia e anotação em dobro, três por data trocada e uma real.
+
+## Outro caminho: comparar pelo telefone
+
+Se você notou que o telefone não se repete no cadastro, pode compará-lo no lugar do nome. Assim, a limpeza da Missão 3 nem é necessária:
+
+```sql
+WITH movimentos AS (
+    SELECT substr(data, 7, 4) || '-' || substr(data, 4, 2) || '-' || substr(data, 1, 2) AS data,
+           tipo, livro_id, leitor, telefone
+    FROM caderno
+    UNION ALL
+    SELECT data, tipo, livro_id, leitor, telefone
+    FROM sistema
+)
+SELECT r.data, r.livro_id, r.leitor, r.telefone
+FROM movimentos AS r
+LEFT JOIN movimentos AS d ON d.tipo = 'devolução'
+                         AND d.livro_id = r.livro_id
+                         AND d.telefone = r.telefone
+                         AND d.data >= r.data
+WHERE r.tipo = 'retirada'
+  AND d.data IS NULL;
+```
+
+| data | livro_id | leitor | telefone |
+|---|---|---|---|
+| 2026-05-22 | 39 | AURORA LINS | 99871-5566 |
+
+É a mesma pendência da Missão 7, e a consulta já mostra de qual Aurora se trata. Esse caminho é mais seguro, porque não junta duas pessoas com o mesmo nome. Ele depende de o telefone ter sido anotado corretamente, e Tereza conta que ele era sempre conferido.
+
+## Como ter certeza da causa?
+
+Uma boa explicação consegue **reproduzir o erro**. Esta consulta lê o mês antes do dia sempre que possível, como o programa fez, e compara os nomes exatamente como foram escritos:
+
+```sql
+WITH movimentos AS (
+    SELECT CASE WHEN substr(data, 1, 2) <= '12'
+                THEN substr(data, 7, 4) || '-' || substr(data, 1, 2) || '-' || substr(data, 4, 2)
+                ELSE substr(data, 7, 4) || '-' || substr(data, 4, 2) || '-' || substr(data, 1, 2)
+           END AS data,
+           tipo, livro_id, leitor, telefone
+    FROM caderno
+    UNION ALL
+    SELECT data, tipo, livro_id, leitor, telefone
+    FROM sistema
+)
+SELECT r.data, r.livro_id, r.leitor, r.telefone
+FROM movimentos AS r
+LEFT JOIN movimentos AS d ON d.tipo = 'devolução'
+                         AND d.livro_id = r.livro_id
+                         AND d.leitor = r.leitor
+                         AND d.data >= r.data
+WHERE r.tipo = 'retirada'
+  AND d.data IS NULL;
+```
+
+O resultado são as mesmas 14 linhas de `pendencias`. Agora, corrija um problema de cada vez. Para corrigir a data, troque o `CASE` pela conversão da Missão 4. Para corrigir a identidade, troque `leitor` por `telefone` no `ON`.
+
+| Correção | Pendências restantes |
+|---|---|
+| Nenhuma | 14 |
+| Só as datas | 11 |
+| Só a identidade | 4 |
+| As duas | 1 |
+
+Nenhuma das correções basta sozinha.
+
 ## Conclusão modelo
 
 > **Quem são os fantasmas:** duas leitoras reais, ambas chamadas Aurora Lins. O nome foi escrito de quatro formas diferentes no balcão.
@@ -269,7 +339,7 @@ São oito livros. Dois deles aparecem com duas pendências: são as retiradas an
 >
 > **Confiança:** alta em que as outras 13 pendências são erros de registro. Alta em que a retirada foi feita com o telefone da Aurora mais nova.
 >
-> **O que os dados não mostram:** quem estava no balcão, se o livro foi devolvido sem registro e se os outros livros estão mesmo na estante. Vale conferir as prateleiras antes de ligar.
+> **O que os dados não mostram:** quem estava no balcão, qual das Auroras deu o depoimento, se o livro foi devolvido sem registro e se os outros livros estão mesmo na estante. Vale conferir as prateleiras antes de ligar.
 >
 > **O que eu diria a Otávio:** nenhum dado aponta para ele. Os nomes estranhos já estavam no caderno, e apareceram também no sistema.
 >
@@ -287,4 +357,5 @@ O livro voltou no mesmo dia, junto com um lençol com dois furos, de presente pa
 - **O mesmo nome escrito igual pode ser outra pessoa.** Confirme com algo que não se repete, como um `id` ou um telefone.
 - **Data sem formato declarado é uma armadilha.** `04/03` tem duas leituras, e nenhuma delas dá erro.
 - **Limpar os dados é parte da investigação.** Anote cada regra que você aplicou, porque ela pode criar erros novos.
+- **Reproduza o erro para confirmar a causa.** Se a sua explicação gera o mesmo relatório errado, ela é muito mais forte.
 - **Desconfie da resposta que chega cedo.** Ter uma única pendência parecia o fim, mas ainda faltava saber de quem.
