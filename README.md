@@ -22,6 +22,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [10: O fantasma do Teatro Aurora](casos/10-o-fantasma-do-teatro-aurora/README.md) | Python (pandas e matplotlib) | Difícil |
 | [11: Os picolés de uva](casos/11-os-picoles-de-uva/README.md) | Power BI ou Tableau | Básico |
 | [12: As peças que faltam](casos/12-as-pecas-que-faltam/README.md) | Power BI ou Tableau | Iniciante |
+| [13: As meias sem par](casos/13-as-meias-sem-par/README.md) | Power BI ou Tableau | Intermediário |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
