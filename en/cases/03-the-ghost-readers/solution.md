@@ -69,18 +69,18 @@ JOIN notebook AS n ON n.book_id = o.book_id
                   AND n.reader = o.reader
                   AND n.type = 'checkout'
 JOIN books AS b ON b.id = o.book_id
-WHERE substr(n.date, 7, 4) || '-' || substr(n.date, 4, 2) || '-' || substr(n.date, 1, 2)
+WHERE substr(n.date, 7, 4) || '-' || substr(n.date, 1, 2) || '-' || substr(n.date, 4, 2)
       <> o.checked_out
 ORDER BY o.id;
 ```
 
 | title | in_notebook | in_report |
 |---|---|---|
-| Recipes for Rainy Days | 04/03/2026 | 2026-04-03 |
-| Guava Paste Afternoons | 05/03/2026 | 2026-05-03 |
-| The Case of the Vanished Cake | 09/03/2026 | 2026-09-03 |
+| Recipes for Rainy Days | 03/04/2026 | 2026-04-03 |
+| Guava Paste Afternoons | 03/05/2026 | 2026-05-03 |
+| The Case of the Vanished Cake | 03/09/2026 | 2026-09-03 |
 
-The program read `04/03` as April 3, not as March 4. When the day is above 12, that swap is impossible, and it reads the date correctly. That is why the error affects only some of the dates and gives no warning.
+The program read `03/04` as April 3, not as March 4. When the day is above 12, that swap is impossible, and it reads the date correctly. That is why the error affects only some of the dates and gives no warning.
 
 With the checkout pushed forward, the return seems to have happened **before** it, and the report ignores it.
 
@@ -89,7 +89,7 @@ With the checkout pushed forward, the return seems to have happened **before** i
 ```sql
 SELECT COUNT(*) AS all_rows
 FROM (
-    SELECT substr(date, 7, 4) || '-' || substr(date, 4, 2) || '-' || substr(date, 1, 2) AS date,
+    SELECT substr(date, 7, 4) || '-' || substr(date, 1, 2) || '-' || substr(date, 4, 2) AS date,
            type, book_id,
            REPLACE(REPLACE(LOWER(TRIM(reader)), '  ', ' '), 'lins, aurora', 'aurora lins') AS reader,
            phone
@@ -113,7 +113,7 @@ With `UNION`, there are 213 rows: two fewer. To see which ones:
 ```sql
 SELECT date, type, book_id, reader, COUNT(*) AS times
 FROM (
-    SELECT substr(date, 7, 4) || '-' || substr(date, 4, 2) || '-' || substr(date, 1, 2) AS date,
+    SELECT substr(date, 7, 4) || '-' || substr(date, 1, 2) || '-' || substr(date, 4, 2) AS date,
            type, book_id,
            REPLACE(REPLACE(LOWER(TRIM(reader)), '  ', ' '), 'lins, aurora', 'aurora lins') AS reader,
            phone
@@ -139,7 +139,7 @@ These are two checkouts from the switchover week, written down in both the noteb
 
 ```sql
 WITH movements AS (
-    SELECT substr(date, 7, 4) || '-' || substr(date, 4, 2) || '-' || substr(date, 1, 2) AS date,
+    SELECT substr(date, 7, 4) || '-' || substr(date, 1, 2) || '-' || substr(date, 4, 2) AS date,
            type, book_id,
            REPLACE(REPLACE(LOWER(TRIM(reader)), '  ', ' '), 'lins, aurora', 'aurora lins') AS reader,
            phone
@@ -269,7 +269,7 @@ If you noticed that the phone number doesn't repeat in the registry, you can com
 
 ```sql
 WITH movements AS (
-    SELECT substr(date, 7, 4) || '-' || substr(date, 4, 2) || '-' || substr(date, 1, 2) AS date,
+    SELECT substr(date, 7, 4) || '-' || substr(date, 1, 2) || '-' || substr(date, 4, 2) AS date,
            type, book_id, reader, phone
     FROM notebook
     UNION ALL
@@ -294,13 +294,13 @@ It is the same outstanding loan as in Mission 7, and the query already shows whi
 
 ## How can you be sure of the cause?
 
-A good explanation can **reproduce the error**. This query reads the month before the day whenever possible, as the program did, and compares names exactly as they were written:
+A good explanation can **reproduce the error**. This query reads the day before the month whenever possible, as the program did, and compares names exactly as they were written:
 
 ```sql
 WITH movements AS (
-    SELECT CASE WHEN substr(date, 1, 2) <= '12'
-                THEN substr(date, 7, 4) || '-' || substr(date, 1, 2) || '-' || substr(date, 4, 2)
-                ELSE substr(date, 7, 4) || '-' || substr(date, 4, 2) || '-' || substr(date, 1, 2)
+    SELECT CASE WHEN substr(date, 4, 2) <= '12'
+                THEN substr(date, 7, 4) || '-' || substr(date, 4, 2) || '-' || substr(date, 1, 2)
+                ELSE substr(date, 7, 4) || '-' || substr(date, 1, 2) || '-' || substr(date, 4, 2)
            END AS date,
            type, book_id, reader, phone
     FROM notebook
@@ -355,7 +355,7 @@ The book came back the same day, along with a sheet with two holes in it, a gift
 
 - **The same name written differently can be the same person.** Standardize before comparing.
 - **The same name written identically can be a different person.** Confirm with something that doesn't repeat, such as an `id` or a phone number.
-- **A date without a declared format is a trap.** `04/03` can be read in two ways, and neither one causes an error.
+- **A date without a declared format is a trap.** `03/04` can be read in two ways, and neither one causes an error.
 - **Cleaning the data is part of the investigation.** Write down each rule you applied, because it can create new errors.
 - **Reproduce the error to confirm the cause.** If your explanation generates the same wrong report, it is much stronger.
 - **Be wary of an answer that comes early.** Having a single outstanding loan looked like the end, but we still had to find out whose it was.

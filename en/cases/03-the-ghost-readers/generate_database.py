@@ -152,7 +152,7 @@ STATEMENTS = [
 
 
 def imported_date(where, day):
-    """Imitates the program: in the notebook, reads the month before the day when possible."""
+    """Imitates the program: in the notebook, reads the day before the month when possible."""
     if where == "notebook" and day.day <= 12:
         return date(day.year, day.day, day.month)
     return day
@@ -245,7 +245,7 @@ def main():
         connection.executescript(SCHEMA)
         insert(connection, "readers", READERS)
         insert(connection, "books", [(title,) for title in BOOKS])
-        insert(connection, "notebook", [(m[1].strftime("%d/%m/%Y"), *m[2:])
+        insert(connection, "notebook", [(m[1].strftime("%m/%d/%Y"), *m[2:])
                                         for m in movements if m[0] == "notebook"])
         insert(connection, "system", [(m[1].isoformat(), *m[2:])
                                       for m in movements if m[0] == "system"])

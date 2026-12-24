@@ -53,6 +53,7 @@ The data runs from September 21, 2026 to October 18, 2026, at 10:00, when it was
 
 How it works:
 
+- **Dates in `fob_notebook`** have the day first, as is usual in Brazil: `03/10/2026` is October 3.
 - **Times** are in the format `YYYY-MM-DD HH:MM`. Photos use the phone's clock, which is synced over the internet.
 - **Fobs** change hands. When one fails, the person returns it and gets another; the old one is repaired and goes back into circulation. Each handover is valid from the day written in the notebook until the same fob is given to someone else.
 - **For the `entrance` reader**, `in` means entering the building. For the others, it means entering the garden, the office or the workshop.
