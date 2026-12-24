@@ -16,6 +16,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [04: O pão de queijo salgado](casos/04-o-pao-de-queijo-salgado/README.md) | SQL (SQLite) | Avançado |
 | [05: O sequestro do Comendador](casos/05-o-sequestro-do-comendador/README.md) | SQL (SQLite) | Difícil |
 | [06: O amigo secreto](casos/06-o-amigo-secreto/README.md) | Python | Básico |
+| [07: As gorjetas que encolheram](casos/07-as-gorjetas-que-encolheram/README.md) | Python (pandas) | Iniciante |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
@@ -28,4 +29,4 @@ O curso está em construção, e novos casos serão publicados aqui.
 
 ---
 
-**In English:** all the cases are also available in English. [Start here](en/README.md).
+**In English:** Cases 01 to 06 are also available in English. [Start here](en/README.md).
