@@ -1,0 +1,1573 @@
+popsicle,date,week,day,hour,flavor,price,paid,activity,lifeguard
+P0001,2026-10-05,2026-10-05,1 Mon,09h,grape,4,yes,open swim,Otto
+P0002,2026-10-05,2026-10-05,1 Mon,09h,grape,4,yes,open swim,Otto
+P0003,2026-10-05,2026-10-05,1 Mon,10h,coconut,4,yes,kids' swimming,Otto
+P0004,2026-10-05,2026-10-05,1 Mon,10h,grape,4,yes,kids' swimming,Otto
+P0005,2026-10-05,2026-10-05,1 Mon,11h,coconut,4,no,open swim,Otto
+P0006,2026-10-05,2026-10-05,1 Mon,11h,grape,4,yes,open swim,Otto
+P0007,2026-10-05,2026-10-05,1 Mon,11h,lime,4,yes,open swim,Otto
+P0008,2026-10-05,2026-10-05,1 Mon,11h,strawberry,4,yes,open swim,Otto
+P0009,2026-10-05,2026-10-05,1 Mon,12h,grape,4,yes,open swim,Otto
+P0010,2026-10-05,2026-10-05,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P0011,2026-10-05,2026-10-05,1 Mon,15h,lime,4,yes,adult swimming,Otto
+P0012,2026-10-05,2026-10-05,1 Mon,15h,passion fruit,4,yes,adult swimming,Otto
+P0013,2026-10-05,2026-10-05,1 Mon,15h,passion fruit,4,yes,adult swimming,Otto
+P0014,2026-10-05,2026-10-05,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0015,2026-10-05,2026-10-05,1 Mon,16h,grape,4,yes,open swim,Otto
+P0016,2026-10-05,2026-10-05,1 Mon,16h,grape,4,yes,open swim,Otto
+P0017,2026-10-05,2026-10-05,1 Mon,16h,lime,4,yes,open swim,Otto
+P0018,2026-10-05,2026-10-05,1 Mon,16h,lime,4,yes,open swim,Otto
+P0019,2026-10-05,2026-10-05,1 Mon,16h,strawberry,4,yes,open swim,Otto
+P0020,2026-10-05,2026-10-05,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0021,2026-10-06,2026-10-05,2 Tue,10h,coconut,4,yes,kids' swimming,Nina
+P0022,2026-10-06,2026-10-05,2 Tue,10h,coconut,4,yes,kids' swimming,Nina
+P0023,2026-10-06,2026-10-05,2 Tue,10h,grape,4,yes,kids' swimming,Nina
+P0024,2026-10-06,2026-10-05,2 Tue,10h,strawberry,4,yes,kids' swimming,Nina
+P0025,2026-10-06,2026-10-05,2 Tue,11h,grape,4,yes,open swim,Nina
+P0026,2026-10-06,2026-10-05,2 Tue,11h,strawberry,4,yes,open swim,Nina
+P0027,2026-10-06,2026-10-05,2 Tue,12h,passion fruit,4,yes,open swim,Nina
+P0028,2026-10-06,2026-10-05,2 Tue,14h,coconut,4,yes,open swim,Nina
+P0029,2026-10-06,2026-10-05,2 Tue,14h,passion fruit,4,yes,open swim,Nina
+P0030,2026-10-06,2026-10-05,2 Tue,15h,coconut,4,yes,water aerobics,Nina
+P0031,2026-10-06,2026-10-05,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0032,2026-10-06,2026-10-05,2 Tue,16h,grape,4,yes,open swim,Nina
+P0033,2026-10-06,2026-10-05,2 Tue,16h,lime,4,yes,open swim,Nina
+P0034,2026-10-06,2026-10-05,2 Tue,17h,coconut,4,yes,team practice,Nina
+P0035,2026-10-06,2026-10-05,2 Tue,17h,coconut,4,yes,team practice,Nina
+P0036,2026-10-06,2026-10-05,2 Tue,17h,strawberry,4,yes,team practice,Nina
+P0037,2026-10-06,2026-10-05,2 Tue,17h,strawberry,4,yes,team practice,Nina
+P0038,2026-10-07,2026-10-05,3 Wed,09h,coconut,4,yes,open swim,Otto
+P0039,2026-10-07,2026-10-05,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P0040,2026-10-07,2026-10-05,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P0041,2026-10-07,2026-10-05,3 Wed,10h,lime,4,yes,kids' swimming,Otto
+P0042,2026-10-07,2026-10-05,3 Wed,11h,passion fruit,4,yes,open swim,Otto
+P0043,2026-10-07,2026-10-05,3 Wed,12h,coconut,4,yes,open swim,Otto
+P0044,2026-10-07,2026-10-05,3 Wed,13h,lime,4,yes,open swim,Otto
+P0045,2026-10-07,2026-10-05,3 Wed,14h,coconut,4,yes,open swim,Otto
+P0046,2026-10-07,2026-10-05,3 Wed,14h,grape,4,yes,open swim,Otto
+P0047,2026-10-07,2026-10-05,3 Wed,14h,lime,4,yes,open swim,Otto
+P0048,2026-10-07,2026-10-05,3 Wed,14h,passion fruit,4,yes,open swim,Otto
+P0049,2026-10-07,2026-10-05,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P0050,2026-10-07,2026-10-05,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0051,2026-10-07,2026-10-05,3 Wed,17h,coconut,4,yes,open swim,Otto
+P0052,2026-10-07,2026-10-05,3 Wed,17h,coconut,4,yes,open swim,Otto
+P0053,2026-10-07,2026-10-05,3 Wed,17h,lime,4,yes,open swim,Otto
+P0054,2026-10-08,2026-10-05,4 Thu,09h,grape,4,yes,open swim,Nina
+P0055,2026-10-08,2026-10-05,4 Thu,10h,grape,4,yes,kids' swimming,Nina
+P0056,2026-10-08,2026-10-05,4 Thu,10h,passion fruit,4,yes,kids' swimming,Nina
+P0057,2026-10-08,2026-10-05,4 Thu,11h,grape,4,yes,open swim,Nina
+P0058,2026-10-08,2026-10-05,4 Thu,12h,grape,4,yes,open swim,Nina
+P0059,2026-10-08,2026-10-05,4 Thu,15h,coconut,4,no,water aerobics,Nina
+P0060,2026-10-08,2026-10-05,4 Thu,15h,passion fruit,4,yes,water aerobics,Nina
+P0061,2026-10-08,2026-10-05,4 Thu,15h,passion fruit,4,yes,water aerobics,Nina
+P0062,2026-10-08,2026-10-05,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0063,2026-10-08,2026-10-05,4 Thu,16h,grape,4,yes,open swim,Nina
+P0064,2026-10-08,2026-10-05,4 Thu,16h,grape,4,yes,open swim,Nina
+P0065,2026-10-08,2026-10-05,4 Thu,16h,passion fruit,4,yes,open swim,Nina
+P0066,2026-10-08,2026-10-05,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0067,2026-10-08,2026-10-05,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0068,2026-10-08,2026-10-05,4 Thu,17h,coconut,4,yes,team practice,Nina
+P0069,2026-10-09,2026-10-05,5 Fri,09h,coconut,4,yes,open swim,Otto
+P0070,2026-10-09,2026-10-05,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P0071,2026-10-09,2026-10-05,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0072,2026-10-09,2026-10-05,5 Fri,11h,grape,4,yes,open swim,Otto
+P0073,2026-10-09,2026-10-05,5 Fri,11h,passion fruit,4,yes,open swim,Otto
+P0074,2026-10-09,2026-10-05,5 Fri,11h,strawberry,4,yes,open swim,Otto
+P0075,2026-10-09,2026-10-05,5 Fri,11h,strawberry,4,yes,open swim,Otto
+P0076,2026-10-09,2026-10-05,5 Fri,13h,coconut,4,yes,open swim,Otto
+P0077,2026-10-09,2026-10-05,5 Fri,14h,coconut,4,yes,open swim,Otto
+P0078,2026-10-09,2026-10-05,5 Fri,14h,grape,4,yes,open swim,Otto
+P0079,2026-10-09,2026-10-05,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P0080,2026-10-09,2026-10-05,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P0081,2026-10-09,2026-10-05,5 Fri,15h,grape,4,yes,adult swimming,Otto
+P0082,2026-10-09,2026-10-05,5 Fri,15h,grape,4,yes,adult swimming,Otto
+P0083,2026-10-09,2026-10-05,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0084,2026-10-09,2026-10-05,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0085,2026-10-09,2026-10-05,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0086,2026-10-09,2026-10-05,5 Fri,16h,grape,4,yes,open swim,Otto
+P0087,2026-10-09,2026-10-05,5 Fri,17h,coconut,4,yes,open swim,Otto
+P0088,2026-10-09,2026-10-05,5 Fri,17h,strawberry,4,yes,open swim,Otto
+P0089,2026-10-10,2026-10-05,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0090,2026-10-10,2026-10-05,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0091,2026-10-10,2026-10-05,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P0092,2026-10-10,2026-10-05,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P0093,2026-10-10,2026-10-05,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P0094,2026-10-10,2026-10-05,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0095,2026-10-10,2026-10-05,6 Sat,09h,strawberry,4,yes,kids' swimming,Sofia
+P0096,2026-10-10,2026-10-05,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0097,2026-10-10,2026-10-05,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0098,2026-10-10,2026-10-05,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0099,2026-10-10,2026-10-05,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0100,2026-10-10,2026-10-05,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0101,2026-10-10,2026-10-05,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0102,2026-10-10,2026-10-05,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0103,2026-10-10,2026-10-05,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0104,2026-10-10,2026-10-05,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0105,2026-10-10,2026-10-05,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0106,2026-10-10,2026-10-05,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0107,2026-10-10,2026-10-05,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0108,2026-10-10,2026-10-05,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0109,2026-10-10,2026-10-05,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0110,2026-10-10,2026-10-05,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0111,2026-10-10,2026-10-05,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0112,2026-10-10,2026-10-05,6 Sat,11h,passion fruit,4,no,open swim,Sofia
+P0113,2026-10-10,2026-10-05,6 Sat,11h,strawberry,4,no,open swim,Sofia
+P0114,2026-10-10,2026-10-05,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0115,2026-10-10,2026-10-05,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0116,2026-10-10,2026-10-05,6 Sat,12h,passion fruit,4,yes,open swim,Sofia
+P0117,2026-10-10,2026-10-05,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P0118,2026-10-10,2026-10-05,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0119,2026-10-10,2026-10-05,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0120,2026-10-10,2026-10-05,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0121,2026-10-10,2026-10-05,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0122,2026-10-10,2026-10-05,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0123,2026-10-10,2026-10-05,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0124,2026-10-10,2026-10-05,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0125,2026-10-10,2026-10-05,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0126,2026-10-10,2026-10-05,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0127,2026-10-10,2026-10-05,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0128,2026-10-10,2026-10-05,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0129,2026-10-10,2026-10-05,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0130,2026-10-10,2026-10-05,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P0131,2026-10-10,2026-10-05,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0132,2026-10-10,2026-10-05,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0133,2026-10-10,2026-10-05,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0134,2026-10-10,2026-10-05,6 Sat,16h,grape,4,yes,open swim,Sofia
+P0135,2026-10-10,2026-10-05,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0136,2026-10-10,2026-10-05,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0137,2026-10-10,2026-10-05,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P0138,2026-10-10,2026-10-05,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0139,2026-10-10,2026-10-05,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0140,2026-10-10,2026-10-05,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0141,2026-10-10,2026-10-05,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0142,2026-10-10,2026-10-05,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0143,2026-10-10,2026-10-05,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0144,2026-10-10,2026-10-05,6 Sat,17h,grape,4,yes,open swim,Sofia
+P0145,2026-10-10,2026-10-05,6 Sat,17h,grape,4,yes,open swim,Sofia
+P0146,2026-10-10,2026-10-05,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0147,2026-10-10,2026-10-05,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0148,2026-10-10,2026-10-05,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0149,2026-10-10,2026-10-05,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0150,2026-10-10,2026-10-05,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P0151,2026-10-10,2026-10-05,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0152,2026-10-12,2026-10-12,1 Mon,09h,lime,4,yes,open swim,Otto
+P0153,2026-10-12,2026-10-12,1 Mon,09h,passion fruit,4,yes,open swim,Otto
+P0154,2026-10-12,2026-10-12,1 Mon,10h,lime,4,yes,kids' swimming,Otto
+P0155,2026-10-12,2026-10-12,1 Mon,11h,coconut,4,yes,open swim,Otto
+P0156,2026-10-12,2026-10-12,1 Mon,13h,coconut,4,yes,open swim,Otto
+P0157,2026-10-12,2026-10-12,1 Mon,13h,grape,4,yes,open swim,Otto
+P0158,2026-10-12,2026-10-12,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P0159,2026-10-12,2026-10-12,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P0160,2026-10-12,2026-10-12,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P0161,2026-10-12,2026-10-12,1 Mon,15h,lime,4,yes,adult swimming,Otto
+P0162,2026-10-12,2026-10-12,1 Mon,15h,strawberry,4,yes,adult swimming,Otto
+P0163,2026-10-12,2026-10-12,1 Mon,15h,strawberry,4,yes,adult swimming,Otto
+P0164,2026-10-12,2026-10-12,1 Mon,16h,grape,4,yes,open swim,Otto
+P0165,2026-10-12,2026-10-12,1 Mon,16h,lime,4,yes,open swim,Otto
+P0166,2026-10-12,2026-10-12,1 Mon,16h,lime,4,yes,open swim,Otto
+P0167,2026-10-12,2026-10-12,1 Mon,16h,passion fruit,4,yes,open swim,Otto
+P0168,2026-10-12,2026-10-12,1 Mon,17h,grape,4,yes,open swim,Otto
+P0169,2026-10-12,2026-10-12,1 Mon,17h,strawberry,4,yes,open swim,Otto
+P0170,2026-10-12,2026-10-12,1 Mon,17h,strawberry,4,yes,open swim,Otto
+P0171,2026-10-13,2026-10-12,2 Tue,09h,coconut,4,yes,open swim,Nina
+P0172,2026-10-13,2026-10-12,2 Tue,09h,lime,4,yes,open swim,Nina
+P0173,2026-10-13,2026-10-12,2 Tue,09h,lime,4,yes,open swim,Nina
+P0174,2026-10-13,2026-10-12,2 Tue,11h,lime,4,yes,open swim,Nina
+P0175,2026-10-13,2026-10-12,2 Tue,11h,strawberry,4,yes,open swim,Nina
+P0176,2026-10-13,2026-10-12,2 Tue,12h,grape,4,yes,open swim,Nina
+P0177,2026-10-13,2026-10-12,2 Tue,13h,passion fruit,4,yes,open swim,Nina
+P0178,2026-10-13,2026-10-12,2 Tue,14h,grape,4,yes,open swim,Nina
+P0179,2026-10-13,2026-10-12,2 Tue,14h,strawberry,4,yes,open swim,Nina
+P0180,2026-10-13,2026-10-12,2 Tue,15h,coconut,4,yes,water aerobics,Nina
+P0181,2026-10-13,2026-10-12,2 Tue,15h,lime,4,yes,water aerobics,Nina
+P0182,2026-10-13,2026-10-12,2 Tue,15h,lime,4,yes,water aerobics,Nina
+P0183,2026-10-13,2026-10-12,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0184,2026-10-13,2026-10-12,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0185,2026-10-13,2026-10-12,2 Tue,16h,lime,4,yes,open swim,Nina
+P0186,2026-10-13,2026-10-12,2 Tue,16h,lime,4,yes,open swim,Nina
+P0187,2026-10-13,2026-10-12,2 Tue,16h,lime,4,yes,open swim,Nina
+P0188,2026-10-13,2026-10-12,2 Tue,16h,passion fruit,4,yes,open swim,Nina
+P0189,2026-10-13,2026-10-12,2 Tue,17h,coconut,4,yes,team practice,Nina
+P0190,2026-10-14,2026-10-12,3 Wed,10h,grape,4,yes,kids' swimming,Otto
+P0191,2026-10-14,2026-10-12,3 Wed,10h,grape,4,yes,kids' swimming,Otto
+P0192,2026-10-14,2026-10-12,3 Wed,10h,passion fruit,4,yes,kids' swimming,Otto
+P0193,2026-10-14,2026-10-12,3 Wed,11h,grape,4,yes,open swim,Otto
+P0194,2026-10-14,2026-10-12,3 Wed,11h,lime,4,yes,open swim,Otto
+P0195,2026-10-14,2026-10-12,3 Wed,11h,lime,4,yes,open swim,Otto
+P0196,2026-10-14,2026-10-12,3 Wed,11h,lime,4,yes,open swim,Otto
+P0197,2026-10-14,2026-10-12,3 Wed,11h,passion fruit,4,yes,open swim,Otto
+P0198,2026-10-14,2026-10-12,3 Wed,14h,grape,4,yes,open swim,Otto
+P0199,2026-10-14,2026-10-12,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P0200,2026-10-14,2026-10-12,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0201,2026-10-14,2026-10-12,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0202,2026-10-14,2026-10-12,3 Wed,15h,strawberry,4,yes,adult swimming,Otto
+P0203,2026-10-14,2026-10-12,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0204,2026-10-14,2026-10-12,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0205,2026-10-14,2026-10-12,3 Wed,16h,grape,4,yes,open swim,Otto
+P0206,2026-10-14,2026-10-12,3 Wed,16h,grape,4,yes,open swim,Otto
+P0207,2026-10-14,2026-10-12,3 Wed,17h,strawberry,4,yes,open swim,Otto
+P0208,2026-10-15,2026-10-12,4 Thu,10h,grape,4,yes,kids' swimming,Nina
+P0209,2026-10-15,2026-10-12,4 Thu,10h,passion fruit,4,yes,kids' swimming,Nina
+P0210,2026-10-15,2026-10-12,4 Thu,11h,coconut,4,yes,open swim,Nina
+P0211,2026-10-15,2026-10-12,4 Thu,11h,grape,4,yes,open swim,Nina
+P0212,2026-10-15,2026-10-12,4 Thu,11h,lime,4,yes,open swim,Nina
+P0213,2026-10-15,2026-10-12,4 Thu,12h,grape,4,yes,open swim,Nina
+P0214,2026-10-15,2026-10-12,4 Thu,12h,strawberry,4,yes,open swim,Nina
+P0215,2026-10-15,2026-10-12,4 Thu,13h,grape,4,yes,open swim,Nina
+P0216,2026-10-15,2026-10-12,4 Thu,13h,passion fruit,4,yes,open swim,Nina
+P0217,2026-10-15,2026-10-12,4 Thu,16h,grape,4,yes,open swim,Nina
+P0218,2026-10-15,2026-10-12,4 Thu,16h,lime,4,yes,open swim,Nina
+P0219,2026-10-15,2026-10-12,4 Thu,16h,lime,4,yes,open swim,Nina
+P0220,2026-10-15,2026-10-12,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0221,2026-10-15,2026-10-12,4 Thu,17h,lime,4,yes,team practice,Nina
+P0222,2026-10-15,2026-10-12,4 Thu,17h,passion fruit,4,yes,team practice,Nina
+P0223,2026-10-16,2026-10-12,5 Fri,09h,grape,4,yes,open swim,Otto
+P0224,2026-10-16,2026-10-12,5 Fri,09h,strawberry,4,yes,open swim,Otto
+P0225,2026-10-16,2026-10-12,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P0226,2026-10-16,2026-10-12,5 Fri,10h,grape,4,yes,kids' swimming,Otto
+P0227,2026-10-16,2026-10-12,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0228,2026-10-16,2026-10-12,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0229,2026-10-16,2026-10-12,5 Fri,11h,coconut,4,yes,open swim,Otto
+P0230,2026-10-16,2026-10-12,5 Fri,12h,coconut,4,yes,open swim,Otto
+P0231,2026-10-16,2026-10-12,5 Fri,12h,coconut,4,yes,open swim,Otto
+P0232,2026-10-16,2026-10-12,5 Fri,12h,grape,4,yes,open swim,Otto
+P0233,2026-10-16,2026-10-12,5 Fri,14h,lime,4,yes,open swim,Otto
+P0234,2026-10-16,2026-10-12,5 Fri,14h,passion fruit,4,yes,open swim,Otto
+P0235,2026-10-16,2026-10-12,5 Fri,15h,grape,4,yes,adult swimming,Otto
+P0236,2026-10-16,2026-10-12,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0237,2026-10-16,2026-10-12,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0238,2026-10-16,2026-10-12,5 Fri,16h,lime,4,yes,open swim,Otto
+P0239,2026-10-16,2026-10-12,5 Fri,16h,lime,4,yes,open swim,Otto
+P0240,2026-10-16,2026-10-12,5 Fri,16h,lime,4,yes,open swim,Otto
+P0241,2026-10-17,2026-10-12,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0242,2026-10-17,2026-10-12,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P0243,2026-10-17,2026-10-12,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0244,2026-10-17,2026-10-12,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0245,2026-10-17,2026-10-12,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0246,2026-10-17,2026-10-12,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0247,2026-10-17,2026-10-12,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0248,2026-10-17,2026-10-12,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0249,2026-10-17,2026-10-12,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0250,2026-10-17,2026-10-12,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0251,2026-10-17,2026-10-12,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P0252,2026-10-17,2026-10-12,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0253,2026-10-17,2026-10-12,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0254,2026-10-17,2026-10-12,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0255,2026-10-17,2026-10-12,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0256,2026-10-17,2026-10-12,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0257,2026-10-17,2026-10-12,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0258,2026-10-17,2026-10-12,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0259,2026-10-17,2026-10-12,6 Sat,11h,passion fruit,4,yes,open swim,Sofia
+P0260,2026-10-17,2026-10-12,6 Sat,11h,passion fruit,4,yes,open swim,Sofia
+P0261,2026-10-17,2026-10-12,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0262,2026-10-17,2026-10-12,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0263,2026-10-17,2026-10-12,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0264,2026-10-17,2026-10-12,6 Sat,12h,grape,4,yes,open swim,Sofia
+P0265,2026-10-17,2026-10-12,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0266,2026-10-17,2026-10-12,6 Sat,12h,passion fruit,4,yes,open swim,Sofia
+P0267,2026-10-17,2026-10-12,6 Sat,13h,grape,4,yes,open swim,Sofia
+P0268,2026-10-17,2026-10-12,6 Sat,13h,grape,4,yes,open swim,Sofia
+P0269,2026-10-17,2026-10-12,6 Sat,13h,strawberry,4,yes,open swim,Sofia
+P0270,2026-10-17,2026-10-12,6 Sat,13h,strawberry,4,yes,open swim,Sofia
+P0271,2026-10-17,2026-10-12,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0272,2026-10-17,2026-10-12,6 Sat,14h,grape,4,yes,open swim,Sofia
+P0273,2026-10-17,2026-10-12,6 Sat,14h,grape,4,yes,open swim,Sofia
+P0274,2026-10-17,2026-10-12,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0275,2026-10-17,2026-10-12,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0276,2026-10-17,2026-10-12,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P0277,2026-10-17,2026-10-12,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0278,2026-10-17,2026-10-12,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0279,2026-10-17,2026-10-12,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0280,2026-10-17,2026-10-12,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0281,2026-10-17,2026-10-12,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0282,2026-10-17,2026-10-12,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0283,2026-10-17,2026-10-12,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0284,2026-10-17,2026-10-12,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0285,2026-10-17,2026-10-12,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0286,2026-10-17,2026-10-12,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0287,2026-10-17,2026-10-12,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0288,2026-10-17,2026-10-12,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P0289,2026-10-17,2026-10-12,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0290,2026-10-17,2026-10-12,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0291,2026-10-17,2026-10-12,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0292,2026-10-17,2026-10-12,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0293,2026-10-19,2026-10-19,1 Mon,10h,grape,4,yes,kids' swimming,Otto
+P0294,2026-10-19,2026-10-19,1 Mon,10h,passion fruit,4,yes,kids' swimming,Otto
+P0295,2026-10-19,2026-10-19,1 Mon,10h,passion fruit,4,yes,kids' swimming,Otto
+P0296,2026-10-19,2026-10-19,1 Mon,11h,coconut,4,yes,open swim,Otto
+P0297,2026-10-19,2026-10-19,1 Mon,11h,grape,4,yes,open swim,Otto
+P0298,2026-10-19,2026-10-19,1 Mon,11h,passion fruit,4,yes,open swim,Otto
+P0299,2026-10-19,2026-10-19,1 Mon,12h,coconut,4,yes,open swim,Otto
+P0300,2026-10-19,2026-10-19,1 Mon,12h,coconut,4,yes,open swim,Otto
+P0301,2026-10-19,2026-10-19,1 Mon,14h,grape,4,yes,open swim,Otto
+P0302,2026-10-19,2026-10-19,1 Mon,14h,grape,4,yes,open swim,Otto
+P0303,2026-10-19,2026-10-19,1 Mon,14h,lime,4,yes,open swim,Otto
+P0304,2026-10-19,2026-10-19,1 Mon,15h,lime,4,yes,adult swimming,Otto
+P0305,2026-10-19,2026-10-19,1 Mon,15h,strawberry,4,yes,adult swimming,Otto
+P0306,2026-10-19,2026-10-19,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0307,2026-10-19,2026-10-19,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0308,2026-10-19,2026-10-19,1 Mon,17h,grape,4,yes,open swim,Otto
+P0309,2026-10-19,2026-10-19,1 Mon,17h,grape,4,yes,open swim,Otto
+P0310,2026-10-19,2026-10-19,1 Mon,17h,lime,4,yes,open swim,Otto
+P0311,2026-10-19,2026-10-19,1 Mon,17h,passion fruit,4,yes,open swim,Otto
+P0312,2026-10-20,2026-10-19,2 Tue,09h,coconut,4,yes,open swim,Nina
+P0313,2026-10-20,2026-10-19,2 Tue,10h,coconut,4,yes,kids' swimming,Nina
+P0314,2026-10-20,2026-10-19,2 Tue,10h,lime,4,yes,kids' swimming,Nina
+P0315,2026-10-20,2026-10-19,2 Tue,10h,lime,4,yes,kids' swimming,Nina
+P0316,2026-10-20,2026-10-19,2 Tue,12h,grape,4,yes,open swim,Nina
+P0317,2026-10-20,2026-10-19,2 Tue,13h,grape,4,yes,open swim,Nina
+P0318,2026-10-20,2026-10-19,2 Tue,13h,lime,4,yes,open swim,Nina
+P0319,2026-10-20,2026-10-19,2 Tue,14h,lime,4,yes,open swim,Nina
+P0320,2026-10-20,2026-10-19,2 Tue,14h,passion fruit,4,yes,open swim,Nina
+P0321,2026-10-20,2026-10-19,2 Tue,15h,strawberry,4,yes,water aerobics,Nina
+P0322,2026-10-20,2026-10-19,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0323,2026-10-20,2026-10-19,2 Tue,16h,grape,4,yes,open swim,Nina
+P0324,2026-10-20,2026-10-19,2 Tue,16h,passion fruit,4,yes,open swim,Nina
+P0325,2026-10-20,2026-10-19,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P0326,2026-10-20,2026-10-19,2 Tue,17h,coconut,4,yes,team practice,Nina
+P0327,2026-10-20,2026-10-19,2 Tue,17h,grape,4,yes,team practice,Nina
+P0328,2026-10-20,2026-10-19,2 Tue,17h,passion fruit,4,yes,team practice,Nina
+P0329,2026-10-20,2026-10-19,2 Tue,17h,strawberry,4,yes,team practice,Nina
+P0330,2026-10-21,2026-10-19,3 Wed,10h,lime,4,yes,kids' swimming,Otto
+P0331,2026-10-21,2026-10-19,3 Wed,12h,grape,4,yes,open swim,Otto
+P0332,2026-10-21,2026-10-19,3 Wed,12h,strawberry,4,yes,open swim,Otto
+P0333,2026-10-21,2026-10-19,3 Wed,13h,lime,4,yes,open swim,Otto
+P0334,2026-10-21,2026-10-19,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P0335,2026-10-21,2026-10-19,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0336,2026-10-21,2026-10-19,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0337,2026-10-21,2026-10-19,3 Wed,16h,grape,4,yes,open swim,Otto
+P0338,2026-10-21,2026-10-19,3 Wed,16h,passion fruit,4,yes,open swim,Otto
+P0339,2026-10-21,2026-10-19,3 Wed,17h,grape,4,yes,open swim,Otto
+P0340,2026-10-21,2026-10-19,3 Wed,17h,lime,4,yes,open swim,Otto
+P0341,2026-10-21,2026-10-19,3 Wed,17h,passion fruit,4,yes,open swim,Otto
+P0342,2026-10-21,2026-10-19,3 Wed,17h,passion fruit,4,yes,open swim,Otto
+P0343,2026-10-22,2026-10-19,4 Thu,09h,coconut,4,yes,open swim,Nina
+P0344,2026-10-22,2026-10-19,4 Thu,10h,grape,4,yes,kids' swimming,Nina
+P0345,2026-10-22,2026-10-19,4 Thu,10h,passion fruit,4,yes,kids' swimming,Nina
+P0346,2026-10-22,2026-10-19,4 Thu,10h,strawberry,4,yes,kids' swimming,Nina
+P0347,2026-10-22,2026-10-19,4 Thu,11h,passion fruit,4,yes,open swim,Nina
+P0348,2026-10-22,2026-10-19,4 Thu,11h,strawberry,4,yes,open swim,Nina
+P0349,2026-10-22,2026-10-19,4 Thu,12h,lime,4,yes,open swim,Nina
+P0350,2026-10-22,2026-10-19,4 Thu,12h,passion fruit,4,yes,open swim,Nina
+P0351,2026-10-22,2026-10-19,4 Thu,12h,strawberry,4,yes,open swim,Nina
+P0352,2026-10-22,2026-10-19,4 Thu,13h,lime,4,yes,open swim,Nina
+P0353,2026-10-22,2026-10-19,4 Thu,14h,coconut,4,yes,open swim,Nina
+P0354,2026-10-22,2026-10-19,4 Thu,14h,coconut,4,yes,open swim,Nina
+P0355,2026-10-22,2026-10-19,4 Thu,17h,coconut,4,yes,team practice,Nina
+P0356,2026-10-22,2026-10-19,4 Thu,17h,lime,4,yes,team practice,Nina
+P0357,2026-10-22,2026-10-19,4 Thu,17h,strawberry,4,yes,team practice,Nina
+P0358,2026-10-23,2026-10-19,5 Fri,09h,passion fruit,4,yes,open swim,Otto
+P0359,2026-10-23,2026-10-19,5 Fri,10h,grape,4,yes,kids' swimming,Otto
+P0360,2026-10-23,2026-10-19,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0361,2026-10-23,2026-10-19,5 Fri,10h,passion fruit,4,yes,kids' swimming,Otto
+P0362,2026-10-23,2026-10-19,5 Fri,10h,passion fruit,4,yes,kids' swimming,Otto
+P0363,2026-10-23,2026-10-19,5 Fri,10h,strawberry,4,yes,kids' swimming,Otto
+P0364,2026-10-23,2026-10-19,5 Fri,11h,strawberry,4,yes,open swim,Otto
+P0365,2026-10-23,2026-10-19,5 Fri,11h,strawberry,4,yes,open swim,Otto
+P0366,2026-10-23,2026-10-19,5 Fri,12h,lime,4,yes,open swim,Otto
+P0367,2026-10-23,2026-10-19,5 Fri,15h,lime,4,yes,adult swimming,Otto
+P0368,2026-10-23,2026-10-19,5 Fri,15h,passion fruit,4,yes,adult swimming,Otto
+P0369,2026-10-23,2026-10-19,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0370,2026-10-23,2026-10-19,5 Fri,16h,lime,4,yes,open swim,Otto
+P0371,2026-10-23,2026-10-19,5 Fri,17h,coconut,4,yes,open swim,Otto
+P0372,2026-10-23,2026-10-19,5 Fri,17h,coconut,4,yes,open swim,Otto
+P0373,2026-10-24,2026-10-19,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0374,2026-10-24,2026-10-19,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P0375,2026-10-24,2026-10-19,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0376,2026-10-24,2026-10-19,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0377,2026-10-24,2026-10-19,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0378,2026-10-24,2026-10-19,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0379,2026-10-24,2026-10-19,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0380,2026-10-24,2026-10-19,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0381,2026-10-24,2026-10-19,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0382,2026-10-24,2026-10-19,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0383,2026-10-24,2026-10-19,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P0384,2026-10-24,2026-10-19,6 Sat,11h,coconut,4,no,open swim,Sofia
+P0385,2026-10-24,2026-10-19,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0386,2026-10-24,2026-10-19,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0387,2026-10-24,2026-10-19,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0388,2026-10-24,2026-10-19,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0389,2026-10-24,2026-10-19,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0390,2026-10-24,2026-10-19,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0391,2026-10-24,2026-10-19,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0392,2026-10-24,2026-10-19,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0393,2026-10-24,2026-10-19,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0394,2026-10-24,2026-10-19,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0395,2026-10-24,2026-10-19,6 Sat,11h,passion fruit,4,yes,open swim,Sofia
+P0396,2026-10-24,2026-10-19,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0397,2026-10-24,2026-10-19,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0398,2026-10-24,2026-10-19,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0399,2026-10-24,2026-10-19,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P0400,2026-10-24,2026-10-19,6 Sat,13h,lime,4,yes,open swim,Sofia
+P0401,2026-10-24,2026-10-19,6 Sat,13h,lime,4,yes,open swim,Sofia
+P0402,2026-10-24,2026-10-19,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0403,2026-10-24,2026-10-19,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0404,2026-10-24,2026-10-19,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0405,2026-10-24,2026-10-19,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0406,2026-10-24,2026-10-19,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0407,2026-10-24,2026-10-19,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0408,2026-10-24,2026-10-19,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P0409,2026-10-24,2026-10-19,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P0410,2026-10-24,2026-10-19,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0411,2026-10-24,2026-10-19,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0412,2026-10-24,2026-10-19,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0413,2026-10-24,2026-10-19,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0414,2026-10-24,2026-10-19,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0415,2026-10-24,2026-10-19,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0416,2026-10-24,2026-10-19,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P0417,2026-10-24,2026-10-19,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0418,2026-10-24,2026-10-19,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0419,2026-10-24,2026-10-19,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0420,2026-10-24,2026-10-19,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0421,2026-10-24,2026-10-19,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0422,2026-10-24,2026-10-19,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0423,2026-10-24,2026-10-19,6 Sat,16h,grape,4,yes,open swim,Sofia
+P0424,2026-10-24,2026-10-19,6 Sat,16h,grape,4,yes,open swim,Sofia
+P0425,2026-10-24,2026-10-19,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0426,2026-10-24,2026-10-19,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0427,2026-10-24,2026-10-19,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0428,2026-10-24,2026-10-19,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0429,2026-10-24,2026-10-19,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0430,2026-10-24,2026-10-19,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0431,2026-10-24,2026-10-19,6 Sat,17h,grape,4,yes,open swim,Sofia
+P0432,2026-10-24,2026-10-19,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0433,2026-10-24,2026-10-19,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0434,2026-10-26,2026-10-26,1 Mon,09h,strawberry,4,yes,open swim,Otto
+P0435,2026-10-26,2026-10-26,1 Mon,10h,lime,4,yes,kids' swimming,Otto
+P0436,2026-10-26,2026-10-26,1 Mon,11h,passion fruit,4,yes,open swim,Otto
+P0437,2026-10-26,2026-10-26,1 Mon,12h,lime,4,yes,open swim,Otto
+P0438,2026-10-26,2026-10-26,1 Mon,13h,lime,4,yes,open swim,Otto
+P0439,2026-10-26,2026-10-26,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P0440,2026-10-26,2026-10-26,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0441,2026-10-26,2026-10-26,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0442,2026-10-26,2026-10-26,1 Mon,16h,lime,4,yes,open swim,Otto
+P0443,2026-10-26,2026-10-26,1 Mon,16h,lime,4,yes,open swim,Otto
+P0444,2026-10-26,2026-10-26,1 Mon,16h,lime,4,yes,open swim,Otto
+P0445,2026-10-26,2026-10-26,1 Mon,16h,passion fruit,4,yes,open swim,Otto
+P0446,2026-10-26,2026-10-26,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0447,2026-10-26,2026-10-26,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0448,2026-10-26,2026-10-26,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0449,2026-10-26,2026-10-26,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0450,2026-10-27,2026-10-26,2 Tue,10h,lime,4,yes,kids' swimming,Nina
+P0451,2026-10-27,2026-10-26,2 Tue,11h,coconut,4,yes,open swim,Nina
+P0452,2026-10-27,2026-10-26,2 Tue,11h,coconut,4,yes,open swim,Nina
+P0453,2026-10-27,2026-10-26,2 Tue,11h,strawberry,4,yes,open swim,Nina
+P0454,2026-10-27,2026-10-26,2 Tue,12h,passion fruit,4,yes,open swim,Nina
+P0455,2026-10-27,2026-10-26,2 Tue,13h,coconut,4,yes,open swim,Nina
+P0456,2026-10-27,2026-10-26,2 Tue,13h,passion fruit,4,yes,open swim,Nina
+P0457,2026-10-27,2026-10-26,2 Tue,13h,passion fruit,4,yes,open swim,Nina
+P0458,2026-10-27,2026-10-26,2 Tue,16h,grape,4,yes,open swim,Nina
+P0459,2026-10-27,2026-10-26,2 Tue,16h,grape,4,yes,open swim,Nina
+P0460,2026-10-27,2026-10-26,2 Tue,16h,grape,4,yes,open swim,Nina
+P0461,2026-10-27,2026-10-26,2 Tue,16h,lime,4,yes,open swim,Nina
+P0462,2026-10-27,2026-10-26,2 Tue,16h,passion fruit,4,yes,open swim,Nina
+P0463,2026-10-27,2026-10-26,2 Tue,17h,strawberry,4,yes,team practice,Nina
+P0464,2026-10-28,2026-10-26,3 Wed,11h,coconut,4,yes,open swim,Otto
+P0465,2026-10-28,2026-10-26,3 Wed,11h,grape,4,yes,open swim,Otto
+P0466,2026-10-28,2026-10-26,3 Wed,11h,grape,4,yes,open swim,Otto
+P0467,2026-10-28,2026-10-26,3 Wed,11h,grape,4,yes,open swim,Otto
+P0468,2026-10-28,2026-10-26,3 Wed,12h,strawberry,4,yes,open swim,Otto
+P0469,2026-10-28,2026-10-26,3 Wed,13h,grape,4,yes,open swim,Otto
+P0470,2026-10-28,2026-10-26,3 Wed,13h,strawberry,4,yes,open swim,Otto
+P0471,2026-10-28,2026-10-26,3 Wed,14h,lime,4,yes,open swim,Otto
+P0472,2026-10-28,2026-10-26,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P0473,2026-10-28,2026-10-26,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P0474,2026-10-28,2026-10-26,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0475,2026-10-28,2026-10-26,3 Wed,15h,passion fruit,4,yes,adult swimming,Otto
+P0476,2026-10-28,2026-10-26,3 Wed,15h,strawberry,4,yes,adult swimming,Otto
+P0477,2026-10-28,2026-10-26,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0478,2026-10-28,2026-10-26,3 Wed,17h,grape,4,yes,open swim,Otto
+P0479,2026-10-28,2026-10-26,3 Wed,17h,strawberry,4,yes,open swim,Otto
+P0480,2026-10-28,2026-10-26,3 Wed,17h,strawberry,4,yes,open swim,Otto
+P0481,2026-10-29,2026-10-26,4 Thu,09h,lime,4,yes,open swim,Nina
+P0482,2026-10-29,2026-10-26,4 Thu,10h,coconut,4,yes,kids' swimming,Nina
+P0483,2026-10-29,2026-10-26,4 Thu,10h,grape,4,yes,kids' swimming,Nina
+P0484,2026-10-29,2026-10-26,4 Thu,10h,lime,4,yes,kids' swimming,Nina
+P0485,2026-10-29,2026-10-26,4 Thu,10h,passion fruit,4,yes,kids' swimming,Nina
+P0486,2026-10-29,2026-10-26,4 Thu,10h,passion fruit,4,yes,kids' swimming,Nina
+P0487,2026-10-29,2026-10-26,4 Thu,11h,coconut,4,yes,open swim,Nina
+P0488,2026-10-29,2026-10-26,4 Thu,11h,lime,4,yes,open swim,Nina
+P0489,2026-10-29,2026-10-26,4 Thu,13h,grape,4,yes,open swim,Nina
+P0490,2026-10-29,2026-10-26,4 Thu,14h,strawberry,4,yes,open swim,Nina
+P0491,2026-10-29,2026-10-26,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0492,2026-10-29,2026-10-26,4 Thu,16h,grape,4,yes,open swim,Nina
+P0493,2026-10-29,2026-10-26,4 Thu,16h,lime,4,yes,open swim,Nina
+P0494,2026-10-29,2026-10-26,4 Thu,16h,lime,4,yes,open swim,Nina
+P0495,2026-10-29,2026-10-26,4 Thu,16h,lime,4,yes,open swim,Nina
+P0496,2026-10-29,2026-10-26,4 Thu,16h,passion fruit,4,yes,open swim,Nina
+P0497,2026-10-29,2026-10-26,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0498,2026-10-29,2026-10-26,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0499,2026-10-29,2026-10-26,4 Thu,17h,passion fruit,4,yes,team practice,Nina
+P0500,2026-10-30,2026-10-26,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P0501,2026-10-30,2026-10-26,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0502,2026-10-30,2026-10-26,5 Fri,11h,passion fruit,4,yes,open swim,Otto
+P0503,2026-10-30,2026-10-26,5 Fri,11h,passion fruit,4,yes,open swim,Otto
+P0504,2026-10-30,2026-10-26,5 Fri,11h,passion fruit,4,yes,open swim,Otto
+P0505,2026-10-30,2026-10-26,5 Fri,13h,grape,4,yes,open swim,Otto
+P0506,2026-10-30,2026-10-26,5 Fri,13h,grape,4,yes,open swim,Otto
+P0507,2026-10-30,2026-10-26,5 Fri,13h,strawberry,4,yes,open swim,Otto
+P0508,2026-10-30,2026-10-26,5 Fri,13h,strawberry,4,yes,open swim,Otto
+P0509,2026-10-30,2026-10-26,5 Fri,14h,coconut,4,yes,open swim,Otto
+P0510,2026-10-30,2026-10-26,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P0511,2026-10-30,2026-10-26,5 Fri,16h,coconut,4,yes,open swim,Otto
+P0512,2026-10-30,2026-10-26,5 Fri,16h,passion fruit,4,yes,open swim,Otto
+P0513,2026-10-30,2026-10-26,5 Fri,16h,strawberry,4,yes,open swim,Otto
+P0514,2026-10-30,2026-10-26,5 Fri,17h,coconut,4,yes,open swim,Otto
+P0515,2026-10-30,2026-10-26,5 Fri,17h,lime,4,yes,open swim,Otto
+P0516,2026-10-30,2026-10-26,5 Fri,17h,lime,4,yes,open swim,Otto
+P0517,2026-10-31,2026-10-26,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0518,2026-10-31,2026-10-26,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0519,2026-10-31,2026-10-26,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P0520,2026-10-31,2026-10-26,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0521,2026-10-31,2026-10-26,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0522,2026-10-31,2026-10-26,6 Sat,09h,strawberry,4,yes,kids' swimming,Sofia
+P0523,2026-10-31,2026-10-26,6 Sat,09h,strawberry,4,yes,kids' swimming,Sofia
+P0524,2026-10-31,2026-10-26,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0525,2026-10-31,2026-10-26,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0526,2026-10-31,2026-10-26,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0527,2026-10-31,2026-10-26,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0528,2026-10-31,2026-10-26,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0529,2026-10-31,2026-10-26,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0530,2026-10-31,2026-10-26,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P0531,2026-10-31,2026-10-26,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0532,2026-10-31,2026-10-26,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0533,2026-10-31,2026-10-26,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0534,2026-10-31,2026-10-26,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0535,2026-10-31,2026-10-26,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0536,2026-10-31,2026-10-26,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0537,2026-10-31,2026-10-26,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0538,2026-10-31,2026-10-26,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0539,2026-10-31,2026-10-26,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0540,2026-10-31,2026-10-26,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0541,2026-10-31,2026-10-26,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0542,2026-10-31,2026-10-26,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0543,2026-10-31,2026-10-26,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0544,2026-10-31,2026-10-26,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0545,2026-10-31,2026-10-26,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0546,2026-10-31,2026-10-26,6 Sat,12h,passion fruit,4,yes,open swim,Sofia
+P0547,2026-10-31,2026-10-26,6 Sat,13h,coconut,4,no,open swim,Sofia
+P0548,2026-10-31,2026-10-26,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P0549,2026-10-31,2026-10-26,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0550,2026-10-31,2026-10-26,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0551,2026-10-31,2026-10-26,6 Sat,14h,grape,4,yes,open swim,Sofia
+P0552,2026-10-31,2026-10-26,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0553,2026-10-31,2026-10-26,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0554,2026-10-31,2026-10-26,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0555,2026-10-31,2026-10-26,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0556,2026-10-31,2026-10-26,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0557,2026-10-31,2026-10-26,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0558,2026-10-31,2026-10-26,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0559,2026-10-31,2026-10-26,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0560,2026-10-31,2026-10-26,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0561,2026-10-31,2026-10-26,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0562,2026-10-31,2026-10-26,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P0563,2026-10-31,2026-10-26,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0564,2026-10-31,2026-10-26,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0565,2026-10-31,2026-10-26,6 Sat,16h,grape,4,yes,open swim,Sofia
+P0566,2026-10-31,2026-10-26,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P0567,2026-10-31,2026-10-26,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P0568,2026-10-31,2026-10-26,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0569,2026-10-31,2026-10-26,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0570,2026-10-31,2026-10-26,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0571,2026-10-31,2026-10-26,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0572,2026-10-31,2026-10-26,6 Sat,17h,grape,4,yes,open swim,Sofia
+P0573,2026-10-31,2026-10-26,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0574,2026-10-31,2026-10-26,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0575,2026-11-02,2026-11-02,1 Mon,09h,grape,4,no,open swim,Otto
+P0576,2026-11-02,2026-11-02,1 Mon,10h,coconut,4,no,kids' swimming,Otto
+P0577,2026-11-02,2026-11-02,1 Mon,10h,coconut,4,yes,kids' swimming,Otto
+P0578,2026-11-02,2026-11-02,1 Mon,10h,strawberry,4,no,kids' swimming,Otto
+P0579,2026-11-02,2026-11-02,1 Mon,13h,coconut,4,yes,open swim,Otto
+P0580,2026-11-02,2026-11-02,1 Mon,13h,grape,4,yes,open swim,Otto
+P0581,2026-11-02,2026-11-02,1 Mon,14h,lime,4,yes,open swim,Otto
+P0582,2026-11-02,2026-11-02,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P0583,2026-11-02,2026-11-02,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P0584,2026-11-02,2026-11-02,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P0585,2026-11-02,2026-11-02,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P0586,2026-11-02,2026-11-02,1 Mon,15h,lime,4,yes,adult swimming,Otto
+P0587,2026-11-02,2026-11-02,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0588,2026-11-02,2026-11-02,1 Mon,16h,lime,4,yes,open swim,Otto
+P0589,2026-11-02,2026-11-02,1 Mon,16h,passion fruit,4,yes,open swim,Otto
+P0590,2026-11-02,2026-11-02,1 Mon,16h,strawberry,4,yes,open swim,Otto
+P0591,2026-11-02,2026-11-02,1 Mon,17h,grape,4,yes,open swim,Otto
+P0592,2026-11-02,2026-11-02,1 Mon,17h,grape,4,yes,open swim,Otto
+P0593,2026-11-02,2026-11-02,1 Mon,17h,grape,4,yes,open swim,Otto
+P0594,2026-11-02,2026-11-02,1 Mon,17h,lime,4,yes,open swim,Otto
+P0595,2026-11-03,2026-11-02,2 Tue,09h,coconut,4,yes,open swim,Nina
+P0596,2026-11-03,2026-11-02,2 Tue,09h,lime,4,yes,open swim,Nina
+P0597,2026-11-03,2026-11-02,2 Tue,09h,strawberry,4,yes,open swim,Nina
+P0598,2026-11-03,2026-11-02,2 Tue,10h,passion fruit,4,yes,kids' swimming,Nina
+P0599,2026-11-03,2026-11-02,2 Tue,10h,strawberry,4,yes,kids' swimming,Nina
+P0600,2026-11-03,2026-11-02,2 Tue,11h,coconut,4,yes,open swim,Nina
+P0601,2026-11-03,2026-11-02,2 Tue,11h,strawberry,4,yes,open swim,Nina
+P0602,2026-11-03,2026-11-02,2 Tue,12h,lime,4,yes,open swim,Nina
+P0603,2026-11-03,2026-11-02,2 Tue,12h,lime,4,yes,open swim,Nina
+P0604,2026-11-03,2026-11-02,2 Tue,13h,grape,4,yes,open swim,Nina
+P0605,2026-11-03,2026-11-02,2 Tue,14h,coconut,4,yes,open swim,Nina
+P0606,2026-11-03,2026-11-02,2 Tue,14h,grape,4,yes,open swim,Nina
+P0607,2026-11-03,2026-11-02,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0608,2026-11-03,2026-11-02,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0609,2026-11-03,2026-11-02,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0610,2026-11-03,2026-11-02,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0611,2026-11-03,2026-11-02,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0612,2026-11-03,2026-11-02,2 Tue,17h,coconut,4,yes,team practice,Nina
+P0613,2026-11-03,2026-11-02,2 Tue,17h,grape,4,yes,team practice,Nina
+P0614,2026-11-03,2026-11-02,2 Tue,17h,lime,4,no,team practice,Nina
+P0615,2026-11-04,2026-11-02,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P0616,2026-11-04,2026-11-02,3 Wed,10h,lime,4,yes,kids' swimming,Otto
+P0617,2026-11-04,2026-11-02,3 Wed,10h,passion fruit,4,yes,kids' swimming,Otto
+P0618,2026-11-04,2026-11-02,3 Wed,12h,lime,4,yes,open swim,Otto
+P0619,2026-11-04,2026-11-02,3 Wed,13h,coconut,4,yes,open swim,Otto
+P0620,2026-11-04,2026-11-02,3 Wed,13h,lime,4,yes,open swim,Otto
+P0621,2026-11-04,2026-11-02,3 Wed,14h,coconut,4,yes,open swim,Otto
+P0622,2026-11-04,2026-11-02,3 Wed,14h,coconut,4,yes,open swim,Otto
+P0623,2026-11-04,2026-11-02,3 Wed,14h,lime,4,yes,open swim,Otto
+P0624,2026-11-04,2026-11-02,3 Wed,14h,lime,4,yes,open swim,Otto
+P0625,2026-11-04,2026-11-02,3 Wed,14h,strawberry,4,yes,open swim,Otto
+P0626,2026-11-04,2026-11-02,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0627,2026-11-04,2026-11-02,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0628,2026-11-04,2026-11-02,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0629,2026-11-04,2026-11-02,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0630,2026-11-04,2026-11-02,3 Wed,16h,grape,4,yes,open swim,Otto
+P0631,2026-11-04,2026-11-02,3 Wed,16h,lime,4,yes,open swim,Otto
+P0632,2026-11-04,2026-11-02,3 Wed,17h,coconut,4,yes,open swim,Otto
+P0633,2026-11-04,2026-11-02,3 Wed,17h,grape,4,yes,open swim,Otto
+P0634,2026-11-04,2026-11-02,3 Wed,17h,lime,4,yes,open swim,Otto
+P0635,2026-11-04,2026-11-02,3 Wed,17h,lime,4,yes,open swim,Otto
+P0636,2026-11-05,2026-11-02,4 Thu,09h,grape,4,yes,open swim,Nina
+P0637,2026-11-05,2026-11-02,4 Thu,09h,strawberry,4,yes,open swim,Nina
+P0638,2026-11-05,2026-11-02,4 Thu,10h,coconut,4,yes,kids' swimming,Nina
+P0639,2026-11-05,2026-11-02,4 Thu,10h,grape,4,yes,kids' swimming,Nina
+P0640,2026-11-05,2026-11-02,4 Thu,10h,lime,4,yes,kids' swimming,Nina
+P0641,2026-11-05,2026-11-02,4 Thu,12h,coconut,4,yes,open swim,Nina
+P0642,2026-11-05,2026-11-02,4 Thu,12h,passion fruit,4,yes,open swim,Nina
+P0643,2026-11-05,2026-11-02,4 Thu,13h,grape,4,yes,open swim,Nina
+P0644,2026-11-05,2026-11-02,4 Thu,13h,lime,4,yes,open swim,Nina
+P0645,2026-11-05,2026-11-02,4 Thu,14h,coconut,4,yes,open swim,Nina
+P0646,2026-11-05,2026-11-02,4 Thu,14h,grape,4,yes,open swim,Nina
+P0647,2026-11-05,2026-11-02,4 Thu,15h,coconut,4,yes,water aerobics,Nina
+P0648,2026-11-05,2026-11-02,4 Thu,15h,passion fruit,4,yes,water aerobics,Nina
+P0649,2026-11-05,2026-11-02,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0650,2026-11-05,2026-11-02,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0651,2026-11-05,2026-11-02,4 Thu,16h,lime,4,yes,open swim,Nina
+P0652,2026-11-05,2026-11-02,4 Thu,16h,lime,4,yes,open swim,Nina
+P0653,2026-11-05,2026-11-02,4 Thu,17h,coconut,4,yes,team practice,Nina
+P0654,2026-11-05,2026-11-02,4 Thu,17h,grape,4,yes,team practice,Nina
+P0655,2026-11-05,2026-11-02,4 Thu,17h,strawberry,4,yes,team practice,Nina
+P0656,2026-11-06,2026-11-02,5 Fri,09h,grape,4,yes,open swim,Otto
+P0657,2026-11-06,2026-11-02,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0658,2026-11-06,2026-11-02,5 Fri,10h,strawberry,4,yes,kids' swimming,Otto
+P0659,2026-11-06,2026-11-02,5 Fri,10h,strawberry,4,yes,kids' swimming,Otto
+P0660,2026-11-06,2026-11-02,5 Fri,11h,coconut,4,no,open swim,Otto
+P0661,2026-11-06,2026-11-02,5 Fri,11h,coconut,4,yes,open swim,Otto
+P0662,2026-11-06,2026-11-02,5 Fri,11h,grape,4,yes,open swim,Otto
+P0663,2026-11-06,2026-11-02,5 Fri,11h,strawberry,4,yes,open swim,Otto
+P0664,2026-11-06,2026-11-02,5 Fri,13h,grape,4,yes,open swim,Otto
+P0665,2026-11-06,2026-11-02,5 Fri,13h,passion fruit,4,yes,open swim,Otto
+P0666,2026-11-06,2026-11-02,5 Fri,14h,coconut,4,yes,open swim,Otto
+P0667,2026-11-06,2026-11-02,5 Fri,14h,grape,4,yes,open swim,Otto
+P0668,2026-11-06,2026-11-02,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P0669,2026-11-06,2026-11-02,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P0670,2026-11-06,2026-11-02,5 Fri,15h,lime,4,yes,adult swimming,Otto
+P0671,2026-11-06,2026-11-02,5 Fri,16h,lime,4,yes,open swim,Otto
+P0672,2026-11-06,2026-11-02,5 Fri,17h,lime,4,yes,open swim,Otto
+P0673,2026-11-06,2026-11-02,5 Fri,17h,passion fruit,4,yes,open swim,Otto
+P0674,2026-11-06,2026-11-02,5 Fri,17h,passion fruit,4,yes,open swim,Otto
+P0675,2026-11-06,2026-11-02,5 Fri,17h,strawberry,4,yes,open swim,Otto
+P0676,2026-11-07,2026-11-02,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P0677,2026-11-07,2026-11-02,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0678,2026-11-07,2026-11-02,6 Sat,09h,strawberry,4,yes,kids' swimming,Sofia
+P0679,2026-11-07,2026-11-02,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0680,2026-11-07,2026-11-02,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0681,2026-11-07,2026-11-02,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0682,2026-11-07,2026-11-02,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0683,2026-11-07,2026-11-02,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0684,2026-11-07,2026-11-02,6 Sat,10h,lime,4,yes,open swim,Sofia
+P0685,2026-11-07,2026-11-02,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0686,2026-11-07,2026-11-02,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0687,2026-11-07,2026-11-02,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P0688,2026-11-07,2026-11-02,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0689,2026-11-07,2026-11-02,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0690,2026-11-07,2026-11-02,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0691,2026-11-07,2026-11-02,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0692,2026-11-07,2026-11-02,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0693,2026-11-07,2026-11-02,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0694,2026-11-07,2026-11-02,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0695,2026-11-07,2026-11-02,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P0696,2026-11-07,2026-11-02,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0697,2026-11-07,2026-11-02,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0698,2026-11-07,2026-11-02,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P0699,2026-11-07,2026-11-02,6 Sat,13h,passion fruit,4,yes,open swim,Sofia
+P0700,2026-11-07,2026-11-02,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0701,2026-11-07,2026-11-02,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0702,2026-11-07,2026-11-02,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0703,2026-11-07,2026-11-02,6 Sat,14h,grape,4,yes,open swim,Sofia
+P0704,2026-11-07,2026-11-02,6 Sat,14h,grape,4,yes,open swim,Sofia
+P0705,2026-11-07,2026-11-02,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0706,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0707,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0708,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0709,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0710,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0711,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0712,2026-11-07,2026-11-02,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0713,2026-11-07,2026-11-02,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0714,2026-11-07,2026-11-02,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0715,2026-11-07,2026-11-02,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0716,2026-11-07,2026-11-02,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0717,2026-11-07,2026-11-02,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0718,2026-11-07,2026-11-02,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P0719,2026-11-07,2026-11-02,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P0720,2026-11-07,2026-11-02,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0721,2026-11-07,2026-11-02,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0722,2026-11-07,2026-11-02,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0723,2026-11-07,2026-11-02,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0724,2026-11-07,2026-11-02,6 Sat,16h,grape,4,yes,open swim,Sofia
+P0725,2026-11-07,2026-11-02,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0726,2026-11-07,2026-11-02,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0727,2026-11-07,2026-11-02,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0728,2026-11-07,2026-11-02,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0729,2026-11-07,2026-11-02,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0730,2026-11-07,2026-11-02,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0731,2026-11-07,2026-11-02,6 Sat,17h,grape,4,yes,open swim,Sofia
+P0732,2026-11-07,2026-11-02,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0733,2026-11-07,2026-11-02,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P0734,2026-11-07,2026-11-02,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P0735,2026-11-07,2026-11-02,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P0736,2026-11-09,2026-11-09,1 Mon,09h,lime,4,yes,open swim,Otto
+P0737,2026-11-09,2026-11-09,1 Mon,09h,lime,4,yes,open swim,Otto
+P0738,2026-11-09,2026-11-09,1 Mon,10h,lime,4,yes,kids' swimming,Otto
+P0739,2026-11-09,2026-11-09,1 Mon,10h,passion fruit,4,yes,kids' swimming,Otto
+P0740,2026-11-09,2026-11-09,1 Mon,11h,passion fruit,4,yes,open swim,Otto
+P0741,2026-11-09,2026-11-09,1 Mon,12h,grape,4,yes,open swim,Otto
+P0742,2026-11-09,2026-11-09,1 Mon,13h,strawberry,4,yes,open swim,Otto
+P0743,2026-11-09,2026-11-09,1 Mon,14h,coconut,4,yes,open swim,Otto
+P0744,2026-11-09,2026-11-09,1 Mon,14h,grape,4,yes,open swim,Otto
+P0745,2026-11-09,2026-11-09,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P0746,2026-11-09,2026-11-09,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P0747,2026-11-09,2026-11-09,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P0748,2026-11-09,2026-11-09,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P0749,2026-11-09,2026-11-09,1 Mon,15h,lime,4,yes,adult swimming,Otto
+P0750,2026-11-09,2026-11-09,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0751,2026-11-09,2026-11-09,1 Mon,16h,grape,4,yes,open swim,Otto
+P0752,2026-11-09,2026-11-09,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0753,2026-11-09,2026-11-09,1 Mon,17h,grape,4,yes,open swim,Otto
+P0754,2026-11-09,2026-11-09,1 Mon,17h,lime,4,yes,open swim,Otto
+P0755,2026-11-09,2026-11-09,1 Mon,17h,passion fruit,4,yes,open swim,Otto
+P0756,2026-11-10,2026-11-09,2 Tue,09h,coconut,4,yes,open swim,Nina
+P0757,2026-11-10,2026-11-09,2 Tue,09h,lime,4,yes,open swim,Nina
+P0758,2026-11-10,2026-11-09,2 Tue,10h,coconut,4,yes,kids' swimming,Nina
+P0759,2026-11-10,2026-11-09,2 Tue,10h,coconut,4,yes,kids' swimming,Nina
+P0760,2026-11-10,2026-11-09,2 Tue,10h,strawberry,4,yes,kids' swimming,Nina
+P0761,2026-11-10,2026-11-09,2 Tue,12h,grape,4,yes,open swim,Nina
+P0762,2026-11-10,2026-11-09,2 Tue,12h,grape,4,yes,open swim,Nina
+P0763,2026-11-10,2026-11-09,2 Tue,12h,grape,4,yes,open swim,Nina
+P0764,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0765,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0766,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0767,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0768,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0769,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0770,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0771,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0772,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0773,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0774,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0775,2026-11-10,2026-11-09,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0776,2026-11-10,2026-11-09,2 Tue,15h,grape,4,yes,water aerobics,Nina
+P0777,2026-11-10,2026-11-09,2 Tue,15h,strawberry,4,yes,water aerobics,Nina
+P0778,2026-11-10,2026-11-09,2 Tue,16h,coconut,4,yes,open swim,Nina
+P0779,2026-11-10,2026-11-09,2 Tue,16h,grape,4,yes,open swim,Nina
+P0780,2026-11-10,2026-11-09,2 Tue,16h,grape,4,yes,open swim,Nina
+P0781,2026-11-10,2026-11-09,2 Tue,16h,grape,4,yes,open swim,Nina
+P0782,2026-11-10,2026-11-09,2 Tue,16h,lime,4,yes,open swim,Nina
+P0783,2026-11-10,2026-11-09,2 Tue,16h,lime,4,yes,open swim,Nina
+P0784,2026-11-10,2026-11-09,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P0785,2026-11-10,2026-11-09,2 Tue,17h,lime,4,yes,team practice,Nina
+P0786,2026-11-11,2026-11-09,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P0787,2026-11-11,2026-11-09,3 Wed,13h,coconut,4,yes,open swim,Otto
+P0788,2026-11-11,2026-11-09,3 Wed,14h,lime,4,yes,open swim,Otto
+P0789,2026-11-11,2026-11-09,3 Wed,14h,passion fruit,4,yes,open swim,Otto
+P0790,2026-11-11,2026-11-09,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P0791,2026-11-11,2026-11-09,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P0792,2026-11-11,2026-11-09,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P0793,2026-11-11,2026-11-09,3 Wed,15h,strawberry,4,yes,adult swimming,Otto
+P0794,2026-11-11,2026-11-09,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0795,2026-11-11,2026-11-09,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0796,2026-11-11,2026-11-09,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0797,2026-11-11,2026-11-09,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0798,2026-11-11,2026-11-09,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0799,2026-11-11,2026-11-09,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0800,2026-11-11,2026-11-09,3 Wed,17h,grape,4,yes,open swim,Otto
+P0801,2026-11-11,2026-11-09,3 Wed,17h,strawberry,4,yes,open swim,Otto
+P0802,2026-11-12,2026-11-09,4 Thu,09h,lime,4,yes,open swim,Nina
+P0803,2026-11-12,2026-11-09,4 Thu,12h,coconut,4,yes,open swim,Nina
+P0804,2026-11-12,2026-11-09,4 Thu,13h,coconut,4,yes,open swim,Nina
+P0805,2026-11-12,2026-11-09,4 Thu,14h,lime,4,yes,open swim,Nina
+P0806,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0807,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0808,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0809,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0810,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0811,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0812,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0813,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0814,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0815,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0816,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0817,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0818,2026-11-12,2026-11-09,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0819,2026-11-12,2026-11-09,4 Thu,15h,grape,4,yes,water aerobics,Nina
+P0820,2026-11-12,2026-11-09,4 Thu,15h,grape,4,yes,water aerobics,Nina
+P0821,2026-11-12,2026-11-09,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0822,2026-11-12,2026-11-09,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0823,2026-11-12,2026-11-09,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0824,2026-11-12,2026-11-09,4 Thu,16h,grape,4,yes,open swim,Nina
+P0825,2026-11-12,2026-11-09,4 Thu,16h,grape,4,yes,open swim,Nina
+P0826,2026-11-12,2026-11-09,4 Thu,16h,lime,4,yes,open swim,Nina
+P0827,2026-11-12,2026-11-09,4 Thu,16h,lime,4,yes,open swim,Nina
+P0828,2026-11-12,2026-11-09,4 Thu,16h,passion fruit,4,yes,open swim,Nina
+P0829,2026-11-12,2026-11-09,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0830,2026-11-12,2026-11-09,4 Thu,17h,coconut,4,yes,team practice,Nina
+P0831,2026-11-12,2026-11-09,4 Thu,17h,grape,4,yes,team practice,Nina
+P0832,2026-11-12,2026-11-09,4 Thu,17h,grape,4,yes,team practice,Nina
+P0833,2026-11-12,2026-11-09,4 Thu,17h,passion fruit,4,yes,team practice,Nina
+P0834,2026-11-12,2026-11-09,4 Thu,17h,passion fruit,4,yes,team practice,Nina
+P0835,2026-11-13,2026-11-09,5 Fri,09h,coconut,4,yes,open swim,Otto
+P0836,2026-11-13,2026-11-09,5 Fri,09h,coconut,4,yes,open swim,Otto
+P0837,2026-11-13,2026-11-09,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P0838,2026-11-13,2026-11-09,5 Fri,12h,coconut,4,yes,open swim,Otto
+P0839,2026-11-13,2026-11-09,5 Fri,12h,passion fruit,4,yes,open swim,Otto
+P0840,2026-11-13,2026-11-09,5 Fri,13h,grape,4,yes,open swim,Otto
+P0841,2026-11-13,2026-11-09,5 Fri,14h,coconut,4,yes,open swim,Otto
+P0842,2026-11-13,2026-11-09,5 Fri,14h,grape,4,yes,open swim,Otto
+P0843,2026-11-13,2026-11-09,5 Fri,14h,lime,4,yes,open swim,Otto
+P0844,2026-11-13,2026-11-09,5 Fri,14h,lime,4,yes,open swim,Otto
+P0845,2026-11-13,2026-11-09,5 Fri,14h,passion fruit,4,yes,open swim,Otto
+P0846,2026-11-13,2026-11-09,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P0847,2026-11-13,2026-11-09,5 Fri,15h,lime,4,yes,adult swimming,Otto
+P0848,2026-11-13,2026-11-09,5 Fri,16h,grape,4,yes,open swim,Otto
+P0849,2026-11-13,2026-11-09,5 Fri,16h,lime,4,yes,open swim,Otto
+P0850,2026-11-13,2026-11-09,5 Fri,16h,lime,4,yes,open swim,Otto
+P0851,2026-11-13,2026-11-09,5 Fri,17h,coconut,4,yes,open swim,Otto
+P0852,2026-11-14,2026-11-09,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P0853,2026-11-14,2026-11-09,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P0854,2026-11-14,2026-11-09,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P0855,2026-11-14,2026-11-09,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0856,2026-11-14,2026-11-09,6 Sat,09h,passion fruit,4,yes,kids' swimming,Sofia
+P0857,2026-11-14,2026-11-09,6 Sat,09h,strawberry,4,yes,kids' swimming,Sofia
+P0858,2026-11-14,2026-11-09,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0859,2026-11-14,2026-11-09,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0860,2026-11-14,2026-11-09,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0861,2026-11-14,2026-11-09,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P0862,2026-11-14,2026-11-09,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0863,2026-11-14,2026-11-09,6 Sat,10h,grape,4,yes,open swim,Sofia
+P0864,2026-11-14,2026-11-09,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P0865,2026-11-14,2026-11-09,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P0866,2026-11-14,2026-11-09,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0867,2026-11-14,2026-11-09,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P0868,2026-11-14,2026-11-09,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0869,2026-11-14,2026-11-09,6 Sat,11h,grape,4,yes,open swim,Sofia
+P0870,2026-11-14,2026-11-09,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0871,2026-11-14,2026-11-09,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0872,2026-11-14,2026-11-09,6 Sat,11h,lime,4,yes,open swim,Sofia
+P0873,2026-11-14,2026-11-09,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P0874,2026-11-14,2026-11-09,6 Sat,12h,grape,4,yes,open swim,Sofia
+P0875,2026-11-14,2026-11-09,6 Sat,12h,grape,4,yes,open swim,Sofia
+P0876,2026-11-14,2026-11-09,6 Sat,12h,lime,4,yes,open swim,Sofia
+P0877,2026-11-14,2026-11-09,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P0878,2026-11-14,2026-11-09,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P0879,2026-11-14,2026-11-09,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P0880,2026-11-14,2026-11-09,6 Sat,13h,strawberry,4,yes,open swim,Sofia
+P0881,2026-11-14,2026-11-09,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P0882,2026-11-14,2026-11-09,6 Sat,14h,grape,4,yes,open swim,Sofia
+P0883,2026-11-14,2026-11-09,6 Sat,14h,lime,4,yes,open swim,Sofia
+P0884,2026-11-14,2026-11-09,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P0885,2026-11-14,2026-11-09,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P0886,2026-11-14,2026-11-09,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0887,2026-11-14,2026-11-09,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0888,2026-11-14,2026-11-09,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P0889,2026-11-14,2026-11-09,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0890,2026-11-14,2026-11-09,6 Sat,15h,grape,4,yes,open swim,Sofia
+P0891,2026-11-14,2026-11-09,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0892,2026-11-14,2026-11-09,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0893,2026-11-14,2026-11-09,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0894,2026-11-14,2026-11-09,6 Sat,15h,lime,4,yes,open swim,Sofia
+P0895,2026-11-14,2026-11-09,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P0896,2026-11-14,2026-11-09,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0897,2026-11-14,2026-11-09,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0898,2026-11-14,2026-11-09,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P0899,2026-11-14,2026-11-09,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P0900,2026-11-14,2026-11-09,6 Sat,16h,grape,4,yes,open swim,Sofia
+P0901,2026-11-14,2026-11-09,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0902,2026-11-14,2026-11-09,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0903,2026-11-14,2026-11-09,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0904,2026-11-14,2026-11-09,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0905,2026-11-14,2026-11-09,6 Sat,16h,lime,4,yes,open swim,Sofia
+P0906,2026-11-14,2026-11-09,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0907,2026-11-14,2026-11-09,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P0908,2026-11-14,2026-11-09,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0909,2026-11-14,2026-11-09,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P0910,2026-11-14,2026-11-09,6 Sat,17h,grape,4,yes,open swim,Sofia
+P0911,2026-11-14,2026-11-09,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0912,2026-11-14,2026-11-09,6 Sat,17h,lime,4,yes,open swim,Sofia
+P0913,2026-11-14,2026-11-09,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P0914,2026-11-14,2026-11-09,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0915,2026-11-14,2026-11-09,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0916,2026-11-14,2026-11-09,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P0917,2026-11-16,2026-11-16,1 Mon,09h,coconut,4,yes,open swim,Otto
+P0918,2026-11-16,2026-11-16,1 Mon,09h,lime,4,yes,open swim,Otto
+P0919,2026-11-16,2026-11-16,1 Mon,11h,lime,4,yes,open swim,Otto
+P0920,2026-11-16,2026-11-16,1 Mon,11h,strawberry,4,yes,open swim,Otto
+P0921,2026-11-16,2026-11-16,1 Mon,12h,grape,4,yes,open swim,Otto
+P0922,2026-11-16,2026-11-16,1 Mon,12h,strawberry,4,yes,open swim,Otto
+P0923,2026-11-16,2026-11-16,1 Mon,14h,lime,4,yes,open swim,Otto
+P0924,2026-11-16,2026-11-16,1 Mon,14h,passion fruit,4,yes,open swim,Otto
+P0925,2026-11-16,2026-11-16,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P0926,2026-11-16,2026-11-16,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P0927,2026-11-16,2026-11-16,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P0928,2026-11-16,2026-11-16,1 Mon,16h,coconut,4,yes,open swim,Otto
+P0929,2026-11-16,2026-11-16,1 Mon,16h,grape,4,yes,open swim,Otto
+P0930,2026-11-16,2026-11-16,1 Mon,16h,passion fruit,4,yes,open swim,Otto
+P0931,2026-11-16,2026-11-16,1 Mon,17h,coconut,4,yes,open swim,Otto
+P0932,2026-11-16,2026-11-16,1 Mon,17h,grape,4,yes,open swim,Otto
+P0933,2026-11-16,2026-11-16,1 Mon,17h,lime,4,yes,open swim,Otto
+P0934,2026-11-17,2026-11-16,2 Tue,09h,grape,4,yes,open swim,Nina
+P0935,2026-11-17,2026-11-16,2 Tue,09h,strawberry,4,yes,open swim,Nina
+P0936,2026-11-17,2026-11-16,2 Tue,11h,coconut,4,yes,open swim,Nina
+P0937,2026-11-17,2026-11-16,2 Tue,11h,coconut,4,yes,open swim,Nina
+P0938,2026-11-17,2026-11-16,2 Tue,12h,passion fruit,4,yes,open swim,Nina
+P0939,2026-11-17,2026-11-16,2 Tue,13h,grape,4,yes,open swim,Nina
+P0940,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0941,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0942,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0943,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0944,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0945,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0946,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0947,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0948,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0949,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0950,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0951,2026-11-17,2026-11-16,2 Tue,15h,grape,4,no,water aerobics,Nina
+P0952,2026-11-17,2026-11-16,2 Tue,15h,passion fruit,4,yes,water aerobics,Nina
+P0953,2026-11-17,2026-11-16,2 Tue,16h,grape,4,yes,open swim,Nina
+P0954,2026-11-17,2026-11-16,2 Tue,16h,lime,4,yes,open swim,Nina
+P0955,2026-11-17,2026-11-16,2 Tue,16h,lime,4,yes,open swim,Nina
+P0956,2026-11-17,2026-11-16,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P0957,2026-11-17,2026-11-16,2 Tue,17h,grape,4,yes,team practice,Nina
+P0958,2026-11-17,2026-11-16,2 Tue,17h,strawberry,4,yes,team practice,Nina
+P0959,2026-11-18,2026-11-16,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P0960,2026-11-18,2026-11-16,3 Wed,10h,grape,4,yes,kids' swimming,Otto
+P0961,2026-11-18,2026-11-16,3 Wed,10h,lime,4,yes,kids' swimming,Otto
+P0962,2026-11-18,2026-11-16,3 Wed,11h,lime,4,yes,open swim,Otto
+P0963,2026-11-18,2026-11-16,3 Wed,11h,strawberry,4,yes,open swim,Otto
+P0964,2026-11-18,2026-11-16,3 Wed,11h,strawberry,4,yes,open swim,Otto
+P0965,2026-11-18,2026-11-16,3 Wed,13h,strawberry,4,yes,open swim,Otto
+P0966,2026-11-18,2026-11-16,3 Wed,14h,strawberry,4,yes,open swim,Otto
+P0967,2026-11-18,2026-11-16,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P0968,2026-11-18,2026-11-16,3 Wed,16h,coconut,4,yes,open swim,Otto
+P0969,2026-11-18,2026-11-16,3 Wed,16h,grape,4,yes,open swim,Otto
+P0970,2026-11-18,2026-11-16,3 Wed,16h,strawberry,4,yes,open swim,Otto
+P0971,2026-11-18,2026-11-16,3 Wed,17h,grape,4,yes,open swim,Otto
+P0972,2026-11-18,2026-11-16,3 Wed,17h,lime,4,yes,open swim,Otto
+P0973,2026-11-19,2026-11-16,4 Thu,10h,coconut,4,yes,kids' swimming,Nina
+P0974,2026-11-19,2026-11-16,4 Thu,10h,strawberry,4,yes,kids' swimming,Nina
+P0975,2026-11-19,2026-11-16,4 Thu,10h,strawberry,4,yes,kids' swimming,Nina
+P0976,2026-11-19,2026-11-16,4 Thu,12h,coconut,4,yes,open swim,Nina
+P0977,2026-11-19,2026-11-16,4 Thu,12h,passion fruit,4,yes,open swim,Nina
+P0978,2026-11-19,2026-11-16,4 Thu,13h,lime,4,yes,open swim,Nina
+P0979,2026-11-19,2026-11-16,4 Thu,14h,coconut,4,yes,open swim,Nina
+P0980,2026-11-19,2026-11-16,4 Thu,15h,coconut,4,yes,water aerobics,Nina
+P0981,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0982,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0983,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0984,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0985,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0986,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0987,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0988,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0989,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0990,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0991,2026-11-19,2026-11-16,4 Thu,15h,grape,4,no,water aerobics,Nina
+P0992,2026-11-19,2026-11-16,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0993,2026-11-19,2026-11-16,4 Thu,16h,coconut,4,yes,open swim,Nina
+P0994,2026-11-19,2026-11-16,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P0995,2026-11-19,2026-11-16,4 Thu,17h,coconut,4,yes,team practice,Nina
+P0996,2026-11-19,2026-11-16,4 Thu,17h,lime,4,yes,team practice,Nina
+P0997,2026-11-20,2026-11-16,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P0998,2026-11-20,2026-11-16,5 Fri,10h,strawberry,4,yes,kids' swimming,Otto
+P0999,2026-11-20,2026-11-16,5 Fri,11h,coconut,4,yes,open swim,Otto
+P1000,2026-11-20,2026-11-16,5 Fri,11h,lime,4,yes,open swim,Otto
+P1001,2026-11-20,2026-11-16,5 Fri,12h,coconut,4,yes,open swim,Otto
+P1002,2026-11-20,2026-11-16,5 Fri,14h,grape,4,yes,open swim,Otto
+P1003,2026-11-20,2026-11-16,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P1004,2026-11-20,2026-11-16,5 Fri,15h,grape,4,yes,adult swimming,Otto
+P1005,2026-11-20,2026-11-16,5 Fri,15h,grape,4,yes,adult swimming,Otto
+P1006,2026-11-20,2026-11-16,5 Fri,15h,strawberry,4,yes,adult swimming,Otto
+P1007,2026-11-20,2026-11-16,5 Fri,16h,passion fruit,4,yes,open swim,Otto
+P1008,2026-11-20,2026-11-16,5 Fri,17h,coconut,4,yes,open swim,Otto
+P1009,2026-11-20,2026-11-16,5 Fri,17h,lime,4,yes,open swim,Otto
+P1010,2026-11-21,2026-11-16,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P1011,2026-11-21,2026-11-16,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P1012,2026-11-21,2026-11-16,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P1013,2026-11-21,2026-11-16,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P1014,2026-11-21,2026-11-16,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1015,2026-11-21,2026-11-16,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1016,2026-11-21,2026-11-16,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1017,2026-11-21,2026-11-16,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1018,2026-11-21,2026-11-16,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1019,2026-11-21,2026-11-16,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1020,2026-11-21,2026-11-16,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1021,2026-11-21,2026-11-16,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1022,2026-11-21,2026-11-16,6 Sat,11h,grape,4,yes,open swim,Sofia
+P1023,2026-11-21,2026-11-16,6 Sat,11h,lime,4,yes,open swim,Sofia
+P1024,2026-11-21,2026-11-16,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P1025,2026-11-21,2026-11-16,6 Sat,12h,coconut,4,no,open swim,Sofia
+P1026,2026-11-21,2026-11-16,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P1027,2026-11-21,2026-11-16,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P1028,2026-11-21,2026-11-16,6 Sat,12h,lime,4,yes,open swim,Sofia
+P1029,2026-11-21,2026-11-16,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P1030,2026-11-21,2026-11-16,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P1031,2026-11-21,2026-11-16,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P1032,2026-11-21,2026-11-16,6 Sat,13h,grape,4,yes,open swim,Sofia
+P1033,2026-11-21,2026-11-16,6 Sat,13h,passion fruit,4,yes,open swim,Sofia
+P1034,2026-11-21,2026-11-16,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1035,2026-11-21,2026-11-16,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1036,2026-11-21,2026-11-16,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1037,2026-11-21,2026-11-16,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1038,2026-11-21,2026-11-16,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1039,2026-11-21,2026-11-16,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1040,2026-11-21,2026-11-16,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1041,2026-11-21,2026-11-16,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1042,2026-11-21,2026-11-16,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1043,2026-11-21,2026-11-16,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1044,2026-11-21,2026-11-16,6 Sat,15h,grape,4,yes,open swim,Sofia
+P1045,2026-11-21,2026-11-16,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1046,2026-11-21,2026-11-16,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1047,2026-11-21,2026-11-16,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1048,2026-11-21,2026-11-16,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1049,2026-11-21,2026-11-16,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P1050,2026-11-21,2026-11-16,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P1051,2026-11-21,2026-11-16,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P1052,2026-11-21,2026-11-16,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1053,2026-11-21,2026-11-16,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1054,2026-11-21,2026-11-16,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1055,2026-11-21,2026-11-16,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1056,2026-11-21,2026-11-16,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1057,2026-11-21,2026-11-16,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1058,2026-11-21,2026-11-16,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1059,2026-11-21,2026-11-16,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1060,2026-11-21,2026-11-16,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1061,2026-11-21,2026-11-16,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1062,2026-11-21,2026-11-16,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P1063,2026-11-21,2026-11-16,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P1064,2026-11-21,2026-11-16,6 Sat,17h,grape,4,yes,open swim,Sofia
+P1065,2026-11-21,2026-11-16,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P1066,2026-11-21,2026-11-16,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P1067,2026-11-23,2026-11-23,1 Mon,10h,coconut,4,yes,kids' swimming,Otto
+P1068,2026-11-23,2026-11-23,1 Mon,11h,lime,4,yes,open swim,Otto
+P1069,2026-11-23,2026-11-23,1 Mon,12h,coconut,4,yes,open swim,Otto
+P1070,2026-11-23,2026-11-23,1 Mon,12h,lime,4,yes,open swim,Otto
+P1071,2026-11-23,2026-11-23,1 Mon,12h,lime,4,yes,open swim,Otto
+P1072,2026-11-23,2026-11-23,1 Mon,13h,coconut,4,yes,open swim,Otto
+P1073,2026-11-23,2026-11-23,1 Mon,13h,grape,4,yes,open swim,Otto
+P1074,2026-11-23,2026-11-23,1 Mon,13h,grape,4,yes,open swim,Otto
+P1075,2026-11-23,2026-11-23,1 Mon,13h,lime,4,yes,open swim,Otto
+P1076,2026-11-23,2026-11-23,1 Mon,14h,grape,4,yes,open swim,Otto
+P1077,2026-11-23,2026-11-23,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P1078,2026-11-23,2026-11-23,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P1079,2026-11-23,2026-11-23,1 Mon,15h,passion fruit,4,yes,adult swimming,Otto
+P1080,2026-11-23,2026-11-23,1 Mon,16h,coconut,4,yes,open swim,Otto
+P1081,2026-11-23,2026-11-23,1 Mon,16h,coconut,4,yes,open swim,Otto
+P1082,2026-11-23,2026-11-23,1 Mon,16h,grape,4,yes,open swim,Otto
+P1083,2026-11-23,2026-11-23,1 Mon,16h,lime,4,yes,open swim,Otto
+P1084,2026-11-23,2026-11-23,1 Mon,17h,coconut,4,yes,open swim,Otto
+P1085,2026-11-23,2026-11-23,1 Mon,17h,lime,4,yes,open swim,Otto
+P1086,2026-11-24,2026-11-23,2 Tue,09h,coconut,4,yes,open swim,Nina
+P1087,2026-11-24,2026-11-23,2 Tue,10h,lime,4,yes,kids' swimming,Nina
+P1088,2026-11-24,2026-11-23,2 Tue,11h,coconut,4,yes,open swim,Nina
+P1089,2026-11-24,2026-11-23,2 Tue,12h,coconut,4,yes,open swim,Nina
+P1090,2026-11-24,2026-11-23,2 Tue,12h,grape,4,yes,open swim,Nina
+P1091,2026-11-24,2026-11-23,2 Tue,12h,lime,4,yes,open swim,Nina
+P1092,2026-11-24,2026-11-23,2 Tue,12h,lime,4,yes,open swim,Nina
+P1093,2026-11-24,2026-11-23,2 Tue,14h,coconut,4,yes,open swim,Nina
+P1094,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1095,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1096,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1097,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1098,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1099,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1100,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1101,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1102,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1103,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1104,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1105,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1106,2026-11-24,2026-11-23,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1107,2026-11-24,2026-11-23,2 Tue,15h,strawberry,4,yes,water aerobics,Nina
+P1108,2026-11-24,2026-11-23,2 Tue,16h,coconut,4,yes,open swim,Nina
+P1109,2026-11-24,2026-11-23,2 Tue,16h,grape,4,yes,open swim,Nina
+P1110,2026-11-24,2026-11-23,2 Tue,16h,lime,4,yes,open swim,Nina
+P1111,2026-11-24,2026-11-23,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P1112,2026-11-24,2026-11-23,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P1113,2026-11-25,2026-11-23,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P1114,2026-11-25,2026-11-23,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P1115,2026-11-25,2026-11-23,3 Wed,11h,coconut,4,yes,open swim,Otto
+P1116,2026-11-25,2026-11-23,3 Wed,11h,grape,4,yes,open swim,Otto
+P1117,2026-11-25,2026-11-23,3 Wed,11h,strawberry,4,yes,open swim,Otto
+P1118,2026-11-25,2026-11-23,3 Wed,14h,coconut,4,yes,open swim,Otto
+P1119,2026-11-25,2026-11-23,3 Wed,14h,lime,4,yes,open swim,Otto
+P1120,2026-11-25,2026-11-23,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P1121,2026-11-25,2026-11-23,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P1122,2026-11-25,2026-11-23,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P1123,2026-11-25,2026-11-23,3 Wed,16h,lime,4,yes,open swim,Otto
+P1124,2026-11-25,2026-11-23,3 Wed,16h,passion fruit,4,yes,open swim,Otto
+P1125,2026-11-25,2026-11-23,3 Wed,16h,strawberry,4,no,open swim,Otto
+P1126,2026-11-25,2026-11-23,3 Wed,16h,strawberry,4,yes,open swim,Otto
+P1127,2026-11-26,2026-11-23,4 Thu,10h,grape,4,yes,kids' swimming,Otto
+P1128,2026-11-26,2026-11-23,4 Thu,11h,coconut,4,yes,open swim,Otto
+P1129,2026-11-26,2026-11-23,4 Thu,11h,strawberry,4,yes,open swim,Otto
+P1130,2026-11-26,2026-11-23,4 Thu,12h,coconut,4,yes,open swim,Otto
+P1131,2026-11-26,2026-11-23,4 Thu,12h,passion fruit,4,yes,open swim,Otto
+P1132,2026-11-26,2026-11-23,4 Thu,13h,lime,4,yes,open swim,Otto
+P1133,2026-11-26,2026-11-23,4 Thu,14h,strawberry,4,yes,open swim,Otto
+P1134,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1135,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1136,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1137,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1138,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1139,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1140,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1141,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1142,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1143,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1144,2026-11-26,2026-11-23,4 Thu,15h,grape,4,no,water aerobics,Otto
+P1145,2026-11-26,2026-11-23,4 Thu,16h,coconut,4,yes,open swim,Otto
+P1146,2026-11-26,2026-11-23,4 Thu,16h,grape,4,yes,open swim,Otto
+P1147,2026-11-26,2026-11-23,4 Thu,16h,lime,4,yes,open swim,Otto
+P1148,2026-11-26,2026-11-23,4 Thu,16h,passion fruit,4,yes,open swim,Otto
+P1149,2026-11-26,2026-11-23,4 Thu,16h,passion fruit,4,yes,open swim,Otto
+P1150,2026-11-26,2026-11-23,4 Thu,16h,strawberry,4,yes,open swim,Otto
+P1151,2026-11-26,2026-11-23,4 Thu,17h,coconut,4,no,team practice,Otto
+P1152,2026-11-26,2026-11-23,4 Thu,17h,grape,4,yes,team practice,Otto
+P1153,2026-11-26,2026-11-23,4 Thu,17h,passion fruit,4,yes,team practice,Otto
+P1154,2026-11-27,2026-11-23,5 Fri,09h,grape,4,yes,open swim,Otto
+P1155,2026-11-27,2026-11-23,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P1156,2026-11-27,2026-11-23,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P1157,2026-11-27,2026-11-23,5 Fri,10h,passion fruit,4,yes,kids' swimming,Otto
+P1158,2026-11-27,2026-11-23,5 Fri,11h,passion fruit,4,yes,open swim,Otto
+P1159,2026-11-27,2026-11-23,5 Fri,12h,passion fruit,4,yes,open swim,Otto
+P1160,2026-11-27,2026-11-23,5 Fri,12h,passion fruit,4,yes,open swim,Otto
+P1161,2026-11-27,2026-11-23,5 Fri,13h,coconut,4,yes,open swim,Otto
+P1162,2026-11-27,2026-11-23,5 Fri,13h,lime,4,yes,open swim,Otto
+P1163,2026-11-27,2026-11-23,5 Fri,14h,lime,4,yes,open swim,Otto
+P1164,2026-11-27,2026-11-23,5 Fri,14h,lime,4,yes,open swim,Otto
+P1165,2026-11-27,2026-11-23,5 Fri,14h,passion fruit,4,yes,open swim,Otto
+P1166,2026-11-27,2026-11-23,5 Fri,14h,strawberry,4,yes,open swim,Otto
+P1167,2026-11-27,2026-11-23,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P1168,2026-11-27,2026-11-23,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P1169,2026-11-27,2026-11-23,5 Fri,15h,lime,4,yes,adult swimming,Otto
+P1170,2026-11-27,2026-11-23,5 Fri,15h,lime,4,yes,adult swimming,Otto
+P1171,2026-11-27,2026-11-23,5 Fri,15h,strawberry,4,yes,adult swimming,Otto
+P1172,2026-11-27,2026-11-23,5 Fri,15h,strawberry,4,yes,adult swimming,Otto
+P1173,2026-11-27,2026-11-23,5 Fri,16h,lime,4,yes,open swim,Otto
+P1174,2026-11-28,2026-11-23,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P1175,2026-11-28,2026-11-23,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P1176,2026-11-28,2026-11-23,6 Sat,09h,strawberry,4,yes,kids' swimming,Sofia
+P1177,2026-11-28,2026-11-23,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1178,2026-11-28,2026-11-23,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1179,2026-11-28,2026-11-23,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1180,2026-11-28,2026-11-23,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1181,2026-11-28,2026-11-23,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1182,2026-11-28,2026-11-23,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1183,2026-11-28,2026-11-23,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1184,2026-11-28,2026-11-23,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1185,2026-11-28,2026-11-23,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P1186,2026-11-28,2026-11-23,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P1187,2026-11-28,2026-11-23,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P1188,2026-11-28,2026-11-23,6 Sat,10h,passion fruit,4,yes,open swim,Sofia
+P1189,2026-11-28,2026-11-23,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1190,2026-11-28,2026-11-23,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1191,2026-11-28,2026-11-23,6 Sat,11h,lime,4,yes,open swim,Sofia
+P1192,2026-11-28,2026-11-23,6 Sat,11h,passion fruit,4,yes,open swim,Sofia
+P1193,2026-11-28,2026-11-23,6 Sat,11h,passion fruit,4,yes,open swim,Sofia
+P1194,2026-11-28,2026-11-23,6 Sat,11h,passion fruit,4,yes,open swim,Sofia
+P1195,2026-11-28,2026-11-23,6 Sat,12h,grape,4,yes,open swim,Sofia
+P1196,2026-11-28,2026-11-23,6 Sat,12h,lime,4,yes,open swim,Sofia
+P1197,2026-11-28,2026-11-23,6 Sat,12h,lime,4,yes,open swim,Sofia
+P1198,2026-11-28,2026-11-23,6 Sat,13h,coconut,4,yes,open swim,Sofia
+P1199,2026-11-28,2026-11-23,6 Sat,13h,lime,4,yes,open swim,Sofia
+P1200,2026-11-28,2026-11-23,6 Sat,13h,lime,4,yes,open swim,Sofia
+P1201,2026-11-28,2026-11-23,6 Sat,13h,passion fruit,4,yes,open swim,Sofia
+P1202,2026-11-28,2026-11-23,6 Sat,13h,passion fruit,4,yes,open swim,Sofia
+P1203,2026-11-28,2026-11-23,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1204,2026-11-28,2026-11-23,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1205,2026-11-28,2026-11-23,6 Sat,14h,grape,4,yes,open swim,Sofia
+P1206,2026-11-28,2026-11-23,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1207,2026-11-28,2026-11-23,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1208,2026-11-28,2026-11-23,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1209,2026-11-28,2026-11-23,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P1210,2026-11-28,2026-11-23,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P1211,2026-11-28,2026-11-23,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1212,2026-11-28,2026-11-23,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1213,2026-11-28,2026-11-23,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1214,2026-11-28,2026-11-23,6 Sat,15h,grape,4,yes,open swim,Sofia
+P1215,2026-11-28,2026-11-23,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1216,2026-11-28,2026-11-23,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1217,2026-11-28,2026-11-23,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P1218,2026-11-28,2026-11-23,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P1219,2026-11-28,2026-11-23,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1220,2026-11-28,2026-11-23,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1221,2026-11-28,2026-11-23,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1222,2026-11-28,2026-11-23,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1223,2026-11-28,2026-11-23,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1224,2026-11-28,2026-11-23,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1225,2026-11-28,2026-11-23,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1226,2026-11-28,2026-11-23,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1227,2026-11-28,2026-11-23,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1228,2026-11-28,2026-11-23,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1229,2026-11-28,2026-11-23,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1230,2026-11-28,2026-11-23,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P1231,2026-11-28,2026-11-23,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P1232,2026-11-28,2026-11-23,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P1233,2026-11-28,2026-11-23,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P1234,2026-11-28,2026-11-23,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P1235,2026-11-28,2026-11-23,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1236,2026-11-28,2026-11-23,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1237,2026-11-28,2026-11-23,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P1238,2026-11-28,2026-11-23,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
+P1239,2026-11-28,2026-11-23,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P1240,2026-11-28,2026-11-23,6 Sat,17h,strawberry,4,yes,open swim,Sofia
+P1241,2026-11-30,2026-11-30,1 Mon,09h,lime,4,yes,open swim,Otto
+P1242,2026-11-30,2026-11-30,1 Mon,10h,coconut,4,yes,kids' swimming,Otto
+P1243,2026-11-30,2026-11-30,1 Mon,10h,lime,4,yes,kids' swimming,Otto
+P1244,2026-11-30,2026-11-30,1 Mon,10h,strawberry,4,yes,kids' swimming,Otto
+P1245,2026-11-30,2026-11-30,1 Mon,12h,coconut,4,yes,open swim,Otto
+P1246,2026-11-30,2026-11-30,1 Mon,13h,passion fruit,4,yes,open swim,Otto
+P1247,2026-11-30,2026-11-30,1 Mon,14h,coconut,4,yes,open swim,Otto
+P1248,2026-11-30,2026-11-30,1 Mon,14h,grape,4,yes,open swim,Otto
+P1249,2026-11-30,2026-11-30,1 Mon,14h,lime,4,yes,open swim,Otto
+P1250,2026-11-30,2026-11-30,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P1251,2026-11-30,2026-11-30,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P1252,2026-11-30,2026-11-30,1 Mon,15h,grape,4,yes,adult swimming,Otto
+P1253,2026-11-30,2026-11-30,1 Mon,15h,strawberry,4,yes,adult swimming,Otto
+P1254,2026-11-30,2026-11-30,1 Mon,16h,coconut,4,yes,open swim,Otto
+P1255,2026-11-30,2026-11-30,1 Mon,16h,grape,4,yes,open swim,Otto
+P1256,2026-11-30,2026-11-30,1 Mon,16h,grape,4,yes,open swim,Otto
+P1257,2026-11-30,2026-11-30,1 Mon,16h,passion fruit,4,yes,open swim,Otto
+P1258,2026-11-30,2026-11-30,1 Mon,16h,strawberry,4,yes,open swim,Otto
+P1259,2026-11-30,2026-11-30,1 Mon,16h,strawberry,4,yes,open swim,Otto
+P1260,2026-11-30,2026-11-30,1 Mon,16h,strawberry,4,yes,open swim,Otto
+P1261,2026-11-30,2026-11-30,1 Mon,17h,coconut,4,yes,open swim,Otto
+P1262,2026-12-01,2026-11-30,2 Tue,09h,grape,4,yes,open swim,Nina
+P1263,2026-12-01,2026-11-30,2 Tue,10h,passion fruit,4,yes,kids' swimming,Nina
+P1264,2026-12-01,2026-11-30,2 Tue,11h,coconut,4,yes,open swim,Nina
+P1265,2026-12-01,2026-11-30,2 Tue,13h,coconut,4,no,open swim,Nina
+P1266,2026-12-01,2026-11-30,2 Tue,14h,coconut,4,yes,open swim,Nina
+P1267,2026-12-01,2026-11-30,2 Tue,14h,lime,4,yes,open swim,Nina
+P1268,2026-12-01,2026-11-30,2 Tue,15h,coconut,4,yes,open swim,Nina
+P1269,2026-12-01,2026-11-30,2 Tue,15h,coconut,4,yes,open swim,Nina
+P1270,2026-12-01,2026-11-30,2 Tue,15h,coconut,4,yes,open swim,Nina
+P1271,2026-12-01,2026-11-30,2 Tue,15h,passion fruit,4,yes,open swim,Nina
+P1272,2026-12-01,2026-11-30,2 Tue,16h,grape,4,yes,open swim,Nina
+P1273,2026-12-01,2026-11-30,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P1274,2026-12-01,2026-11-30,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P1275,2026-12-01,2026-11-30,2 Tue,17h,coconut,4,yes,team practice,Nina
+P1276,2026-12-01,2026-11-30,2 Tue,17h,grape,4,yes,team practice,Nina
+P1277,2026-12-01,2026-11-30,2 Tue,17h,lime,4,yes,team practice,Nina
+P1278,2026-12-01,2026-11-30,2 Tue,17h,lime,4,yes,team practice,Nina
+P1279,2026-12-01,2026-11-30,2 Tue,17h,strawberry,4,yes,team practice,Nina
+P1280,2026-12-02,2026-11-30,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P1281,2026-12-02,2026-11-30,3 Wed,10h,lime,4,yes,kids' swimming,Otto
+P1282,2026-12-02,2026-11-30,3 Wed,10h,strawberry,4,yes,kids' swimming,Otto
+P1283,2026-12-02,2026-11-30,3 Wed,11h,lime,4,yes,open swim,Otto
+P1284,2026-12-02,2026-11-30,3 Wed,11h,lime,4,yes,open swim,Otto
+P1285,2026-12-02,2026-11-30,3 Wed,13h,coconut,4,yes,open swim,Otto
+P1286,2026-12-02,2026-11-30,3 Wed,14h,coconut,4,yes,open swim,Otto
+P1287,2026-12-02,2026-11-30,3 Wed,14h,grape,4,yes,open swim,Otto
+P1288,2026-12-02,2026-11-30,3 Wed,15h,coconut,4,yes,adult swimming,Otto
+P1289,2026-12-02,2026-11-30,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P1290,2026-12-02,2026-11-30,3 Wed,16h,coconut,4,yes,open swim,Otto
+P1291,2026-12-02,2026-11-30,3 Wed,16h,coconut,4,yes,open swim,Otto
+P1292,2026-12-02,2026-11-30,3 Wed,16h,grape,4,yes,open swim,Otto
+P1293,2026-12-02,2026-11-30,3 Wed,16h,strawberry,4,yes,open swim,Otto
+P1294,2026-12-02,2026-11-30,3 Wed,16h,strawberry,4,yes,open swim,Otto
+P1295,2026-12-02,2026-11-30,3 Wed,17h,coconut,4,yes,open swim,Otto
+P1296,2026-12-02,2026-11-30,3 Wed,17h,coconut,4,yes,open swim,Otto
+P1297,2026-12-02,2026-11-30,3 Wed,17h,lime,4,yes,open swim,Otto
+P1298,2026-12-03,2026-11-30,4 Thu,09h,strawberry,4,yes,open swim,Nina
+P1299,2026-12-03,2026-11-30,4 Thu,10h,coconut,4,yes,kids' swimming,Nina
+P1300,2026-12-03,2026-11-30,4 Thu,10h,grape,4,yes,kids' swimming,Nina
+P1301,2026-12-03,2026-11-30,4 Thu,11h,lime,4,yes,open swim,Nina
+P1302,2026-12-03,2026-11-30,4 Thu,11h,lime,4,yes,open swim,Nina
+P1303,2026-12-03,2026-11-30,4 Thu,12h,coconut,4,yes,open swim,Nina
+P1304,2026-12-03,2026-11-30,4 Thu,14h,coconut,4,yes,open swim,Nina
+P1305,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1306,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1307,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1308,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1309,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1310,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1311,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1312,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1313,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1314,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1315,2026-12-03,2026-11-30,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1316,2026-12-03,2026-11-30,4 Thu,15h,strawberry,4,yes,water aerobics,Nina
+P1317,2026-12-03,2026-11-30,4 Thu,16h,lime,4,yes,open swim,Nina
+P1318,2026-12-03,2026-11-30,4 Thu,16h,lime,4,yes,open swim,Nina
+P1319,2026-12-03,2026-11-30,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P1320,2026-12-03,2026-11-30,4 Thu,17h,coconut,4,yes,team practice,Nina
+P1321,2026-12-03,2026-11-30,4 Thu,17h,strawberry,4,yes,team practice,Nina
+P1322,2026-12-04,2026-11-30,5 Fri,09h,coconut,4,yes,open swim,Otto
+P1323,2026-12-04,2026-11-30,5 Fri,09h,grape,4,yes,open swim,Otto
+P1324,2026-12-04,2026-11-30,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P1325,2026-12-04,2026-11-30,5 Fri,10h,lime,4,yes,kids' swimming,Otto
+P1326,2026-12-04,2026-11-30,5 Fri,10h,strawberry,4,yes,kids' swimming,Otto
+P1327,2026-12-04,2026-11-30,5 Fri,11h,lime,4,yes,open swim,Otto
+P1328,2026-12-04,2026-11-30,5 Fri,11h,strawberry,4,yes,open swim,Otto
+P1329,2026-12-04,2026-11-30,5 Fri,14h,coconut,4,yes,open swim,Otto
+P1330,2026-12-04,2026-11-30,5 Fri,14h,lime,4,yes,open swim,Otto
+P1331,2026-12-04,2026-11-30,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P1332,2026-12-04,2026-11-30,5 Fri,15h,grape,4,yes,adult swimming,Otto
+P1333,2026-12-04,2026-11-30,5 Fri,16h,coconut,4,no,open swim,Otto
+P1334,2026-12-04,2026-11-30,5 Fri,16h,grape,4,yes,open swim,Otto
+P1335,2026-12-04,2026-11-30,5 Fri,16h,grape,4,yes,open swim,Otto
+P1336,2026-12-04,2026-11-30,5 Fri,16h,strawberry,4,yes,open swim,Otto
+P1337,2026-12-04,2026-11-30,5 Fri,17h,coconut,4,yes,open swim,Otto
+P1338,2026-12-04,2026-11-30,5 Fri,17h,grape,4,yes,open swim,Otto
+P1339,2026-12-04,2026-11-30,5 Fri,17h,strawberry,4,yes,open swim,Otto
+P1340,2026-12-05,2026-11-30,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P1341,2026-12-05,2026-11-30,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P1342,2026-12-05,2026-11-30,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P1343,2026-12-05,2026-11-30,6 Sat,09h,lime,4,yes,kids' swimming,Sofia
+P1344,2026-12-05,2026-11-30,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1345,2026-12-05,2026-11-30,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1346,2026-12-05,2026-11-30,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1347,2026-12-05,2026-11-30,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1348,2026-12-05,2026-11-30,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1349,2026-12-05,2026-11-30,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1350,2026-12-05,2026-11-30,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1351,2026-12-05,2026-11-30,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P1352,2026-12-05,2026-11-30,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1353,2026-12-05,2026-11-30,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1354,2026-12-05,2026-11-30,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1355,2026-12-05,2026-11-30,6 Sat,11h,grape,4,yes,open swim,Sofia
+P1356,2026-12-05,2026-11-30,6 Sat,11h,grape,4,yes,open swim,Sofia
+P1357,2026-12-05,2026-11-30,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P1358,2026-12-05,2026-11-30,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P1359,2026-12-05,2026-11-30,6 Sat,12h,lime,4,yes,open swim,Sofia
+P1360,2026-12-05,2026-11-30,6 Sat,12h,passion fruit,4,yes,open swim,Sofia
+P1361,2026-12-05,2026-11-30,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P1362,2026-12-05,2026-11-30,6 Sat,13h,grape,4,yes,open swim,Sofia
+P1363,2026-12-05,2026-11-30,6 Sat,13h,lime,4,yes,open swim,Sofia
+P1364,2026-12-05,2026-11-30,6 Sat,13h,lime,4,yes,open swim,Sofia
+P1365,2026-12-05,2026-11-30,6 Sat,13h,strawberry,4,yes,open swim,Sofia
+P1366,2026-12-05,2026-11-30,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1367,2026-12-05,2026-11-30,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1368,2026-12-05,2026-11-30,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1369,2026-12-05,2026-11-30,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1370,2026-12-05,2026-11-30,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1371,2026-12-05,2026-11-30,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P1372,2026-12-05,2026-11-30,6 Sat,14h,strawberry,4,yes,open swim,Sofia
+P1373,2026-12-05,2026-11-30,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1374,2026-12-05,2026-11-30,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1375,2026-12-05,2026-11-30,6 Sat,15h,grape,4,yes,open swim,Sofia
+P1376,2026-12-05,2026-11-30,6 Sat,15h,grape,4,yes,open swim,Sofia
+P1377,2026-12-05,2026-11-30,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1378,2026-12-05,2026-11-30,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1379,2026-12-05,2026-11-30,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1380,2026-12-05,2026-11-30,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1381,2026-12-05,2026-11-30,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1382,2026-12-05,2026-11-30,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1383,2026-12-05,2026-11-30,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1384,2026-12-05,2026-11-30,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1385,2026-12-05,2026-11-30,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1386,2026-12-05,2026-11-30,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1387,2026-12-05,2026-11-30,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1388,2026-12-05,2026-11-30,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1389,2026-12-05,2026-11-30,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1390,2026-12-05,2026-11-30,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1391,2026-12-05,2026-11-30,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1392,2026-12-05,2026-11-30,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1393,2026-12-05,2026-11-30,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1394,2026-12-05,2026-11-30,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P1395,2026-12-05,2026-11-30,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P1396,2026-12-05,2026-11-30,6 Sat,17h,coconut,4,yes,open swim,Sofia
+P1397,2026-12-05,2026-11-30,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1398,2026-12-05,2026-11-30,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1399,2026-12-05,2026-11-30,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1400,2026-12-05,2026-11-30,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1401,2026-12-07,2026-12-07,1 Mon,09h,coconut,4,yes,open swim,Otto
+P1402,2026-12-07,2026-12-07,1 Mon,10h,coconut,4,yes,kids' swimming,Otto
+P1403,2026-12-07,2026-12-07,1 Mon,11h,coconut,4,yes,open swim,Otto
+P1404,2026-12-07,2026-12-07,1 Mon,11h,grape,4,yes,open swim,Otto
+P1405,2026-12-07,2026-12-07,1 Mon,11h,lime,4,yes,open swim,Otto
+P1406,2026-12-07,2026-12-07,1 Mon,12h,lime,4,yes,open swim,Otto
+P1407,2026-12-07,2026-12-07,1 Mon,13h,lime,4,yes,open swim,Otto
+P1408,2026-12-07,2026-12-07,1 Mon,14h,strawberry,4,no,open swim,Otto
+P1409,2026-12-07,2026-12-07,1 Mon,14h,strawberry,4,yes,open swim,Otto
+P1410,2026-12-07,2026-12-07,1 Mon,15h,coconut,4,yes,adult swimming,Otto
+P1411,2026-12-07,2026-12-07,1 Mon,15h,strawberry,4,yes,adult swimming,Otto
+P1412,2026-12-07,2026-12-07,1 Mon,16h,passion fruit,4,yes,open swim,Otto
+P1413,2026-12-07,2026-12-07,1 Mon,17h,grape,4,yes,open swim,Otto
+P1414,2026-12-07,2026-12-07,1 Mon,17h,lime,4,yes,open swim,Otto
+P1415,2026-12-08,2026-12-07,2 Tue,09h,coconut,4,yes,open swim,Nina
+P1416,2026-12-08,2026-12-07,2 Tue,10h,grape,4,yes,kids' swimming,Nina
+P1417,2026-12-08,2026-12-07,2 Tue,10h,grape,4,yes,kids' swimming,Nina
+P1418,2026-12-08,2026-12-07,2 Tue,10h,lime,4,yes,kids' swimming,Nina
+P1419,2026-12-08,2026-12-07,2 Tue,10h,lime,4,yes,kids' swimming,Nina
+P1420,2026-12-08,2026-12-07,2 Tue,11h,coconut,4,yes,open swim,Nina
+P1421,2026-12-08,2026-12-07,2 Tue,11h,grape,4,yes,open swim,Nina
+P1422,2026-12-08,2026-12-07,2 Tue,11h,strawberry,4,yes,open swim,Nina
+P1423,2026-12-08,2026-12-07,2 Tue,13h,strawberry,4,no,open swim,Nina
+P1424,2026-12-08,2026-12-07,2 Tue,14h,coconut,4,yes,open swim,Nina
+P1425,2026-12-08,2026-12-07,2 Tue,14h,lime,4,yes,open swim,Nina
+P1426,2026-12-08,2026-12-07,2 Tue,14h,lime,4,yes,open swim,Nina
+P1427,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1428,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1429,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1430,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1431,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1432,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1433,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1434,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1435,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1436,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1437,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1438,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1439,2026-12-08,2026-12-07,2 Tue,15h,grape,4,no,water aerobics,Nina
+P1440,2026-12-08,2026-12-07,2 Tue,15h,strawberry,4,yes,water aerobics,Nina
+P1441,2026-12-08,2026-12-07,2 Tue,16h,coconut,4,yes,open swim,Nina
+P1442,2026-12-08,2026-12-07,2 Tue,16h,grape,4,yes,open swim,Nina
+P1443,2026-12-08,2026-12-07,2 Tue,16h,lime,4,yes,open swim,Nina
+P1444,2026-12-08,2026-12-07,2 Tue,16h,passion fruit,4,yes,open swim,Nina
+P1445,2026-12-08,2026-12-07,2 Tue,16h,passion fruit,4,yes,open swim,Nina
+P1446,2026-12-08,2026-12-07,2 Tue,16h,strawberry,4,yes,open swim,Nina
+P1447,2026-12-08,2026-12-07,2 Tue,17h,grape,4,yes,team practice,Nina
+P1448,2026-12-09,2026-12-07,3 Wed,09h,strawberry,4,yes,open swim,Otto
+P1449,2026-12-09,2026-12-07,3 Wed,09h,strawberry,4,yes,open swim,Otto
+P1450,2026-12-09,2026-12-07,3 Wed,10h,coconut,4,yes,kids' swimming,Otto
+P1451,2026-12-09,2026-12-07,3 Wed,10h,grape,4,yes,kids' swimming,Otto
+P1452,2026-12-09,2026-12-07,3 Wed,10h,grape,4,yes,kids' swimming,Otto
+P1453,2026-12-09,2026-12-07,3 Wed,11h,coconut,4,yes,open swim,Otto
+P1454,2026-12-09,2026-12-07,3 Wed,11h,lime,4,yes,open swim,Otto
+P1455,2026-12-09,2026-12-07,3 Wed,11h,strawberry,4,yes,open swim,Otto
+P1456,2026-12-09,2026-12-07,3 Wed,14h,coconut,4,yes,open swim,Otto
+P1457,2026-12-09,2026-12-07,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P1458,2026-12-09,2026-12-07,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P1459,2026-12-09,2026-12-07,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P1460,2026-12-09,2026-12-07,3 Wed,15h,grape,4,yes,adult swimming,Otto
+P1461,2026-12-09,2026-12-07,3 Wed,15h,lime,4,yes,adult swimming,Otto
+P1462,2026-12-09,2026-12-07,3 Wed,15h,passion fruit,4,yes,adult swimming,Otto
+P1463,2026-12-09,2026-12-07,3 Wed,16h,grape,4,yes,open swim,Otto
+P1464,2026-12-09,2026-12-07,3 Wed,17h,lime,4,yes,open swim,Otto
+P1465,2026-12-09,2026-12-07,3 Wed,17h,passion fruit,4,yes,open swim,Otto
+P1466,2026-12-09,2026-12-07,3 Wed,17h,strawberry,4,yes,open swim,Otto
+P1467,2026-12-10,2026-12-07,4 Thu,10h,strawberry,4,yes,kids' swimming,Nina
+P1468,2026-12-10,2026-12-07,4 Thu,11h,coconut,4,yes,open swim,Nina
+P1469,2026-12-10,2026-12-07,4 Thu,11h,lime,4,yes,open swim,Nina
+P1470,2026-12-10,2026-12-07,4 Thu,14h,coconut,4,yes,open swim,Nina
+P1471,2026-12-10,2026-12-07,4 Thu,14h,coconut,4,yes,open swim,Nina
+P1472,2026-12-10,2026-12-07,4 Thu,14h,grape,4,yes,open swim,Nina
+P1473,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1474,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1475,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1476,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1477,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1478,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1479,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1480,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1481,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1482,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1483,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1484,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1485,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1486,2026-12-10,2026-12-07,4 Thu,15h,grape,4,no,water aerobics,Nina
+P1487,2026-12-10,2026-12-07,4 Thu,15h,grape,4,yes,water aerobics,Nina
+P1488,2026-12-10,2026-12-07,4 Thu,15h,lime,4,yes,water aerobics,Nina
+P1489,2026-12-10,2026-12-07,4 Thu,16h,coconut,4,yes,open swim,Nina
+P1490,2026-12-10,2026-12-07,4 Thu,16h,grape,4,yes,open swim,Nina
+P1491,2026-12-10,2026-12-07,4 Thu,16h,lime,4,yes,open swim,Nina
+P1492,2026-12-10,2026-12-07,4 Thu,16h,strawberry,4,yes,open swim,Nina
+P1493,2026-12-10,2026-12-07,4 Thu,17h,coconut,4,yes,team practice,Nina
+P1494,2026-12-10,2026-12-07,4 Thu,17h,coconut,4,yes,team practice,Nina
+P1495,2026-12-10,2026-12-07,4 Thu,17h,grape,4,yes,team practice,Nina
+P1496,2026-12-10,2026-12-07,4 Thu,17h,grape,4,yes,team practice,Nina
+P1497,2026-12-10,2026-12-07,4 Thu,17h,lime,4,yes,team practice,Nina
+P1498,2026-12-10,2026-12-07,4 Thu,17h,passion fruit,4,yes,team practice,Nina
+P1499,2026-12-11,2026-12-07,5 Fri,10h,coconut,4,yes,kids' swimming,Otto
+P1500,2026-12-11,2026-12-07,5 Fri,11h,coconut,4,yes,open swim,Otto
+P1501,2026-12-11,2026-12-07,5 Fri,11h,coconut,4,yes,open swim,Otto
+P1502,2026-12-11,2026-12-07,5 Fri,11h,lime,4,yes,open swim,Otto
+P1503,2026-12-11,2026-12-07,5 Fri,13h,coconut,4,yes,open swim,Otto
+P1504,2026-12-11,2026-12-07,5 Fri,13h,grape,4,yes,open swim,Otto
+P1505,2026-12-11,2026-12-07,5 Fri,13h,lime,4,yes,open swim,Otto
+P1506,2026-12-11,2026-12-07,5 Fri,14h,strawberry,4,yes,open swim,Otto
+P1507,2026-12-11,2026-12-07,5 Fri,15h,coconut,4,yes,adult swimming,Otto
+P1508,2026-12-11,2026-12-07,5 Fri,15h,strawberry,4,yes,adult swimming,Otto
+P1509,2026-12-11,2026-12-07,5 Fri,16h,lime,4,yes,open swim,Otto
+P1510,2026-12-11,2026-12-07,5 Fri,17h,lime,4,yes,open swim,Otto
+P1511,2026-12-11,2026-12-07,5 Fri,17h,strawberry,4,yes,open swim,Otto
+P1512,2026-12-12,2026-12-07,6 Sat,09h,coconut,4,yes,kids' swimming,Sofia
+P1513,2026-12-12,2026-12-07,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P1514,2026-12-12,2026-12-07,6 Sat,09h,grape,4,yes,kids' swimming,Sofia
+P1515,2026-12-12,2026-12-07,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1516,2026-12-12,2026-12-07,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1517,2026-12-12,2026-12-07,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1518,2026-12-12,2026-12-07,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1519,2026-12-12,2026-12-07,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1520,2026-12-12,2026-12-07,6 Sat,10h,coconut,4,yes,open swim,Sofia
+P1521,2026-12-12,2026-12-07,6 Sat,10h,grape,4,yes,open swim,Sofia
+P1522,2026-12-12,2026-12-07,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1523,2026-12-12,2026-12-07,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1524,2026-12-12,2026-12-07,6 Sat,10h,lime,4,yes,open swim,Sofia
+P1525,2026-12-12,2026-12-07,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P1526,2026-12-12,2026-12-07,6 Sat,10h,strawberry,4,yes,open swim,Sofia
+P1527,2026-12-12,2026-12-07,6 Sat,11h,coconut,4,yes,open swim,Sofia
+P1528,2026-12-12,2026-12-07,6 Sat,11h,lime,4,no,open swim,Sofia
+P1529,2026-12-12,2026-12-07,6 Sat,11h,lime,4,yes,open swim,Sofia
+P1530,2026-12-12,2026-12-07,6 Sat,11h,lime,4,yes,open swim,Sofia
+P1531,2026-12-12,2026-12-07,6 Sat,11h,lime,4,yes,open swim,Sofia
+P1532,2026-12-12,2026-12-07,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P1533,2026-12-12,2026-12-07,6 Sat,11h,strawberry,4,yes,open swim,Sofia
+P1534,2026-12-12,2026-12-07,6 Sat,12h,coconut,4,yes,open swim,Sofia
+P1535,2026-12-12,2026-12-07,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P1536,2026-12-12,2026-12-07,6 Sat,12h,strawberry,4,yes,open swim,Sofia
+P1537,2026-12-12,2026-12-07,6 Sat,13h,strawberry,4,yes,open swim,Sofia
+P1538,2026-12-12,2026-12-07,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1539,2026-12-12,2026-12-07,6 Sat,14h,coconut,4,yes,open swim,Sofia
+P1540,2026-12-12,2026-12-07,6 Sat,14h,grape,4,yes,open swim,Sofia
+P1541,2026-12-12,2026-12-07,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1542,2026-12-12,2026-12-07,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1543,2026-12-12,2026-12-07,6 Sat,14h,lime,4,yes,open swim,Sofia
+P1544,2026-12-12,2026-12-07,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1545,2026-12-12,2026-12-07,6 Sat,14h,passion fruit,4,yes,open swim,Sofia
+P1546,2026-12-12,2026-12-07,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1547,2026-12-12,2026-12-07,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1548,2026-12-12,2026-12-07,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1549,2026-12-12,2026-12-07,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1550,2026-12-12,2026-12-07,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1551,2026-12-12,2026-12-07,6 Sat,15h,coconut,4,yes,open swim,Sofia
+P1552,2026-12-12,2026-12-07,6 Sat,15h,grape,4,yes,open swim,Sofia
+P1553,2026-12-12,2026-12-07,6 Sat,15h,grape,4,yes,open swim,Sofia
+P1554,2026-12-12,2026-12-07,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1555,2026-12-12,2026-12-07,6 Sat,15h,lime,4,yes,open swim,Sofia
+P1556,2026-12-12,2026-12-07,6 Sat,15h,passion fruit,4,yes,open swim,Sofia
+P1557,2026-12-12,2026-12-07,6 Sat,15h,strawberry,4,yes,open swim,Sofia
+P1558,2026-12-12,2026-12-07,6 Sat,16h,coconut,4,yes,open swim,Sofia
+P1559,2026-12-12,2026-12-07,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1560,2026-12-12,2026-12-07,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1561,2026-12-12,2026-12-07,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1562,2026-12-12,2026-12-07,6 Sat,16h,grape,4,yes,open swim,Sofia
+P1563,2026-12-12,2026-12-07,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1564,2026-12-12,2026-12-07,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1565,2026-12-12,2026-12-07,6 Sat,16h,lime,4,yes,open swim,Sofia
+P1566,2026-12-12,2026-12-07,6 Sat,16h,passion fruit,4,yes,open swim,Sofia
+P1567,2026-12-12,2026-12-07,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P1568,2026-12-12,2026-12-07,6 Sat,16h,strawberry,4,yes,open swim,Sofia
+P1569,2026-12-12,2026-12-07,6 Sat,17h,grape,4,yes,open swim,Sofia
+P1570,2026-12-12,2026-12-07,6 Sat,17h,grape,4,yes,open swim,Sofia
+P1571,2026-12-12,2026-12-07,6 Sat,17h,lime,4,yes,open swim,Sofia
+P1572,2026-12-12,2026-12-07,6 Sat,17h,passion fruit,4,yes,open swim,Sofia
