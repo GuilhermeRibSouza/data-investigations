@@ -18,10 +18,11 @@ You don't need to know how to program. Open the first case and follow the instru
 | [06: The Secret Santa](cases/06-the-secret-santa/README.md) | Python | Basic |
 | [07: The shrinking tips](cases/07-the-shrinking-tips/README.md) | Python (pandas) | Beginner |
 | [08: The garden that drank before dawn](cases/08-the-garden-that-drank-before-dawn/README.md) | Python (pandas and matplotlib) | Intermediate |
+| [09: The pie with three names](cases/09-the-pie-with-three-names/README.md) | Python (pandas and matplotlib) | Advanced |
 
 The course is under construction, and new cases will be published here.
 
-The stories take place in Brazil and in the United States. Brazilian names and places stay in Portuguese, and local terms are explained in each case. Dates written with slashes have the month first up to the intermediate level. Harder cases may keep the Brazilian format, with the day first, and their guides say so.
+The stories take place in Brazil and in the United States. Brazilian names and places stay in Portuguese, and local terms are explained in each case. Dates written with slashes have the month first up to the intermediate level. Harder cases may mix formats, with the day first in some files, and their guides warn you about it.
 
 ## How a case works
 
