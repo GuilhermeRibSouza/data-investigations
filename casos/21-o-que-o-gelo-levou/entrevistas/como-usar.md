@@ -11,12 +11,15 @@ Nesta pasta há quatro arquivos, um para cada pessoa que aceitou falar com você
 
 ## O que fazer
 
-1. Abra a sua IA, a que você já usa, paga ou gratuita.
-2. **Comece uma conversa nova** e envie **um arquivo só**, sem escrever mais nada.
-3. A partir daí, converse. Você está na sala com aquela pessoa.
-4. Para falar com outra pessoa, comece **outra conversa**. Duas pessoas na mesma conversa viram uma pessoa só.
+1. **Baixe o arquivo sem abrir.** Se você já baixou a pasta do caso, ele está lá. Se está no navegador, clique com o botão direito em um destes links e escolha **Salvar link como**: [Sílvia](https://raw.githubusercontent.com/GuilhermeRibSouza/data-investigations/main/casos/21-o-que-o-gelo-levou/entrevistas/silvia.md), [Dorival](https://raw.githubusercontent.com/GuilhermeRibSouza/data-investigations/main/casos/21-o-que-o-gelo-levou/entrevistas/dorival.md), [Marlene](https://raw.githubusercontent.com/GuilhermeRibSouza/data-investigations/main/casos/21-o-que-o-gelo-levou/entrevistas/marlene.md), [Ivo](https://raw.githubusercontent.com/GuilhermeRibSouza/data-investigations/main/casos/21-o-que-o-gelo-levou/entrevistas/ivo.md).
+2. Abra a sua IA, a que você já usa, paga ou gratuita.
+3. **Comece uma conversa nova** e envie **um arquivo só**, sem escrever mais nada.
+4. A partir daí, converse. Você está na sala com aquela pessoa.
+5. Para falar com outra pessoa, comece **outra conversa**. Duas pessoas na mesma conversa viram uma pessoa só.
 
-Se a sua IA não aceitar arquivos, ou se o plano gratuito já tiver acabado por hoje, **copie o conteúdo do arquivo e cole** como primeira mensagem. Funciona igual.
+**Por que sem abrir:** o arquivo não tem a solução do caso, mas diz o que a pessoa esconde e o que a faz mudar de conversa. Quem lê antes ganha de presente o que deveria arrancar com uma boa pergunta.
+
+Se a sua IA não aceitar arquivos, copie o conteúdo e cole como primeira mensagem. Funciona igual. Tente não ler no caminho.
 
 ## O que esperar
 
@@ -30,7 +33,9 @@ Se a sua IA não aceitar arquivos, ou se o plano gratuito já tiver acabado por 
 
 Prepare. Chegue com as contas na mão.
 
-Uma pergunta vale muito mais quando você já sabe metade da resposta: *"em 14 de outubro saíram mil e oitocentas etiquetas de um lote de setembro. Quem mandou imprimir?"* é uma pergunta. *"O que você sabe sobre o caso?"* é uma resposta perdida.
+Uma pergunta vale muito mais quando você já sabe metade da resposta. Um exemplo inventado, de uma história que não é esta: *"no dia 14 a balança marcou 38 toneladas às 9h10 e 31 às 9h40, com o mesmo caminhão. O que aconteceu nessa meia hora?"* é uma pergunta. *"O que você sabe sobre o caso?"* é uma resposta perdida.
+
+Traga sempre a **data, a hora, o número e o nome da tabela**. É isso que faz alguém parar de repetir a história pronta.
 
 ## Se você não tem IA nenhuma
 

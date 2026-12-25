@@ -16,7 +16,7 @@ Quem te contratou foi a colônia de pescadores, com dinheiro de rifa. O pedido �
 
 A fábrica é o **Frigorífico Vanzin**, o maior comprador do cais. Ela recebe o pescado, desconta o peso do gelo, paga o resto e congela. Quem conferia o peso na madrugada era **Nivaldo Brum**, conferente havia vinte e dois anos.
 
-Nivaldo morreu em **12 de novembro**. O vigia achou o corpo às 5h40, na água, junto à rampa 3. O laudo diz afogamento, com uma pancada na cabeça compatível com queda. A delegacia fechou como acidente: chão molhado, noite escura, nenhum sinal de luta. A viúva diz que ele andava com um caderno de capa azul no bolso, anotando peso de barco. O caderno não apareceu.
+Nivaldo morreu em **12 de novembro**. O vigia achou o corpo às 5h40, na água, junto à rampa 3. O laudo diz afogamento, com uma pancada na cabeça compatível com queda. A delegacia fechou como acidente: ele teria saído mais cedo, descido até a rampa, que fica do lado de fora do muro, e escorregado. Chão molhado, noite escura, nenhum sinal de luta. A viúva diz que ele andava com um caderno de capa azul no bolso, anotando peso de barco. O caderno não apareceu.
 
 A colônia não te pediu para investigar a morte. Te pediu para achar o dinheiro.
 
@@ -30,11 +30,11 @@ A colônia não te pediu para investigar a morte. Te pediu para achar o dinheiro
 
 A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve de catorze a dezoito horas, em três ou quatro dias.
 
-> Não abra o `gabarito.md`, o `gerar_dados.py` nem a pasta `imagens` antes de terminar: eles contam o final. O `defeso-reserva.md` é um plano B. Só abra se você **já souber** que norma procura e o site oficial não responder.
+> Não abra o `gabarito.md`, o `gerar_dados.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas` são para a sua IA ler, não você. O `defeso-reserva.md` é um plano B. Só abra se você **já souber** que norma procura e o site oficial não responder.
 
 ## Os dados
 
-O banco [caso21.db](caso21.db) tem quinze tabelas. As compras, o estoque e a produção cobrem de 1º de agosto a 12 de novembro de 2025. Os registros de crachá e as posições dos barcos cobrem só os doze primeiros dias de novembro.
+O banco [caso21.db](caso21.db) tem quinze tabelas. As compras, o estoque e a produção cobrem de 1º de agosto a 12 de novembro de 2025. Os registros de crachá e as posições dos barcos cobrem só de 1º a 12 de novembro, da meia-noite do primeiro dia até o fim do último.
 
 | Tabela | O que contém |
 |---|---|
@@ -44,35 +44,37 @@ O banco [caso21.db](caso21.db) tem quinze tabelas. As compras, o estoque e a pro
 | `posicoes` | 3.456 linhas: `rastreador`, `hora_local`, `latitude` e `longitude`, de hora em hora, de 1º a 12 de novembro |
 | `manutencao_rastreador` | 6 linhas: `data`, `rastreador`, `embarcacao` e `servico` |
 | `combustivel` | 8 linhas: `data_hora_local`, `embarcacao`, `litros` e `bomba` |
-| `lotes` | 22 linhas: `lote`, `data_producao`, `especie` e `caixas_iniciais` |
-| `estoque` | 96 linhas: `data`, `camara`, `lote`, `especie`, `caixas`, `kg`, `operacao` e `documento`. Entrada é positiva, saída é negativa |
-| `producao` | 176 linhas: `dia`, `linha`, `especie`, `horas` e `toneladas` |
-| `etiquetas` | 137 linhas do log da impressora de etiquetas: `data_hora_local`, `lote`, `caixas` e `usuario` |
-| `cracha` | 785 linhas: `data_hora_local`, `pessoa`, `leitor` e `sentido` |
+| `lotes` | 170 linhas: `lote`, `data_producao`, `especie` e `caixas_iniciais` |
+| `estoque` | 477 linhas: `data`, `camara`, `lote`, `especie`, `caixas`, `kg`, `operacao` e `documento`. Entrada é positiva, saída é negativa |
+| `producao` | 170 linhas, uma por espécie e por dia de trabalho: `dia`, `linha`, `especie`, `horas` e `toneladas` |
+| `etiquetas` | 309 linhas do log da impressora de etiquetas: `data_hora_local`, `lote`, `caixas` e `usuario` |
+| `cracha` | 856 linhas: `data_hora_local`, `pessoa`, `leitor` e `sentido` |
 | `mare` | 12 linhas da tábua de maré: `data_hora_local`, `altura_m` e `tipo` |
-| `pontos` | 6 linhas: `ponto`, `metros_da_barra` e `descricao` |
+| `pontos` | 7 linhas: `ponto`, `metros_da_barra` e `descricao` |
 | `pessoas` | 22 linhas: `nome`, `funcao`, `turno` e `cracha` |
 | `depoimentos` | 8 linhas: `pessoa`, `papel` e `depoimento` |
 
 Como funciona o cais:
 
-- **A descarga.** O barco atraca, a carga é pesada inteira, com gelo, e o resultado é o `peso_bruto_kg`. A fábrica desconta o `gelo_declarado_kg` e paga o que sobra, ao preço da espécie declarada. O conferente do turno assina.
+- **A descarga.** Há um berço só, e um barco por vez. A carga é pesada inteira, com gelo, e o resultado é o `peso_bruto_kg`. A fábrica desconta o `gelo_declarado_kg` e paga o que sobra, ao preço da espécie declarada. O conferente do turno abre a descarga com a senha dele; o `fim_local` é a última pesagem, que a balança registra sozinha.
+- **Os turnos.** Manhã, das 7h às 15h. Tarde, das 15h às 23h. Noite, das 23h às 7h. A linha de produção e a expedição não trabalham no domingo; o conferente vem se houver barco.
+- **A linha.** O peixe comprado passa pela linha, é pesado sem gelo na tabela `producao`, congela e vira caixa no estoque.
 - **Os preços por quilo** vêm da espécie: anchova vale dez vezes mais que mistura. **Mistura** é o peixe miúdo e misturado, que vira farinha ou isca.
-- **As câmaras.** A câmara 1 guarda tudo; a câmara 2, só sardinha. Cada caixa leva 20 quilos e uma etiqueta com o lote. O lote nasce no dia em que o peixe é congelado.
-- **O crachá** abre a portaria e as câmaras. Ele registra o sentido, mas não tira foto, e a portaria é a mesma para gente e para carro.
+- **As câmaras.** A câmara 1 guarda tudo; a câmara 2, só sardinha. Cada caixa leva 20 quilos e uma etiqueta com o lote. O lote nasce no dia em que o peixe é congelado, e há um só por espécie e por dia.
+- **O crachá** abre a portaria e as câmaras. Ele registra o sentido, mas não tira foto, e a portaria é a mesma para gente e para carro. Durante uma descarga, o portão do cais fica aberto para a tripulação, e ali não há leitor.
 - **Os rastreadores** são aparelhos de satélite exigidos por lei nos barcos grandes. Eles mandam a posição de hora em hora. O número do aparelho fica no cadastro da embarcação.
 - **A hora** nos registros da fábrica e nas posições já está no horário local de Itajaí.
-- **O rio.** A fábrica fica na margem do Itajaí-Açu, perto da foz. A tabela `pontos` diz a distância de cada lugar até a barra, que é a saída para o mar.
+- **O rio.** A fábrica fica na margem do Itajaí-Açu, perto da foz. A tabela `pontos` diz a distância de cada lugar até a barra, que é a saída para o mar. Quando a maré vaza, a água do rio corre para a barra; quando enche, ela sobe. A tábua de maré é a do caso: não use a de verdade.
 
 ## As entrevistas
 
 Quatro pessoas aceitaram falar com você. Na pasta [entrevistas](entrevistas/) há um arquivo para cada uma.
 
-**Como funciona:** envie **um arquivo por conversa** para a sua IA, seja ela paga ou gratuita, e converse. Ela responde como aquela pessoa. Leia o [como-usar.md](entrevistas/como-usar.md) antes.
+**Como funciona:** envie **um arquivo por conversa** para a sua IA, seja ela paga ou gratuita, e converse. Envie sem ler: o arquivo diz como aquela pessoa reage, e ler antes estraga a conversa. Ela responde como aquela pessoa. Leia o [como-usar.md](entrevistas/como-usar.md) antes.
 
 As regras do jogo:
 
-- **Cada pessoa responde um número fixo de perguntas** e depois encerra. Está escrito no arquivo dela. Pergunta mal feita gasta uma resposta.
+- **Cada pessoa responde um número fixo de perguntas** e depois encerra. O número está no `como-usar.md`. Pergunta mal feita gasta uma resposta.
 - **Ninguém sabe o caso inteiro.** Cada um sabe o seu pedaço, e vai dizer "não sei" no resto.
 - **Eles podem mentir**, por medo, por vergonha ou por cálculo. Nada do que disserem é prova.
 - **Nada se resolve só com entrevista.** Toda pista que importa pode ser confirmada nos registros. Se você só tem a palavra de alguém, você ainda não tem nada.
@@ -85,12 +87,12 @@ Não precisa das quatro. Um bom detetive faz três perguntas certas e vai embora
 Responda na ordem que quiser:
 
 1. **O dinheiro.** Por que os barcos recebem menos desde setembro? Mostre quando começou, como você sabe, e quanto cada barco deixou de receber, em reais.
-2. **A carga que sumiu.** Compare o que entrou pelo cais com o que existe na fábrica. Alguma coisa entrou e não saiu. O quê, quanto, e para onde foi?
+2. **A carga que sumiu.** Compare, espécie por espécie, o que entrou pelo cais com o que virou caixa na fábrica. Alguma coisa entrou e não saiu. O quê, quanto, e para onde foi?
 3. **A lei.** Procure fora dos dados: que espécie está na câmara 2, o que a lei diz sobre ela nesta época do ano, em que área e desde quando. Traga a norma pelo nome e número. Diga também quais barcos desta lista são obrigados a ter rastreador, e por quê.
 4. **O álibi.** Dorival Küster, mestre do *Novo Horizonte*, diz que na noite de 11 para 12 de novembro estava pescando a 38 milhas náuticas da costa, e manda conferir no rastreador. O rastreador confirma. Confere mesmo? Mostre a conta.
-5. **A noite.** Os registros sustentam a conclusão de acidente? Monte a linha do tempo da noite de 11 para 12 de novembro, diga quem estava na fábrica depois da meia-noite e o que essa pessoa fez lá. Separe o que vai para a delegacia do que ainda é só suspeita, e explique a diferença.
+5. **A noite.** Os registros sustentam a conclusão de acidente? Monte a linha do tempo da noite de 11 para 12 de novembro, diga quem estava na fábrica depois da meia-noite e o que cada registro mostra que fez. Separe o que vai para a delegacia do que ainda é só suspeita, e explique a diferença.
 
-**A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa, máquina ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Duas contas sobre a mesma tabela valem como uma. A palavra de uma testemunha, sozinha, não vale como evidência.
+**A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa, máquina ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Duas contas sobre a mesma tabela valem como uma. A palavra de uma testemunha, sozinha, não vale como evidência. E um registro estranho só vale alguma coisa se você mostrar que ele **não** acontece nos outros dias.
 
 ## O seu painel
 
