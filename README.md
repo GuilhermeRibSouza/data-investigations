@@ -30,6 +30,9 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [18: Os lençóis que cheiravam a fumaça](casos/18-os-lencois-que-cheiravam-a-fumaca/README.md) | SQL, Python e Power BI ou Tableau | Intermediário |
 | [19: O forno do 302](casos/19-o-forno-do-302/README.md) | SQL, Python e Power BI ou Tableau | Avançado |
 | [20: O milho que saiu da linha](casos/20-o-milho-que-saiu-da-linha/README.md) | SQL, Python e Power BI ou Tableau | Difícil |
+| [21: O que o gelo levou](casos/21-o-que-o-gelo-levou/README.md) | SQL, Python e Power BI ou Tableau | Muito difícil |
+
+A partir do Caso 21 os casos ficam mais longos, e você também **conversa com as pessoas envolvidas**: o caso traz um arquivo por pessoa, que você envia para a sua própria IA, e as pistas saem das perguntas certas.
 
 O curso está em construção, e novos casos serão publicados aqui.
 
@@ -42,4 +45,4 @@ O curso está em construção, e novos casos serão publicados aqui.
 
 ---
 
-**In English:** all the cases are also available in English. [Start here](en/README.md).
+**In English:** cases 01 to 20 are also available in English. [Start here](en/README.md).
