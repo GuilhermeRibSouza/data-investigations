@@ -27,6 +27,7 @@ You don't need to know how to program. Open the first case and follow the instru
 | [15: The honey that evaporated](cases/15-the-honey-that-evaporated/README.md) | Power BI or Tableau | Hard |
 | [16: The rooster that crowed at three](cases/16-the-rooster-that-crowed-at-three/README.md) | SQL, Python and Power BI or Tableau | Basic |
 | [17: The coxinhas nobody ordered](cases/17-the-coxinhas-nobody-ordered/README.md) | SQL, Python and Power BI or Tableau | Beginner |
+| [18: The sheets that smelled of smoke](cases/18-the-sheets-that-smelled-of-smoke/README.md) | SQL, Python and Power BI or Tableau | Intermediate |
 
 The course is under construction, and new cases will be published here.
 
