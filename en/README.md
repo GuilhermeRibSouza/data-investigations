@@ -25,6 +25,7 @@ You don't need to know how to program. Open the first case and follow the instru
 | [13: The socks without a pair](cases/13-the-socks-without-a-pair/README.md) | Power BI or Tableau | Intermediate |
 | [14: The impossible steps](cases/14-the-impossible-steps/README.md) | Power BI or Tableau | Advanced |
 | [15: The honey that evaporated](cases/15-the-honey-that-evaporated/README.md) | Power BI or Tableau | Hard |
+| [16: The rooster that crowed at three](cases/16-the-rooster-that-crowed-at-three/README.md) | SQL, Python and Power BI or Tableau | Basic |
 
 The course is under construction, and new cases will be published here.
 
