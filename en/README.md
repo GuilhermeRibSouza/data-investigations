@@ -24,6 +24,7 @@ You don't need to know how to program. Open the first case and follow the instru
 | [12: The missing pieces](cases/12-the-missing-pieces/README.md) | Power BI or Tableau | Beginner |
 | [13: The socks without a pair](cases/13-the-socks-without-a-pair/README.md) | Power BI or Tableau | Intermediate |
 | [14: The impossible steps](cases/14-the-impossible-steps/README.md) | Power BI or Tableau | Advanced |
+| [15: The honey that evaporated](cases/15-the-honey-that-evaporated/README.md) | Power BI or Tableau | Hard |
 
 The course is under construction, and new cases will be published here.
 
