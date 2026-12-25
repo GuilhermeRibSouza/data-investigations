@@ -294,7 +294,7 @@ Você ligou para Bloomington na quarta-feira. Quem atendeu foi Wes.
 
 Você explicou que, em Curitiba, tinha sido uma segunda-feira como outra qualquer. Do outro lado, um silêncio, e depois uma risada.
 
-Ellen pegou o telefone. Tinha dormido o voo inteiro e só soube do eclipse no táxi, mas nunca o ligou à porta. Naquela mesma tarde, pediu desculpas a Wes, e os dois viram juntos o vídeo que ele tinha gravado. Não era do céu. Eram nove galinhas em fila, na frente de uma porta fechada, esperando para dormir às três da tarde.
+Ellen pegou o telefone. Tinha dormido o voo inteiro e só soube do eclipse no táxi, mas nunca o ligou à porta. Naquela mesma tarde, pediu desculpas a Wes, e os dois viram juntos o vídeo que ele tinha gravado do céu. No canto da tela, sem que ninguém tivesse notado, havia nove galinhas em fila, na frente de uma porta fechada, esperando para dormir às três da tarde.
 
 A Porta do Poleiro mudou o alerta. Agora, ele diz: "Luz baixa durante o dia. Confira os outros sensores e olhe pela janela."
 
