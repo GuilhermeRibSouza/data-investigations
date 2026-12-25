@@ -14,7 +14,19 @@ Como ler: a pesca dessa espécie fica proibida de **1º de outubro a 28 de fever
 
 Fonte: [planilha de defesos vigentes, gov.br/mpa](https://www.gov.br/mpa/pt-br/assuntos/pesca/periodo-de-defeso-1/acesse-aqui-a-planilha-com-todos-os-defesos-vigentes)
 
-A norma mais antiga que delimita a área, a Instrução Normativa IBAMA nº 15, de 2009, descreve a região como a faixa entre os paralelos 22°00' Sul, na altura do Cabo de São Tomé, no Rio de Janeiro, e 28°36' Sul, no Cabo de Santa Marta, em Santa Catarina. Itajaí fica dentro dessa faixa.
+O texto da IN nº 18, publicado no Diário Oficial da União de 12 de junho de 2020, muda dois artigos da IN IBAMA nº 15, de 2009:
+
+> Art. 4º Proibir, anualmente, a captura da sardinha-verdadeira (*Sardinella brasiliensis*), na área compreendida entre os paralelos 22°00' Sul (Cabo de São Tomé, Estado do Rio de Janeiro) e 28°36' Sul (Cabo de Santa Marta, Estado de Santa Catarina), de 1º de outubro a 28 de fevereiro.
+>
+> Parágrafo único. O desembarque da sardinha-verdadeira (*Sardinella brasiliensis*) somente será permitido, anualmente, até o dia 3 de outubro [...]
+>
+> Art. 5º As pessoas físicas ou jurídicas que atuam no transporte, no armazenamento, na comercialização, no beneficiamento e na industrialização de sardinha-verdadeira (*Sardinella brasiliensis*) deverão fornecer a declaração dos estoques in natura existentes, congelados ou não, no dia 3 de outubro de cada ano.
+>
+> § 1º A declaração de estoque de que trata o caput deverá ser entregue até o dia 9 de outubro de cada ano [...]
+>
+> § 2º A declaração do estoque de que trata o caput deverá acompanhar o produto até seu destino final.
+
+Itajaí fica dentro dessa faixa. Fonte: [IN nº 18, no Diário Oficial da União](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-18-de-10-de-junho-de-2020-261278240). Cuidado com cópias antigas da IN nº 15: as datas de lá mudaram.
 
 ## Rastreamento por satélite
 

@@ -5,9 +5,9 @@
 ## A resposta, em cinco linhas
 
 1. **O dinheiro.** Em 15 de setembro de 2025 o desconto de gelo saltou de **8,9% para 19,7%**, de um dia para o outro. Isso tirou **R$ 675.282,31** dos catorze barcos em menos de dois meses. A colônia pode cobrar **R$ 624.150,04**; o resto é gelo de carga ilegal.
-2. **A carga que sumiu.** Entre 3 de outubro e 11 de novembro, 15 viagens trouxeram **271,4 toneladas** declaradas como "mistura" que nunca viraram mistura na fábrica. Elas reapareceram como **12.349 caixas** de sardinha, dentro de quatro lotes de setembro.
+2. **A carga.** Entre 4 de outubro e 11 de novembro, 15 viagens trouxeram **271,4 toneladas** declaradas como "mistura" que nunca viraram mistura na fábrica. Elas reapareceram como **12.349 caixas** de sardinha, dentro de quatro lotes de setembro.
 3. **A lei.** A sardinha-verdadeira está em **defeso de 1º de outubro a 28 de fevereiro** em Santa Catarina. A fábrica comprou, congelou e vendeu, durante o defeso, um peixe que não podia ser pescado, com etiqueta de lote antigo.
-4. **O álibi.** O rastreador diz a verdade sobre o **aparelho**. Dorival Küster mente sobre o **barco**. Os aparelhos do *Novo Horizonte* e do *Guarapari* foram trocados em 7 de outubro, e o cadastro nunca foi corrigido. Naquela noite, o barco dele estava no berço 2.
+4. **O álibi.** O rastreador diz a verdade sobre o **aparelho**. Dorival Küster mente sobre o **barco**. O aparelho do *Novo Horizonte* está no *Guarapari*, e o do *Guarapari* está no dele. O cadastro nunca foi corrigido. Naquela noite, o barco dele estava no berço 2.
 5. **A noite.** Os registros não sustentam o acidente como a delegacia o contou. O crachá de Nivaldo Brum saiu às **0h14**, no meio de uma pesagem que só acabou às 0h40. Dentro da fábrica, sem entrada registrada, estava o crachá de **Ivo Haas**, que abriu a câmara 2, imprimiu 420 etiquetas de um lote de setembro e saiu às **0h31**.
 
 A quinta linha é a única em que o caso não se fecha sozinho. Veja [o que vai para a delegacia e o que não vai](#o-que-vai-para-a-delegacia-e-o-que-não-vai).
@@ -86,11 +86,13 @@ perda = (gelo_extra * g["preco_kg"]).sum()
 
 **O detalhe que separa duas histórias.** Onze barcos ficaram entre 18% e 20%. Três passaram de 21%: *Novo Horizonte*, *Boa Esperança* e *Mar Aberto*. Mas não foi em todas as viagens. Os três têm viagens comuns, com 19% ou 20%, e **15 viagens pesadas de "mistura", com 22% a 27%**. Guarde essas 15: são a pergunta 2.
 
+Quem usa uma média só para a frota inteira, 9,0%, chega a R$ 673,5 mil. O total quase não muda, mas a conta de cada barco sai errada, e é barco por barco que se cobra.
+
 **O número que a colônia pode cobrar** é o das 110 viagens comuns: **R$ 624.150,04**. Os outros **R$ 51.132,27** são gelo descontado das 15 cargas ilegais, e disso não há o que reclamar. Dizer isso na cara do cliente faz parte do trabalho. Também faz parte não jogar fora as 12 viagens honestas dos três barcos: elas valem R$ 81.068,08.
 
 ---
 
-## Pergunta 2: a carga que sumiu
+## Pergunta 2: a carga
 
 **Resposta:** 271,4 toneladas de "mistura" entraram pelo cais e viraram sardinha no papel.
 
@@ -111,7 +113,7 @@ As duas anomalias têm o mesmo tamanho. Faltam cerca de 246 toneladas de caixa d
 
 ### Quais viagens
 
-Antes de outubro, a maior viagem de mistura foi de **3,4 toneladas**. Mistura é peixe miúdo, que se junta aos poucos. A partir de 3 de outubro, três barcos passam a trazer **16 a 21 toneladas** de uma vez:
+Antes de outubro, a maior viagem de mistura foi de **3,4 toneladas**. Mistura é peixe miúdo, que se junta aos poucos. A partir de 4 de outubro, três barcos passam a trazer **16 a 21 toneladas** de uma vez:
 
 ```sql
 SELECT descarga, embarcacao, chegada_local, peso_bruto_kg, conferente
@@ -136,7 +138,7 @@ GROUP BY e.lote;
 
 | Lote | Nasceu em | Com quantas caixas | Entraram depois | Quando |
 |---|---|---|---|---|
-| SV-0923 | 23 de setembro | 387 | 4.245 | 06/10 a 12/11 |
+| SV-0923 | 23 de setembro | 387 | 4.245 | 08/10 a 12/11 |
 | SV-0924 | 24 de setembro | 738 | 2.451 | 07/10 a 27/10 |
 | SV-0929 | 29 de setembro | 1.300 | 2.289 | 08/10 a 04/11 |
 | SV-0930 | 30 de setembro | 344 | 3.364 | 13/10 a 12/11 |
@@ -165,9 +167,19 @@ As mesmas **12.349 caixas**, nos mesmos quatro lotes. Nos outros 166, toda etiqu
 
 > "Um caminhão chegou no pátio com vinte toneladas. Saiu com vinte toneladas. E no meio do caminho nasceram três toneladas de sardinha. Ninguém pôs nada, ninguém tirou nada, e a balança está certa. Como é que pode?"
 
-**Resposta:** nada foi acrescentado. O que mudou foi o **nome escrito no peixe**, e com o nome, o preço. O peso nunca mentiu; o papel mentiu. A sardinha entrou pelo cais chamada de mistura, a R$ 1,20 o quilo, e saiu da câmara chamada de sardinha de setembro, legal e cara.
+O enigma tem duas metades, e só está resolvido com as duas.
 
-É o mesmo truque do gelo, ao contrário: o gelo inventa um peso que não existe para pagar menos ao pescador; a mistura esconde um peixe caro dentro de um nome barato. A fábrica ganha dos dois lados da mesma balança.
+**Primeira: mudou o nome.** Nada foi acrescentado. A sardinha entrou pelo cais chamada de mistura, a R$ 1,20 o quilo, e saiu da câmara chamada de sardinha de setembro, legal e cara. O peso nunca mentiu; o papel mentiu.
+
+**Segunda: por que três toneladas, e não vinte.** Porque três é o peixe que o papel tinha chamado de gelo. Num caminhão de vinte toneladas dessas viagens, o papel tira quase cinco de gelo e paga quinze de peixe. O gelo de verdade não chega a duas. Quando a carga vira caixa, aparecem dezoito toneladas onde só quinze foram pagas. A conta das 15 viagens, reduzida a um caminhão:
+
+| Num caminhão de 20 t | Toneladas |
+|---|---|
+| Peixe pago, no papel | 15,1 |
+| Peixe que virou caixa | 18,2 |
+| **Sardinha que "nasceu"** | **3,1** |
+
+São as duas fraudes numa carga só. O gelo inventa um peso que não existe, para pagar menos ao pescador; a mistura esconde um peixe caro dentro de um nome barato. A fábrica ganha dos dois lados da mesma balança.
 
 Quanto isso rendeu: as 15 viagens foram pagas por **R$ 246.391,20**. O mesmo peixe, declarado como sardinha e com 9% de gelo, custaria **R$ 938.591,11**. São **R$ 692.199,91** de diferença só na compra.
 
@@ -187,15 +199,23 @@ Esta parte não está nos dados. Tem que ser procurada, e tem que vir de fonte o
 
 > Marinho · Sardinha-verdadeira (*Sardinella brasiliensis*) · IN Nº 18, de 10 de junho de 2020 · 01/out · 28/fev · Rio de Janeiro, São Paulo, Paraná e Santa Catarina · Desembarcada · Artesanal e Industrial
 
-Itajaí fica em Santa Catarina. A IN IBAMA nº 15, de 2009, descreve a área como a faixa entre os paralelos 22°00' Sul, no Cabo de São Tomé, e 28°36' Sul, no Cabo de Santa Marta, e Itajaí está dentro dela. Cuidado: as **datas** daquela norma são as do defeso antigo. As que valem são as da IN 18.
+O nome completo é Instrução Normativa SAP/MAPA nº 18, de 10 de junho de 2020, publicada no Diário Oficial da União em 12 de junho de 2020. Ela muda dois artigos da IN IBAMA nº 15, de 2009, e os três pontos que importam aqui estão neles:
+
+- **A captura** é proibida de 1º de outubro a 28 de fevereiro, entre os paralelos 22°00' Sul, no Cabo de São Tomé, e 28°36' Sul, no Cabo de Santa Marta (art. 4º). Itajaí está dentro dessa faixa.
+- **O desembarque** ainda é permitido até **3 de outubro** (parágrafo único do art. 4º), para o barco que já estava no mar.
+- **O estoque** que existe em 3 de outubro tem que ser declarado até 9 de outubro, e a declaração "deverá acompanhar o produto até seu destino final" (art. 5º).
+
+Cuidado com cópias antigas da IN 15: as **datas** de lá são as do defeso anterior.
 
 **E as outras espécies?** Vale conferir, para não acusar ninguém à toa. A anchova também tem defeso no Sul, mas só de 1º de dezembro a 31 de março (INI MPA/MMA nº 2, de 2009). O da corvina, na planilha, vale só para a Lagoa dos Patos. Nenhum dos outros desembarques deste caso está em época fechada.
 
-**Por que usar etiqueta de setembro.** Peixe pescado **antes** do defeso pode ficar no estoque, desde que declarado: o artigo 5º da IN IBAMA nº 15 já mandava a empresa declarar o que tinha guardado, e o papel tinha que "acompanhar o produto até seu destino final". Uma caixa de setembro tem explicação. Uma caixa de outubro, não.
+**Por que usar etiqueta de setembro.** Peixe pescado antes do defeso pode ficar no estoque e ser vendido, desde que declarado. Uma caixa de setembro tem explicação. Uma caixa de outubro, não.
+
+**O documento que falta pedir.** A declaração de estoque é a prova que a fábrica escreveu contra si mesma. Em 3 de outubro havia **15.908** caixas de sardinha. Depois desse dia ela vendeu **11.964**. Deviam restar menos de quatro mil, e restam 16.293. Ou a declaração diz a verdade, e o estoque de hoje não tem explicação, ou ela já nasceu falsa. A Sílvia conta que ela existe.
 
 Confirmação dentro dos dados:
 
-- **Nenhuma descarga de sardinha depois de 1º de outubro.** A última chegou em 29 de setembro.
+- **Nenhuma descarga de sardinha depois de 1º de outubro.** A última chegou em 29 de setembro. E nenhuma das 15 cargas de "mistura" cabe no prazo do desembarque: a primeira atracou em 4 de outubro, às 23h50.
 - **Nenhuma produção de sardinha depois de 1º de outubro.** A última foi em 30 de setembro.
 - **E mesmo assim** a câmara 2 recebeu 247 toneladas dela.
 
@@ -209,45 +229,36 @@ FROM embarcacoes ORDER BY comprimento_m DESC;
 
 Doze barcos precisam ter, e têm. Dois não têm, e não precisam: o *Flor de Maio*, de 14,2 metros e 38 de arqueação, e o *Dois Irmãos*, de 13,6 metros e 34. A Zenaide está dentro da lei.
 
-Fontes para citar na entrega: a [planilha de defesos do MPA](https://www.gov.br/mpa/pt-br/assuntos/pesca/periodo-de-defeso-1/acesse-aqui-a-planilha-com-todos-os-defesos-vigentes), a [IN IBAMA nº 15, de 2009](https://www.normasbrasil.com.br/norma/instrucao-normativa-15-2009_77426.html) e a [página do PREPS na Marinha](https://www.marinha.mil.br/salvamarbrasil/node/25).
+Fontes para citar na entrega: a [planilha de defesos do MPA](https://www.gov.br/mpa/pt-br/assuntos/pesca/periodo-de-defeso-1/acesse-aqui-a-planilha-com-todos-os-defesos-vigentes), a [IN nº 18, de 2020, no Diário Oficial da União](https://www.in.gov.br/en/web/dou/-/instrucao-normativa-n-18-de-10-de-junho-de-2020-261278240) e a [página do PREPS na Marinha](https://www.marinha.mil.br/salvamarbrasil/node/25).
 
 ---
 
 ## Pergunta 4: o álibi
 
-**Resposta:** o rastreador estava mesmo a 38 milhas. O barco, não. O aparelho tinha mudado de casco cinco semanas antes.
+**Resposta:** o rastreador estava mesmo a 38 milhas. O barco, não. O aparelho estava em outro casco.
 
 Quem aceita o álibi faz a conta certa com o dado errado. O cadastro diz que o rastreador do *Novo Horizonte* é o **4412**. Das 20h às 5h, o 4412 ficou entre 34,7 e 41,3 milhas náuticas do berço, a 2 ou 4 nós, que é velocidade de pesca. Se fosse o barco dele, o álibi era perfeito.
 
-**O fato que faltava** está numa tabela de seis linhas:
+**A primeira rachadura** é que dois registros da mesma noite não podem ser verdade ao mesmo tempo. A descarga D0224 diz que o *Novo Horizonte* atracou às 22h10. O rastreador dele diz que não. Um dos dois está sendo lido errado, e não se escolhe qual pela simpatia: testa-se.
 
-```sql
-SELECT * FROM manutencao_rastreador WHERE data = '2025-10-07';
-```
-
-| Data | Rastreador | Embarcação | Serviço |
-|---|---|---|---|
-| 2025-10-07 | 4412 | Guarapari | aparelho retirado do Novo Horizonte e instalado aqui |
-| 2025-10-07 | 7781 | Novo Horizonte | aparelho retirado do Guarapari e instalado aqui |
-
-O cadastro da tabela `embarcacoes` nunca foi corrigido. Desde aquele dia, a posição do 4412 é a do *Guarapari*, e a do 7781 é a do *Novo Horizonte*.
-
-**Dá para provar a troca sem acreditar nessa tabela.** Cruze as posições com as descargas. Quando um barco descarrega, o aparelho dele tem que estar no berço:
+**O teste** é cruzar as posições com todas as descargas de novembro. Quando um barco descarrega, o aparelho dele tem que estar no berço:
 
 | Descarga | Barco | Chegada | Distância do 4412 ao berço | Distância do 7781 ao berço |
 |---|---|---|---|---|
-| D0205 | Guarapari | 3 de novembro, 7h40 | **0 km** | 67 km |
+| D0205 | Guarapari | 3 de novembro, 7h40 | **0 km** | 81 km |
 | D0206 | Novo Horizonte | 4 de novembro, 0h40 | 70 km | **0 km** |
 | D0218 | Guarapari | 10 de novembro, 17h20 | **0 km** | 52 km |
 | D0224 | Novo Horizonte | 11 de novembro, 22h10 | 69 km | **0 km** |
 
-Quatro em quatro. Os outros dez barcos com rastreador batem com o cadastro em todas as descargas de novembro. Só esses dois estão trocados.
+Quatro em quatro. Os outros dez barcos com rastreador batem com o cadastro em todas as descargas de novembro. Só esses dois estão trocados, e um no lugar do outro: o 4412 anda com o *Guarapari*, e o 7781 anda com o *Novo Horizonte*. São do mesmo dono.
+
+**Quando foi?** As posições começam em 1º de novembro, e na primeira descarga de cada um eles já estavam trocados. A tabela `manutencao_rastreador` não diz que houve troca, mas tem um dia só em que dois barcos passaram pela oficina juntos: **7 de outubro**, *Guarapari* e *Novo Horizonte*, os dois com "aparelho retirado para revisão e reinstalado". É a data mais provável, e na entrega ela vai escrita assim: provável. A troca está provada. O dia dela, não.
 
 E o 7781, naquela noite:
 
 | Hora | Onde | Velocidade |
 |---|---|---|
-| até as 18h | pescando, a mais de 25 milhas | 3 ou 4 nós |
+| até as 18h | pescando, a mais de 25 milhas | até 4 nós |
 | 19h às 22h | voltando em linha reta | 7 nós |
 | **23h, 0h e 1h** | **a menos de 50 metros do berço 2** | **zero** |
 | 2h em diante | saindo de novo | 6 ou 7 nós |
@@ -282,6 +293,7 @@ E note o que a mentira do Dorival protegia: ele desembarcou sardinha no defeso, 
 | 23h24 | sai o último da turma da tarde | `cracha` |
 | **23h36 a 23h49** | **crachá de Ivo na câmara 2** | `cracha` |
 | **23h58 e 0h06** | **420 etiquetas do lote SV-0930, usuário Ivo Haas** | `etiquetas` |
+| 0h à 0h40 | o vigia faz a ronda por dentro, e a guarita fica vazia | depoimento do vigia |
 | **0h14** | **crachá de Nivaldo registra saída na portaria** | `cracha` |
 | **0h19 a 0h27** | **crachá de Ivo na câmara 2, outra vez** | `cracha` |
 | **0h31** | **crachá de Ivo sai pela portaria** | `cracha` |
@@ -312,6 +324,8 @@ Sete coisas que nunca acontecem, todas em duas horas e meia.
 
 O crachá mede o **crachá**, não a pessoa. É a mesma lição do rastreador. E o efeito daquele registro foi exato: pôs o Nivaldo do lado de fora do muro, e tirou a fábrica da história.
 
+Ninguém viu essa saída. O vigia conta que toda noite, à meia-noite, larga a guarita por uns quarenta minutos. As duas saídas da madrugada, a da 0h14 e a da 0h31, caem dentro dessa ronda. É só a palavra dele, então vai para a entrega como pergunta: quem conhecia esse horário?
+
 **2. O crachá que voltou sozinho.** O de Ivo saiu às 22h05 e, sem nenhuma entrada depois disso, abriu a câmara 2 às 23h36. Voltou para dentro sem passar pelo leitor, e o portão do cais estava aberto por causa da descarga.
 
 As três desculpas dele caem uma a uma, e **nas palavras dele**:
@@ -320,16 +334,17 @@ As três desculpas dele caem uma a uma, e **nas palavras dele**:
 - *"O login é compartilhado."* Nas outras 40 tiragens de novembro, quem assina a etiqueta estava sempre na fábrica. E o Ivo nunca tinha imprimido nada em mais de três meses.
 - *"Voltei buscar o celular. Entrei e saí."* Isso ele só diz a quem mostra a saída da 0h31. Entre o primeiro e o último registro são **55 minutos**, duas visitas à câmara 2 e 420 etiquetas. E, ao dizer isso, ele desmente a primeira desculpa.
 
-**3. A maré.** O corpo estava na **rampa 3**, a 2.600 metros da barra. A maré vazou sem parar das 23h20 às 5h50, e na vazante o rio corre para a barra.
+**3. A maré.** O corpo estava na **rampa 3**, a 2.390 metros da barra. A maré vazou sem parar das 23h20 às 5h50, e na vazante o rio corre para a barra.
 
 | Ponto | Metros da barra |
 |---|---|
 | berço 2, onde ele trabalhava | 2.300 |
-| portaria | 2.500 |
-| **rampa 3, onde o corpo foi achado** | **2.600** |
-| trapiche velho, atrás da câmara fria | 2.720 |
+| portaria | 2.360 |
+| **rampa 3, onde o corpo foi achado** | **2.390** |
+| porta das câmaras | 2.400 |
+| trapiche velho, atrás das câmaras | 2.420 |
 
-Quem cai no berço 2 é levado **para longe** da rampa 3. Então ele entrou na água na própria rampa ou acima dela. A rampa fica do lado de fora, e a saída da 0h14 não se sustenta. Acima dela só há o trapiche velho, sem uso e sem luz, atrás da câmara fria.
+Quem cai no berço 2 é levado **para longe** da rampa 3. Então ele entrou na água na própria rampa ou acima dela. A maré não exclui a rampa: quem diz que ele chegou até lá é só a saída da 0h14, e essa não se sustenta. Acima da rampa, na beira da água, só há o trapiche velho, sem uso e sem luz, trinta metros adiante, atrás das câmaras.
 
 Isso não prova crime. Prova que ele não caiu onde estava trabalhando.
 
@@ -340,7 +355,7 @@ Isso não prova crime. Prova que ele não caiu onde estava trabalhando.
 - a fraude do gelo, com a data da virada e o valor por barco (a circular de 12 de setembro é o que a gerente **diz** que existe: peça o documento antes de citá-lo);
 - as 12.349 caixas de sardinha que entraram em lote pronto, com a etiqueta de cada uma;
 - a entrada e a venda de sardinha durante o defeso;
-- a troca de rastreadores, e o *Novo Horizonte* no berço;
+- os rastreadores trocados, e o *Novo Horizonte* no berço;
 - que o crachá do Nivaldo saiu antes do fim da pesagem, contra todos os outros dias;
 - que o crachá e o login de Ivo Haas estiveram ativos dentro da fábrica das 23h36 à 0h31, depois de ele dizer que tinha ido embora.
 
@@ -382,12 +397,18 @@ Nenhuma delas carrega prova. Todas apontam para onde olhar.
 
 | Pessoa | O que ela entrega | Onde confirmar |
 |---|---|---|
-| **Sílvia Tomazzoni** | A circular de 12 de setembro existe, é escrita, e **Aldo Vanzin** assinou. Quem tem crachá da câmara 2. Que a linha não processa sardinha desde outubro. Que o Nivaldo pediu três vezes para falar com ela | `descargas`, `producao`, `cracha` |
-| **Dorival Küster** | Que a carga era sardinha. Que por volta das 23h30 o Nivaldo discutia na porta da câmara com alguém de **jaqueta térmica azul**. Que a **empilhadeira trabalhava** com a linha parada. Que o Nivaldo **não voltou**, e a pesagem acabou sem conferente | `descargas`, `estoque`, `etiquetas`, `cracha` |
-| **Marlene Cardoso** | Que em 13 de outubro mandaram imprimir quase mil etiquetas de um lote de setembro. Que o **Nivaldo mandou contar as caixas** da câmara 2. Que ele perguntou **quanto tempo a impressora guarda o que imprimiu** | `etiquetas` (943 do SV-0930 naquele dia, com o usuário dela), `estoque`, `lotes` |
+| **Sílvia Tomazzoni** | A circular de 12 de setembro existe, é escrita, e **Aldo Vanzin** assinou. A declaração de estoque da sardinha também existe. Quem tem crachá da câmara 2. Que a linha não processa sardinha desde outubro. Que o Nivaldo pediu três vezes para falar com ela | `descargas`, `producao`, `cracha` |
+| **Dorival Küster** | Que a carga era sardinha. Que por volta das 23h30 o Nivaldo discutia na porta da câmara com alguém de **jaqueta térmica azul**. Que a **empilhadeira trabalhava** com a linha parada. Que o Nivaldo **não voltou**, e a pesagem acabou sem conferente. Que os dois aparelhos **voltaram trocados** da revisão | `descargas`, `estoque`, `etiquetas`, `cracha` |
+| **Marlene Cardoso** | Que em 13 de outubro mandaram imprimir quase mil etiquetas de um lote de setembro. Que o **Nivaldo mandou contar as caixas** da câmara 2. Que ele perguntou **quanto tempo a impressora guarda o que imprimiu**. Que **ninguém empresta senha** da impressora, e ela nunca viu o Ivo imprimir. Que na manhã do dia 12 o **rolo de etiqueta** tinha encolhido | `etiquetas` (943 do SV-0930 naquele dia, com o usuário dela), `estoque`, `lotes` |
 | **Ivo Haas** | Nada que ele queira dar. Ele entrega a teoria do pescador, duas desculpas e uma mudança de versão | `cracha`, `etiquetas` |
 
-Uma mentira do Ivo dá para pegar na hora: ele diz que Everaldo e Jair entram na câmara 2 várias vezes por noite. Everaldo, sim. O crachá do **Jair nunca abriu a câmara 2**, em doze dias.
+Três mentiras do Ivo dá para pegar com o crachá:
+
+- Ele diz que Everaldo e Jair entram na câmara 2 várias vezes por noite. Everaldo, sim. O crachá do **Jair nunca abriu a câmara 2**, em doze dias.
+- Ele diz que saiu cedo para compensar **hora extra** da semana anterior. O turno acaba às 23h, e em nenhum outro dia de novembro ele saiu depois das 23h31.
+- Ele diz que mal conhecia o Nivaldo, por ser de outro turno. Quando ele ia embora, o Nivaldo já estava na fábrica em oito das noites registradas: os dois se cruzavam na troca de turno.
+
+E uma frase da Sílvia não é mentira, mas engana. A "camada protetora de gelo" que o comprador pede existe, e chama-se glaciamento. Só que ela é aplicada no **produto pronto**. Não tem nada a ver com o gelo que vem no porão do barco, que é o que se desconta do pescador.
 
 Duas observações para quem entrevistou:
 
@@ -415,10 +436,10 @@ O erro mais comum aqui é fazer seis gráficos bonitos de coisas verdadeiras e n
 
 ## Erros comuns
 
-1. **Usar 9% redondo como referência do gelo.** Dá um total parecido, mas cobra de cada barco um valor que não é o dele.
+1. **Usar 9% para a frota toda como referência do gelo.** O total sai parecido, R$ 673,5 mil, mas cobra de cada barco um valor que não é o dele.
 2. **Entregar o total de R$ 675 mil à colônia**, ou cortar os três barcos inteiros. O primeiro cobra gelo de carga ilegal; o segundo joga fora 12 viagens honestas. A separação é por viagem, não por barco.
 3. **Provar o gelo com uma tabela só.** A segunda evidência está na produção, e quase ninguém olha.
-4. **Aceitar o rastreador.** É o que o Dorival quer que você faça.
+4. **Aceitar o rastreador**, que é o que o Dorival quer que você faça. Ou descartá-lo como quebrado, que é o mesmo erro do outro lado.
 5. **Parar na fraude do gelo.** É grande, tem prova e é o que o cliente pediu. Também é a parte que não explica por que alguém morreu.
 6. **Chamar de prova uma coisa que acontece todo dia.** Antes de escrever "estranhamente", conte.
 7. **Fechar com "Ivo é o assassino".** Ou com "foi acidente". Os dois pulam a mesma etapa.

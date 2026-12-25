@@ -61,7 +61,7 @@ CAMARA_2 = {"Ivo Haas", "Doralice Mendes", "Everaldo Rocha"}
 BARCOS = [
     ("Novo Horizonte", "Dorival Küster", "Dorival Küster", 24.0, 98, "4412"),
     ("Guarapari", "Dorival Küster", "Elpídio Küster", 23.4, 94, "7781"),
-    ("Mar Aberto", "Pesca Marujo Ltda", "Osni Cardoso", 22.1, 86, "4418"),
+    ("Mar Aberto", "Pesca Marujo Ltda", "Osni Pereira", 22.1, 86, "4418"),
     ("Boa Esperança", "Pesca Marujo Ltda", "Lauro Tridapalli", 21.8, 82, "4421"),
     ("Rainha do Mar", "Armação Três Marias", "Gelson Vieira", 26.5, 120, "5102"),
     ("Pérola Negra", "Armação Três Marias", "Natal Furtado", 25.9, 116, "5108"),
@@ -88,6 +88,7 @@ PRECO = {
 ESQUEMA = {"Novo Horizonte", "Mar Aberto", "Boa Esperança"}
 VIRADA_GELO = date(2025, 9, 15)   # quando a "nova política de gelo" começou
 DEFESO = date(2025, 10, 1)        # início do defeso da sardinha-verdadeira
+ULTIMO_DESEMBARQUE = date(2025, 10, 3)   # a norma ainda tolera desembarque até aqui
 TROCA = date(2025, 10, 7)         # os rastreadores 4412 e 7781 trocam de casco
 
 
@@ -165,7 +166,7 @@ def monta_descargas():
     for v in viagens:
         if not v["esquema"] or v["fixa"]:
             continue
-        d = v["quer"].date()
+        d = max(v["quer"].date(), ULTIMO_DESEMBARQUE + timedelta(days=1))
         if d == FIM:                          # o Mar Aberto do dia 11 chega cedo
             v["fixa"] = True
         elif d == TROCA:                      # os dois barcos precisam estar no cais
@@ -342,16 +343,18 @@ def monta_fabrica(viagens):
             por_lote.setdefault((congela(v["fim"]), v["especie"]), []).append(v)
 
     lotes, producao, estoque, tiragens = [], [], [], []
-    linha = 0
+    ocupada = {}                              # horas de cada linha em cada dia
     for (dia, especie), cargas in sorted(por_lote.items()):
         kg = sum(v["peixe"] for v in cargas)
         caixas = int(kg // 20)
         lote = f"{SIGLA[especie]}-{dia:%m%d}"
         lotes.append((lote, dia.isoformat(), especie, caixas))
         toneladas = round(kg / 1000, 2)
-        linha += 1
-        producao.append((dia.isoformat(), f"linha {linha % 2 + 1}", especie,
-                         round(toneladas / S.uniform(1.8, 2.4), 1), toneladas))
+        # Vai para a linha mais livre. A linha roda das 7h às 23h, no máximo.
+        linha = min(("linha 1", "linha 2"), key=lambda n: ocupada.get((dia, n), 0))
+        horas = round(toneladas / S.uniform(2.4, 3.1), 1)
+        ocupada[dia, linha] = ocupada.get((dia, linha), 0) + horas
+        producao.append((dia.isoformat(), linha, especie, horas, toneladas))
         estoque.append([dia, lote, especie, caixas, "entrada"])
         cedo = 14 if any(v["fim"].date() == dia for v in cargas) else 8
         tiragens.append((dia, lote, caixas, cedo))
@@ -377,7 +380,8 @@ def monta_fabrica(viagens):
         if v["chegada"].date() == FIM and v["barco"] == "Mar Aberto":
             # Congelada durante o dia 11. Ivo etiqueta 420 caixas à noite, longe da
             # equipe do dia; o resto sai na manhã seguinte, pela linha.
-            partes = [(FIM, escolhidos[-1], 420, None), (ULTIMO, escolhidos[-1], caixas - 420, 8)]
+            partes = [(FIM, escolhidos[-1], 240, None), (ULTIMO, escolhidos[-1], 180, None),
+                      (ULTIMO, escolhidos[-1], caixas - 420, 8)]
         elif v["chegada"].date() == FIM:
             partes = [(ULTIMO, escolhidos[0], caixas, 13)]
         else:
@@ -387,6 +391,8 @@ def monta_fabrica(viagens):
         for entrada, lote, cx, cedo in partes:
             estoque.append([entrada, lote, "sardinha-verdadeira", cx, "entrada"])
             tiragens.append((entrada, lote, cx, cedo))
+            if entrada == ULTIMO:
+                continue
             # Esse peixe é vendido logo, antes que chame atenção na contagem.
             saida = dia_util(entrada + timedelta(days=S.randint(5, 14)))
             if saida <= ULTIMO:
@@ -509,8 +515,8 @@ def monta_etiquetas(tiragens):
     linhas = []
     for dia, lote, caixas, cedo in tiragens:
         if cedo is None:
-            linhas.append(("2025-11-11 23:58", lote, 240, "Ivo Haas"))
-            linhas.append(("2025-11-12 00:06", lote, 180, "Ivo Haas"))
+            quando = "2025-11-11 23:58" if dia == FIM else "2025-11-12 00:06"
+            linhas.append((quando, lote, caixas, "Ivo Haas"))
             continue
         partes, restam = [], caixas
         while restam > 0:
@@ -543,11 +549,12 @@ MARE = [
 
 PONTOS = [
     ("barra", 0, "saída do rio para o mar aberto"),
-    ("berço 2", 2300, "onde os barcos grandes atracam e descarregam"),
-    ("rampa 3", 2600, "rampa pública de concreto, do lado de fora do muro, com cabos na água"),
-    ("trapiche velho", 2720, "plataforma de madeira atrás da câmara fria, sem uso e sem luz"),
-    ("portaria", 2500, "entrada de pessoas e de carros, na rua"),
-    ("estacionamento", 2480, "pátio de carros e motos, ao lado da portaria"),
+    ("berço 2", 2300, "o único berço de descarga, com o portão do cais ao lado"),
+    ("estacionamento", 2350, "pátio de carros e motos, ao lado da portaria"),
+    ("portaria", 2360, "entrada de pessoas e de carros, na rua, com a guarita do vigia"),
+    ("rampa 3", 2390, "rampa pública no fim da rua, do lado de fora do muro, com cabos na água"),
+    ("porta das câmaras", 2400, "de frente para o cais, com uma lâmpada em cima"),
+    ("trapiche velho", 2420, "plataforma de madeira atrás das câmaras, sem uso e sem luz"),
     ("fundeadouro", 3200, "onde os barcos esperam ancorados depois de descarregar"),
 ]
 
@@ -575,28 +582,27 @@ def monta_manutencao(viagens):
         return next(v for v in viagens if v["barco"] == barco
                     and v["chegada"].date().isoformat() >= depois)["fim"].date().isoformat()
     return [
-        (visita("Vitória Régia", "2025-08-18"), "5111", "Vitória Régia",
-         "troca de antena, mesmo aparelho"),
-        (visita("São Jorge", "2025-09-02"), "6203", "São Jorge",
-         "reinstalação depois de pintura do passadiço"),
-        (TROCA.isoformat(), "4412", "Guarapari",
-         "aparelho retirado do Novo Horizonte e instalado aqui"),
-        (TROCA.isoformat(), "7781", "Novo Horizonte",
-         "aparelho retirado do Guarapari e instalado aqui"),
-        (visita("Netuno", "2025-10-20"), "7010", "Netuno", "troca de bateria, mesmo aparelho"),
-        (visita("Mar Aberto", "2025-11-01"), "4418", "Mar Aberto",
-         "teste de transmissão, mesmo aparelho"),
+        (visita("Vitória Régia", "2025-08-18"), "Vitória Régia", "troca de antena"),
+        (visita("São Jorge", "2025-09-02"), "São Jorge",
+         "aparelho retirado para pintura do passadiço e reinstalado"),
+        # Os dois barcos do Dorival no mesmo dia: foi aqui que os aparelhos trocaram de
+        # casco. O registro não diz isso; quem diz são as posições.
+        (TROCA.isoformat(), "Guarapari", "aparelho retirado para revisão e reinstalado"),
+        (TROCA.isoformat(), "Novo Horizonte", "aparelho retirado para revisão e reinstalado"),
+        (visita("Netuno", "2025-10-20"), "Netuno", "troca de bateria"),
+        (visita("Mar Aberto", "2025-11-01"), "Mar Aberto", "teste de transmissão"),
     ]
 
 
 DEPOIMENTOS = [
     ("Jandir Possamai", "vigia da noite",
-     "Fiz a ronda da meia-noite pelo pátio e pela rua. No cais tinha barco descarregando, "
-     "então não desci. Às 5h40 vi a jaqueta boiando na rampa 3 e chamei a polícia. A moto "
-     "do Nivaldo ainda estava no pátio, no mesmo lugar de sempre. A polícia tirou a "
-     "carteira do bolso dele, com cento e oitenta reais dentro, e o relógio estava no pulso."),
+     "À meia-noite eu deixo a guarita e faço a ronda por dentro, uns quarenta minutos, toda "
+     "noite. No cais tinha barco descarregando, então não desci. Às 5h40, da guarita, vi a "
+     "jaqueta boiando na rampa 3 e chamei a polícia. A moto do Nivaldo continuava no pátio, "
+     "no lugar de sempre. A polícia tirou a carteira do bolso dele, com cento e oitenta "
+     "reais dentro, e o relógio estava no pulso."),
     ("Sílvia Tomazzoni", "gerente de produção",
-     "Ali é molhado e tem limo. Já pedi corrimão na rampa 3 três vezes. O Nivaldo "
+     "Ali é molhado e tem limo. Já pedi à prefeitura um corrimão na rampa 3, três vezes. O Nivaldo "
      "trabalhava com a gente há vinte e dois anos e conhecia cada pedra daquele chão."),
     ("Ivo Haas", "encarregado da câmara fria",
      "Saí às dez da noite e fui para casa. Quem fica na câmara depois disso é o pessoal "
@@ -606,11 +612,11 @@ DEPOIMENTOS = [
      "Briguei com o Nivaldo, sim, por causa de peso, e briguei na cara dele, no rádio, "
      "na frente de todo mundo."),
     ("Marlene Cardoso", "etiquetagem",
-     "Eu não acuso ninguém. Só sei que em outubro a gente imprimiu etiqueta de setembro, "
-     "e que caixa de peixe não envelhece para trás."),
+     "Eu não acuso ninguém. Só digo uma coisa, e podem anotar: caixa de peixe "
+     "não envelhece para trás."),
     ("Edite Fronza", "balança",
-     "A balança foi aferida em 10 de setembro e está no prazo. O desconto de gelo não sai "
-     "da balança, sai da planilha que a produção manda."),
+     "A balança foi aferida em 10 de setembro e está no prazo. Ela pesa o que põem em cima "
+     "dela. O que descontam depois não é comigo."),
     ("Maristela Brum", "viúva",
      "Ele andava com um caderno de capa azul no bolso do peito. Anotava peso de barco, "
      "dizia que era conta de pescador. O caderno não voltou para casa."),
@@ -646,9 +652,9 @@ def main():
                  latitude REAL, longitude REAL)""")
     c.executemany("INSERT INTO posicoes VALUES (?,?,?,?)", monta_posicoes(viagens))
 
-    c.execute("""CREATE TABLE manutencao_rastreador (data TEXT, rastreador TEXT,
-                 embarcacao TEXT, servico TEXT)""")
-    c.executemany("INSERT INTO manutencao_rastreador VALUES (?,?,?,?)", monta_manutencao(viagens))
+    c.execute("""CREATE TABLE manutencao_rastreador (data TEXT, embarcacao TEXT,
+                 servico TEXT)""")
+    c.executemany("INSERT INTO manutencao_rastreador VALUES (?,?,?)", monta_manutencao(viagens))
 
     c.execute("""CREATE TABLE combustivel (data_hora_local TEXT, embarcacao TEXT,
                  litros INTEGER, bomba TEXT)""")

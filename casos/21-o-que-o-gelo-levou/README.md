@@ -28,7 +28,7 @@ A colônia não te pediu para investigar a morte. Te pediu para achar o dinheiro
 
 **No seu computador:** baixe a pasta do caso, instale as bibliotecas com `pip install pandas matplotlib ipykernel` (se o Windows não achar o comando, use `py -m pip install pandas matplotlib ipykernel`) e abra o [aula.ipynb](aula.ipynb) no VS Code ou no JupyterLab.
 
-A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve de catorze a dezoito horas, em três ou quatro dias.
+A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve de dezesseis a vinte e duas horas, contando o painel, em quatro ou cinco dias.
 
 > Não abra o `gabarito.md`, o `gerar_dados.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas` são para a sua IA ler, não você. O `defeso-reserva.md` é um plano B. Só abra se você **já souber** que norma procura e o site oficial não responder.
 
@@ -42,26 +42,26 @@ O banco [caso21.db](caso21.db) tem quinze tabelas. As compras, o estoque e a pro
 | `pagamentos` | 224 linhas: `descarga`, `peso_pago_kg`, `preco_kg` e `valor_reais` |
 | `embarcacoes` | 14 linhas: `embarcacao`, `dono`, `mestre`, `comprimento_m`, `arqueacao_ab` e `rastreador` |
 | `posicoes` | 3.456 linhas: `rastreador`, `hora_local`, `latitude` e `longitude`, de hora em hora, de 1º a 12 de novembro |
-| `manutencao_rastreador` | 6 linhas: `data`, `rastreador`, `embarcacao` e `servico` |
+| `manutencao_rastreador` | 6 linhas: `data`, `embarcacao` e `servico` |
 | `combustivel` | 8 linhas: `data_hora_local`, `embarcacao`, `litros` e `bomba` |
 | `lotes` | 170 linhas: `lote`, `data_producao`, `especie` e `caixas_iniciais` |
-| `estoque` | 477 linhas: `data`, `camara`, `lote`, `especie`, `caixas`, `kg`, `operacao` e `documento`. Entrada é positiva, saída é negativa |
+| `estoque` | 478 linhas: `data`, `camara`, `lote`, `especie`, `caixas`, `kg`, `operacao` e `documento`. Entrada é positiva, saída é negativa |
 | `producao` | 170 linhas, uma por espécie e por dia de trabalho: `dia`, `linha`, `especie`, `horas` e `toneladas` |
 | `etiquetas` | 309 linhas do log da impressora de etiquetas: `data_hora_local`, `lote`, `caixas` e `usuario` |
-| `cracha` | 856 linhas: `data_hora_local`, `pessoa`, `leitor` e `sentido` |
+| `cracha` | 874 linhas: `data_hora_local`, `pessoa`, `leitor` e `sentido` |
 | `mare` | 12 linhas da tábua de maré: `data_hora_local`, `altura_m` e `tipo` |
-| `pontos` | 7 linhas: `ponto`, `metros_da_barra` e `descricao` |
+| `pontos` | 8 linhas: `ponto`, `metros_da_barra` e `descricao` |
 | `pessoas` | 22 linhas: `nome`, `funcao`, `turno` e `cracha` |
 | `depoimentos` | 8 linhas: `pessoa`, `papel` e `depoimento` |
 
 Como funciona o cais:
 
-- **A descarga.** Há um berço só, e um barco por vez. A carga é pesada inteira, com gelo, e o resultado é o `peso_bruto_kg`. A fábrica desconta o `gelo_declarado_kg` e paga o que sobra, ao preço da espécie declarada. O conferente do turno abre a descarga com a senha dele; o `fim_local` é a última pesagem, que a balança registra sozinha.
+- **A descarga.** Há um berço de descarga só, o berço 2, e um barco por vez, grande ou pequeno. A carga é pesada inteira, com gelo, e o resultado é o `peso_bruto_kg`. A fábrica desconta o `gelo_declarado_kg` e paga o que sobra, ao preço da espécie declarada. O conferente do turno abre a descarga com a senha dele; o `fim_local` é a última pesagem, que a balança registra sozinha.
 - **Os turnos.** Manhã, das 7h às 15h. Tarde, das 15h às 23h. Noite, das 23h às 7h. A linha de produção e a expedição não trabalham no domingo; o conferente vem se houver barco.
 - **A linha.** O peixe comprado passa pela linha, é pesado sem gelo na tabela `producao`, congela e vira caixa no estoque.
 - **Os preços por quilo** vêm da espécie: anchova vale dez vezes mais que mistura. **Mistura** é o peixe miúdo e misturado, que vira farinha ou isca.
 - **As câmaras.** A câmara 1 guarda tudo; a câmara 2, só sardinha. Cada caixa leva 20 quilos e uma etiqueta com o lote. O lote nasce no dia em que o peixe é congelado, e há um só por espécie e por dia.
-- **O crachá** abre a portaria e as câmaras. Ele registra o sentido, mas não tira foto, e a portaria é a mesma para gente e para carro. Durante uma descarga, o portão do cais fica aberto para a tripulação, e ali não há leitor.
+- **O crachá** abre a portaria e as câmaras. Ele registra o sentido, mas não tira foto, e a portaria é a mesma para gente e para carro. Durante uma descarga, o portão do cais fica aberto para a tripulação, e ali não há leitor. O vigia não passa crachá nas rondas, que são por dentro.
 - **Os rastreadores** são aparelhos de satélite exigidos por lei nos barcos grandes. Eles mandam a posição de hora em hora. O número do aparelho fica no cadastro da embarcação.
 - **A hora** nos registros da fábrica e nas posições já está no horário local de Itajaí.
 - **O rio.** A fábrica fica na margem do Itajaí-Açu, perto da foz. A tabela `pontos` diz a distância de cada lugar até a barra, que é a saída para o mar. Quando a maré vaza, a água do rio corre para a barra; quando enche, ela sobe. A tábua de maré é a do caso: não use a de verdade.
@@ -86,9 +86,9 @@ Não precisa das quatro. Um bom detetive faz três perguntas certas e vai embora
 
 Responda na ordem que quiser:
 
-1. **O dinheiro.** Por que os barcos recebem menos desde setembro? Mostre quando começou, como você sabe, e quanto cada barco deixou de receber, em reais.
-2. **A carga que sumiu.** Compare, espécie por espécie, o que entrou pelo cais com o que virou caixa na fábrica. Alguma coisa entrou e não saiu. O quê, quanto, e para onde foi?
-3. **A lei.** Procure fora dos dados: que espécie está na câmara 2, o que a lei diz sobre ela nesta época do ano, em que área e desde quando. Traga a norma pelo nome e número. Diga também quais barcos desta lista são obrigados a ter rastreador, e por quê.
+1. **O dinheiro.** Por que os barcos recebem menos desde setembro? Mostre quando começou, como você sabe, quanto cada barco deixou de receber, em reais, e quanto disso a colônia pode cobrar.
+2. **A carga.** O peixe que está nas câmaras é o peixe que a fábrica comprou no cais? Se não for, diga o que mudou, quanto, em quais viagens, e para onde foi.
+3. **A lei.** Uma parte desta história só vira problema para quem conhece a lei, e ela não está nos dados. Descubra qual é, e traga a norma pelo nome e número, com as datas e a área que ela cobre. Diga também quais barcos desta lista são obrigados a ter rastreador, e por quê.
 4. **O álibi.** Dorival Küster, mestre do *Novo Horizonte*, diz que na noite de 11 para 12 de novembro estava pescando a 38 milhas náuticas da costa, e manda conferir no rastreador. O rastreador confirma. Confere mesmo? Mostre a conta.
 5. **A noite.** Os registros sustentam a conclusão de acidente? Monte a linha do tempo da noite de 11 para 12 de novembro, diga quem estava na fábrica depois da meia-noite e o que cada registro mostra que fez. Separe o que vai para a delegacia do que ainda é só suspeita, e explique a diferença.
 

@@ -135,6 +135,11 @@ pesada = [d for d in D if d[5] == "mistura" and d[6] > 5000]
 confere("mistura pesada só existe nos três barcos e só depois de 1º/10",
         {d[1] for d in pesada} == esquema and min(d[2] for d in pesada) >= dt("2025-10-01 00:00"),
         len(pesada))
+confere("nenhuma carga escondida chega no prazo em que a lei ainda tolera desembarque",
+        min(d[2] for d in pesada) >= dt("2025-10-04 00:00"), min(d[2] for d in pesada))
+fabrica = {n.split()[-1] for (n,) in sql("SELECT nome FROM pessoas")}
+mestres = {n.split()[-1] for (n,) in sql("SELECT mestre FROM embarcacoes")}
+confere("ninguém da fábrica tem o sobrenome de um mestre", not fabrica & mestres)
 
 # ------------------------------------------------------------- rastreador ----
 print("\n== Rastreador")
@@ -181,11 +186,16 @@ confere("nenhum barco dá salto", passo < 9.5, f"{passo:.1f} nós no máximo")
 for t, barco, *_ in sql("SELECT * FROM combustivel"):
     if not any(d[1] == barco and d[2] <= dt(t) <= d[4] for d in D):
         confere(f"abastecimento de {barco} com o barco no berço", False, t)
-for dia, _ap, barco, _serv in sql("SELECT * FROM manutencao_rastreador"):
+oficina = defaultdict(set)
+for dia, barco, _serv in sql("SELECT * FROM manutencao_rastreador"):
+    oficina[dia].add(barco)
     alvo = datetime.strptime(dia, "%Y-%m-%d")
     if not any(d[1] == barco and timedelta(0) <= alvo - d[2].replace(hour=0, minute=0) <= 24 * H
                for d in D):
         confere(f"manutenção de {barco} com o barco no cais", False, dia)
+
+confere("a troca só aparece como dois barcos na revisão no mesmo dia",
+        [b for b in oficina.values() if len(b) > 1] == [{"Novo Horizonte", "Guarapari"}])
 
 # ---------------------------------------------------------------- fábrica ----
 print("\n== Fábrica")
@@ -218,6 +228,8 @@ confere("o estoque de sardinha vende o defeso inteiro e não baixa",
 quatro = {l for l, n in tarde.items() if n}
 confere("só quatro lotes recebem caixa depois de prontos, todos SV de setembro",
         len(quatro) == 4 and all(l.startswith("SV-09") for l in quatro), sorted(quatro))
+pico = sql("SELECT max(h) FROM (SELECT sum(horas) h FROM producao GROUP BY dia, linha)")[0][0]
+confere("nenhuma linha passa das 16 horas por dia", pico <= 16, f"{pico:.1f}")
 confere("nenhuma linha produziu sardinha no defeso",
         not sql("SELECT 1 FROM producao WHERE especie LIKE 'sardinha%' AND dia >= '2025-10-01'"))
 confere("ninguém produz nem estoca no domingo",
@@ -248,6 +260,11 @@ for t, l, n, u in E:
     por_lote[l] += n
 caixas = dict(sql("SELECT lote, sum(caixas) FROM estoque WHERE caixas > 0 GROUP BY lote"))
 confere("uma etiqueta por caixa, lote por lote", dict(por_lote) == caixas)
+no_dia = {(d_, l): n for d_, l, n in sql("SELECT substr(data_hora_local, 1, 10), lote, "
+                                         "sum(caixas) FROM etiquetas GROUP BY 1, 2")}
+entrada_no_dia = {(d_, l): n for d_, l, n in sql("SELECT data, lote, sum(caixas) FROM estoque "
+                                                 "WHERE caixas > 0 GROUP BY 1, 2")}
+confere("a caixa entra no estoque no dia da etiqueta", no_dia == entrada_no_dia)
 nov = [e for e in E if e[0] >= INICIO]
 sem = [e for e in nov if not dentro(e[3], e[0])]
 confere("em novembro, só as duas tiragens do Ivo saem com o dono do login fora",
@@ -270,7 +287,18 @@ confere("a maré vaza sem parar das 23h30 às 5h40",
         any(a[1] == "preamar" and a[0] <= NOITE and b[0] >= dt("2025-11-12 05:40")
             for a, b in zip(mare, mare[1:])))
 metros = dict(sql("SELECT ponto, metros_da_barra FROM pontos"))
-confere("a rampa 3 fica rio acima do berço 2", metros["rampa 3"] > metros["berço 2"])
+confere("berço 2 < rampa 3 < trapiche velho, na ordem do rio",
+        metros["berço 2"] < metros["rampa 3"] < metros["trapiche velho"])
+visao = metros["porta das câmaras"] - metros["berço 2"]
+confere("do berço se vê a porta das câmaras", visao <= 120, f"{visao} m")
+volta = (metros["portaria"] - metros["berço 2"]) + visao
+confere("dá para ir a pé da portaria à câmara 2 pelo cais, da 0h14 à 0h19",
+        volta / 300 < 1.4, f"{volta} m, {volta / 300:.1f} m/s")
+cruzam = [t for t in porta["Ivo Haas"] if t[1] == "saída" and t[0].hour == 23
+          and dentro("Nivaldo Brum", t[0])]
+confere("o Ivo e o Nivaldo se cruzavam na troca de turno", len(cruzam) >= 5, len(cruzam))
+confere("o Ivo não tem hora extra para compensar",
+        all(t.hour < 23 or t.minute <= 35 for t, x in porta["Ivo Haas"] if x == "saída"))
 
 # ----------------------------------------------------------------- textos ----
 print("\n== Textos")
@@ -296,7 +324,21 @@ for d in D:
         perda[d[1]] += (d[7] - d[6] * media[d[1]]) * preco[d[0]]
 ilegal = sum((d[7] - d[6] * media[d[1]]) * preco[d[0]] for d in pesada)
 colonia = sum(perda.values()) - ilegal
+em_03_10 = sql("SELECT sum(caixas) FROM estoque WHERE especie LIKE 'sardinha%' "
+               "AND data <= '2025-10-03'")[0][0]
+pago = sum(d[6] - d[7] for d in pesada)
+nasce = 20 * (sum(tarde.values()) * 20 - pago) / sum(d[6] for d in pesada)
+confere("o enigma da Marlene fecha: de 20 t nascem 3", 2.7 <= nasce <= 3.3, f"{nasce:.2f} t")
+madrugada = [t for l in porta.values() for t, _ in l
+             if dt("2025-11-11 23:30") <= t <= dt("2025-11-12 05:40")]
+confere("a portaria só se mexe na ronda do vigia, da meia-noite à 0h40",
+        len(madrugada) == 2 and dt("2025-11-12 00:00") <= min(madrugada)
+        and max(madrugada) <= dt("2025-11-12 00:40"), len(madrugada))
+vendeu_depois = -sql("SELECT sum(caixas) FROM estoque WHERE especie LIKE 'sardinha%' "
+                     "AND caixas < 0 AND data > '2025-10-03'")[0][0]
 numeros = {
+    "sardinha em 03/10": br(em_03_10),
+    "sardinha vendida depois de 03/10": br(vendeu_depois),
     "total do gelo": br(sum(perda.values()), 2),
     "parte da colônia": br(colonia, 2),
     "gelo da carga de defeso": br(ilegal, 2),
@@ -334,6 +376,10 @@ vazam = {f: re.findall(segredos, texto(f), re.I) for f in
          + [f"entrevistas/{n}.md" for n in ("como-usar", "dorival", "ivo", "marlene", "silvia")]}
 vazam = {f: v for f, v in vazam.items() if v}
 confere("nenhum arquivo do aluno entrega um registro da solução", not vazam, vazam or "")
+
+senhor = {n: texto(f"entrevistas/{n}.md").count("ao senhor") for n in
+          ("dorival", "ivo", "marlene", "silvia")}
+confere("nenhuma folha supõe o gênero do detetive", not any(senhor.values()), senhor)
 
 print(f"\n{'TUDO CERTO' if not falhas else str(falhas) + ' FALHA(S)'}")
 sys.exit(bool(falhas))
