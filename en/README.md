@@ -28,6 +28,7 @@ You don't need to know how to program. Open the first case and follow the instru
 | [16: The rooster that crowed at three](cases/16-the-rooster-that-crowed-at-three/README.md) | SQL, Python and Power BI or Tableau | Basic |
 | [17: The coxinhas nobody ordered](cases/17-the-coxinhas-nobody-ordered/README.md) | SQL, Python and Power BI or Tableau | Beginner |
 | [18: The sheets that smelled of smoke](cases/18-the-sheets-that-smelled-of-smoke/README.md) | SQL, Python and Power BI or Tableau | Intermediate |
+| [19: The oven in 302](cases/19-the-oven-in-302/README.md) | SQL, Python and Power BI or Tableau | Advanced |
 
 The course is under construction, and new cases will be published here.
 
