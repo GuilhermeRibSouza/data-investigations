@@ -23,7 +23,7 @@ Se a sua IA não aceitar arquivos, copie o conteúdo e cole como primeira mensag
 
 ## O que esperar
 
-- **Cada pessoa responde um número fixo de perguntas.** Ela conta em voz alta ("resposta 3 de 8") e, no fim, encerra. Pergunta mal feita gasta uma resposta.
+- **Cada pessoa responde um número fixo de perguntas.** Ela conta em voz alta ("resposta 3 de 8") e, no fim, encerra. Pergunta mal feita gasta uma resposta. Se for a pessoa que te perguntar alguma coisa, responder a ela não gasta nada, e você pode tentar de novo.
 - **Ninguém sabe o caso inteiro.** Fora do que ela sabe, a resposta é "não sei".
 - **Elas podem mentir**, e algumas mentem. Nada do que uma pessoa disser é prova.
 - **Se você exigir a solução**, vai receber o que aquela pessoa acredita. Não é a mesma coisa que a verdade, e pelo menos uma delas acredita em algo errado.

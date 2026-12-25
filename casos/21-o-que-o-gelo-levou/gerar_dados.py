@@ -147,7 +147,8 @@ def monta_descargas():
             h = R.choice([4, 5, 6, 7, 16, 17, 18, 22, 23])
             chegada = hora(dia, h, R.choice([0, 10, 20, 30, 40, 50]))
             espera = R.randint(20, 70)
-            duracao = R.randint(70, 180)
+            # A balança pesa de 150 a 250 quilos por minuto, mais dez minutos de preparo.
+            duracao = 10 + round(bruto / (150 + (R.randint(70, 180) - 70) / 1.1))
             fim = chegada + timedelta(minutes=espera + duracao)
             # A noite de 11 para 12 é do Novo Horizonte: ninguém mais descarrega.
             if (datetime(2025, 11, 11, 21, 0) <= chegada <= datetime(2025, 11, 12, 5, 0)

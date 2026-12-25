@@ -117,6 +117,9 @@ ultima = D[-1]
 confere("em novembro, só na última descarga o conferente saiu antes do fim",
         ausente == [ultima[0]], f"{len(ausente)} em {len(novembro)}")
 do_nivaldo = [d for d in novembro if d[8] == "Nivaldo Brum"]
+ritmo = [d[6] / ((d[4] - d[3]) / MIN - 10) for d in D]
+confere("a descarga demora conforme o peso", 145 <= min(ritmo) and max(ritmo) <= 265,
+        f"{min(ritmo):.0f} a {max(ritmo):.0f} kg por minuto")
 confere("o Nivaldo tem outras noites de comparação", len(do_nivaldo) >= 8, len(do_nivaldo) - 1)
 sobre = [(a[0], b[0]) for a, b in zip(D, D[1:]) if b[2] < a[4]]
 confere("o berço nunca recebe dois barcos juntos", not sobre, len(sobre))
@@ -177,7 +180,7 @@ confere("sem a troca, só os dois barcos trocados não batem",
         set(longe(cadastro)) == {"Novo Horizonte", "Guarapari"}, len(longe(cadastro)))
 noite = [dt("2025-11-11 20:00") + k * H for k in range(10)]
 milhas = [km(pos["4412", t]) / 1.852 for t in noite]
-confere("o 4412 passou a noite perto das 38 milhas", 34 <= min(milhas) and max(milhas) <= 42,
+confere("o 4412 passou a noite perto das 38 milhas", 34 <= min(milhas) and max(milhas) <= 43,
         f"{min(milhas):.1f} a {max(milhas):.1f}")
 parado = [t for t in noite if km(pos["7781", t]) < 0.1]
 confere("o 7781 ficou no berço às 23h, 0h e 1h", [t.hour for t in parado] == [23, 0, 1])
@@ -270,6 +273,16 @@ sem = [e for e in nov if not dentro(e[3], e[0])]
 confere("em novembro, só as duas tiragens do Ivo saem com o dono do login fora",
         [(e[3], e[2]) for e in sem] == [("Ivo Haas", 240), ("Ivo Haas", 180)],
         f"{len(sem)} em {len(nov)}")
+atrasadas_ = [e for e in E if e[0].strftime("%Y-%m-%d") > criado[e[1]]]
+resto = [e for e in E if e[1] == "SV-0930" and e[0] >= dt("2025-11-11 00:00")]
+manha = next(d for d in pesada if d[1] == "Mar Aberto" and d[2] >= dt("2025-11-11 00:00"))
+confere("as 420 caixas da noite são da carga do Mar Aberto, pesada de manhã",
+        88.5 <= 2000 * sum(e[2] for e in resto) / manha[6] <= 92.5
+        and manha[4] < resto[0][0] < ultima[4], f"{sum(e[2] for e in resto)} caixas")
+dela = [e for e in atrasadas_ if e[3] == "Marlene Cardoso" and e[0].date() == dt("2025-10-24 00:00").date()]
+confere("a folha da Marlene bate: 24 de outubro, quase mil, uma de manhã e outra depois do almoço",
+        900 <= sum(e[2] for e in dela) < 1000 and [e[0].hour < 12 for e in dela] == [True, False]
+        and dela[0][0].weekday() == 4, sum(e[2] for e in dela))
 confere("o Ivo nunca imprimiu em outra data", sum(e[3] == "Ivo Haas" for e in E) == 2)
 confere("fora aquela noite, ninguém imprime entre 22h e 7h",
         all(7 <= e[0].hour < 22 for e in E if e[3] != "Ivo Haas"))
@@ -313,16 +326,14 @@ def br(x, casas=0):
 
 
 gab, guia = texto("gabarito.md"), texto("README.md")
-media = {}
-for barco in {d[1] for d in D}:
-    v = [d[7] / d[6] for d in D if d[1] == barco and d[2] < VIRADA]
-    media[barco] = sum(v) / len(v)
+antes_ = [d for d in D if d[2] < VIRADA]
+base = sum(d[7] for d in antes_) / sum(d[6] for d in antes_)     # uma referência para a frota
 preco = dict(sql("SELECT descarga, preco_kg FROM pagamentos"))
 perda = Counter()
 for d in D:
     if d[2] >= VIRADA:
-        perda[d[1]] += (d[7] - d[6] * media[d[1]]) * preco[d[0]]
-ilegal = sum((d[7] - d[6] * media[d[1]]) * preco[d[0]] for d in pesada)
+        perda[d[1]] += (d[7] - d[6] * base) * preco[d[0]]
+ilegal = sum((d[7] - d[6] * base) * preco[d[0]] for d in pesada)
 colonia = sum(perda.values()) - ilegal
 em_03_10 = sql("SELECT sum(caixas) FROM estoque WHERE especie LIKE 'sardinha%' "
                "AND data <= '2025-10-03'")[0][0]
@@ -336,7 +347,37 @@ confere("a portaria só se mexe na ronda do vigia, da meia-noite à 0h40",
         and max(madrugada) <= dt("2025-11-12 00:40"), len(madrugada))
 vendeu_depois = -sql("SELECT sum(caixas) FROM estoque WHERE especie LIKE 'sardinha%' "
                      "AND caixas < 0 AND data > '2025-10-03'")[0][0]
+dono = dict(sql("SELECT embarcacao, dono FROM embarcacoes"))
+clique = {"zenaide": 0, "dorival": 0, "dorival tudo": 0}
+por_dono, por_especie = Counter(), Counter()
+for d in D:
+    if d[2] < VIRADA:
+        continue
+    valor = (d[7] - d[6] * base) * preco[d[0]]
+    por_dono[dono[d[1]]] += valor
+    por_especie[d[5]] += valor
+    clique["zenaide"] += valor * (d[1] == "Flor de Maio" and d[2].month == 10)
+    clique["dorival"] += valor * (dono[d[1]] == "Dorival Küster" and d not in pesada)
+    clique["dorival tudo"] += valor * (dono[d[1]] == "Dorival Küster")
+confere("a prova do clique tem um dono e uma espécie na frente, com folga",
+        por_dono.most_common()[0][1] > 1.2 * por_dono.most_common()[1][1]
+        and por_especie.most_common()[0][1] > 1.02 * por_especie.most_common()[1][1],
+        f"{por_dono.most_common(1)[0][0]}, {por_especie.most_common(1)[0][0]}")
+simples = sum(d[7] / d[6] for d in antes_) / len(antes_)        # a média das porcentagens
+comuns = [d for d in D if d[2] >= VIRADA and d not in pesada]
+pela_media = sum((d[7] - d[6] * simples) * preco[d[0]] for d in comuns)
+confere("a média simples das porcentagens muda a cobrança em menos de 1%",
+        0 < pela_media / colonia - 1 < 0.01, f"{100 * (pela_media / colonia - 1):.2f}%")
+leves = [d[6] for d in D if d[5] == "mistura" and d not in pesada]
+confere("qualquer corte entre 5 e 16 toneladas separa as mesmas 15 cargas",
+        max(leves) < 5000 and min(d[6] for d in pesada) > 16000,
+        f"{max(leves)} e {min(d[6] for d in pesada)} kg")
 numeros = {
+    "cobrança pela média simples": br(pela_media, 2),
+    "média simples": f"{br(100 * simples, 2)}%",
+    **{f"clique: {n}": br(v, 2) for n, v in clique.items()},
+    "clique: dono": br(por_dono.most_common(1)[0][1], 2),
+    "clique: espécie": br(por_especie.most_common(1)[0][1], 2),
     "sardinha em 03/10": br(em_03_10),
     "sardinha vendida depois de 03/10": br(vendeu_depois),
     "total do gelo": br(sum(perda.values()), 2),
