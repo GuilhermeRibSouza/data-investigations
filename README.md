@@ -27,6 +27,7 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 | [15: O mel que evaporou](casos/15-o-mel-que-evaporou/README.md) | Power BI ou Tableau | Difícil |
 | [16: O galo que cantou às três](casos/16-o-galo-que-cantou-as-tres/README.md) | SQL, Python e Power BI ou Tableau | Básico |
 | [17: As coxinhas que ninguém pediu](casos/17-as-coxinhas-que-ninguem-pediu/README.md) | SQL, Python e Power BI ou Tableau | Iniciante |
+| [18: Os lençóis que cheiravam a fumaça](casos/18-os-lencois-que-cheiravam-a-fumaca/README.md) | SQL, Python e Power BI ou Tableau | Intermediário |
 
 O curso está em construção, e novos casos serão publicados aqui.
 
@@ -39,4 +40,4 @@ O curso está em construção, e novos casos serão publicados aqui.
 
 ---
 
-**In English:** all the cases are also available in English. [Start here](en/README.md).
+**In English:** Cases 01 to 17 are also available in English. [Start here](en/README.md).
