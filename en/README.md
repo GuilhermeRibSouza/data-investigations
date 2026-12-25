@@ -30,6 +30,9 @@ You don't need to know how to program. Open the first case and follow the instru
 | [18: The sheets that smelled of smoke](cases/18-the-sheets-that-smelled-of-smoke/README.md) | SQL, Python and Power BI or Tableau | Intermediate |
 | [19: The oven in 302](cases/19-the-oven-in-302/README.md) | SQL, Python and Power BI or Tableau | Advanced |
 | [20: The corn that stepped out of line](cases/20-the-corn-that-stepped-out-of-line/README.md) | SQL, Python and Power BI or Tableau | Hard |
+| [21: What the ice took](cases/21-what-the-ice-took/README.md) | SQL, Python and Power BI or Tableau | Very hard |
+
+From Case 21 on, the cases are longer, and you also **talk to the people involved**: the case brings one file per person, which you send to your own AI, and the clues come from the right questions.
 
 The course is under construction, and new cases will be published here.
 
