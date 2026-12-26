@@ -157,7 +157,7 @@ E o costume é o contrário. Nas noites normais, quem costuma trocar do 6 para o
 
 - **O cartão sumiu.** `pertences` é tudo o que estava com cada um. Marcus tinha o cordão com o crachá, mas não o cartão que andava "sempre junto". Nenhum dos quatro estava com o cartão do ônibus. Carteira, dinheiro e celular ficaram. O jornal nunca publicou isso, porque ninguém tinha notado.
 - **Uma carona.** Hannah e Denise avisaram por mensagem.
-- **A sola limpa.** "Quem anda até ali chega com barro", lembrou a legista. Eles não andaram até ali.
+- **A sola limpa.** "Reparem nos sapatos", pediu a legista. Quem anda até ali chega com barro, como a bota de Carol. Eles não andaram até ali.
 
 A causa da morte **não** serve para separar: ela mistura os grupos, e a legista avisou.
 
@@ -336,7 +336,7 @@ A janela não foi escolhida a dedo. Conte só as saídas longas, de mais de duas
 
 **3. O álibi que se desfaz**, na pergunta 4.
 
-**4. A noite que não tem o nome dele.** Em 19 de agosto a folha diz O. Grady. Só que a neta dele nasceu nessa noite, e dois recibos o põem no hospital. A folha já vem impressa com o nome da escala. Quem estava no caminhão? O combustível daquela noite, às 22h19, foi pago com a **senha de N. Hargrove**. Nas outras oito notas, a senha é sempre de quem está na folha.
+**4. A noite que não tem o nome dele.** Em 19 de agosto a folha diz O. Grady. Só que dois recibos o põem no hospital nessa noite, e o depoimento diz por quê: em agosto ele virou avô. A folha já vem impressa com o nome da escala. Quem estava no caminhão? O combustível daquela noite, às 22h19, foi pago com a **senha de N. Hargrove**. Nas outras oito notas, a senha é sempre de quem está na folha.
 
 **5. O que ele disse.** "Depois das onze não passa mais ninguém aqui, o ponto fica vazio." Em 43 noites, em dezoito meses, sobrou gente naquela calçada. Na entrevista, Otis fala disso como de uma coisa que todo mundo sabe. E duas pessoas que não se conhecem, Olivia e Ruth Ann, ouviram do homem da caminhonete quase a mesma frase: **a esta hora não passa mais ninguém**.
 

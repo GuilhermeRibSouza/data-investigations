@@ -488,6 +488,9 @@ def monta_desaparecidos():
     sobrenomes, primeiros = SOBRENOMES * 2, NOMES * 2
     S.shuffle(sobrenomes)
     S.shuffle(primeiros)
+    for i in range(1, len(desfechos)):          # duas pessoas não podem ter o mesmo nome e sobrenome
+        if (primeiros[i], sobrenomes[i]) in zip(primeiros[:i], sobrenomes[:i]):
+            sobrenomes[i], sobrenomes[i - 1] = sobrenomes[i - 1], sobrenomes[i]
     for i, fim in enumerate(desfechos):
         mora, achado = (sorteia_ponto(trechos, acum, 15) for _ in range(2))
         n = S.choice(NOITES[:-20])

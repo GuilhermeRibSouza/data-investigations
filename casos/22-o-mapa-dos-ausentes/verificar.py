@@ -273,6 +273,8 @@ confere("cinco das seis casas ficam na encosta ou perto dela", sum(km(p, casa) <
         {n: round(km(p, casa), 1) for n, p in casas.items()})
 confere("66 desaparecidos, 60 encontrados vivos",
         Counter(d == "encontrado morto" for d, in sql("SELECT desfecho FROM desaparecidos")) == {False: 60, True: 6})
+nomes = Counter(n for n, in sql("SELECT nome FROM desaparecidos"))
+confere("nenhum nome repetido entre os desaparecidos", max(nomes.values()) == 1, nomes.most_common(1))
 
 # ------------------------------------------------------- o caminhão ---------
 print("\n== O caminhão")

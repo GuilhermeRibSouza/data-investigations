@@ -61,7 +61,7 @@ O banco [caso22.db](caso22.db) tem quinze tabelas e cobre de 1º de maio de 2024
 | `lugares` | 26 linhas: `lugar`, `tipo`, `descricao`, `latitude` e `longitude` |
 | `desaparecidos` | 66 linhas, uma por registro de desaparecimento: `registro`, `registrado_em`, `nome`, `idade`, `latitude_endereco`, `longitude_endereco`, `desfecho`, `encontrado_em`, `latitude_encontro` e `longitude_encontro` |
 | `chamados` | 1.400 linhas: `chamado`, `data_hora`, `tipo`, `latitude` e `longitude` |
-| `achados_trilha` | 240 linhas, uma por objeto achado: `achado`, `data_hora`, `objeto`, `latitude`, `longitude` e `entregue_por` |
+| `achados_trilha` | 240 linhas, uma por objeto achado nas trilhas da cidade, dos dois lados do rio: `achado`, `data_hora`, `objeto`, `latitude`, `longitude` e `entregue_por` |
 | `paradas` | 74 linhas, uma por parada em cada linha de ônibus: `parada`, `linha`, `ordem`, `nome`, `latitude` e `longitude` |
 | `cartoes` | 718 linhas: `cartao`, `tipo`, `emissor` e `emitido_em` |
 | `validacoes` | 18.879 linhas: `cartao`, `data_hora`, `linha` e `parada` |
@@ -108,8 +108,8 @@ Responda na ordem que quiser:
 1. **O mapa.** Os seis pontos ficam juntos, e a casa de Walter Boone fica no meio deles. O xerife diz que isso o acusa. Acusa? Mostre com um mapa e com uma conta.
 2. **As mortes.** O xerife vai dizer "assassino em série". O que liga essas mortes, se é que alguma coisa liga? O que você afirmar, mostre em Python que não é coincidência, e explique a conta. Diga também o que os registros mostram sobre cada uma das seis.
 3. **O lugar.** O jornal marcou onde cada pessoa foi achada. Falta o lugar que importa: onde tudo começou. Aponte no mapa e diga como chegou lá.
-4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd. Depois confira os que ninguém conferiu. Mostre a linha do tempo, com a hora de cada registro.
-5. **O nome.** Se os registros sustentarem um nome, diga qual, de que essa pessoa é suspeita e com que provas. Depois escreva o que pode ser dito na televisão na sexta-feira, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
+4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd, e todos os outros que aparecerem nos depoimentos. Mostre a linha do tempo, com a hora de cada registro.
+5. **O nome.** Se os registros sustentarem algum nome, diga qual, com que provas e até onde elas vão. Se não sustentarem, diga isso. Depois escreva o que pode ser dito na televisão na sexta-feira, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
 
 **A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. Nem tudo o que você precisa saber está no banco: quando usar um fato de fora, traga a fonte. E um registro estranho só vale alguma coisa se você mostrar que ele **não** acontece nas outras noites.
 
@@ -117,13 +117,13 @@ Responda na ordem que quiser:
 
 Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página**, para a sargento abrir na reunião de quinta-feira:
 
-- o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. Se o visual de mapa não funcionar na sua conta, ponha os pontos sobre a imagem do mapa: vale igual;
+- o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. No Power BI, o visual de mapa só desenha com uma conta conectada. Se você não tem conta, ou se ele não funcionar na sua, ponha os pontos sobre a imagem do mapa: vale igual;
 - quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros. São medidas ou campos calculados, nunca números colados;
 - tem filtro de hora do dia e de dia da semana;
 - alguém de fora deve entender a mensagem principal em **um minuto**;
 - nada de acusação na página: só o que os registros mostram.
 
-**A prova do clique.** Na reunião, cada um vai perguntar uma coisa, e ninguém espera você voltar ao caderno. Com o painel aberto, responda só clicando, e anote os quatro valores na entrega:
+**A prova do clique.** Na reunião, cada um vai perguntar uma coisa, e ninguém espera você voltar ao caderno. Com o painel aberto, responda só clicando, e anote os quatro valores na entrega. O dia da semana é o da data do registro: 0h10 de sábado já é sábado.
 
 1. O gerente do Hotel Marlow: "Quantos chamados houve num raio de 500 metros da gente? E só entre as 22h e as 4h?"
 2. O guarda do parque: "Quantos objetos foram achados num raio de 500 metros do estacionamento de Cravens? E quantos desses foi o Walter que entregou?"
@@ -132,7 +132,7 @@ Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página*
 
 ## O que entregar
 
-1. **Uma página de conclusão**, em texto, respondendo às cinco perguntas, com as fontes. As listas dos itens 4 e 5 vão à parte, e não contam nessa página. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
+1. **Uma conclusão de até duas páginas**, em texto, respondendo às cinco perguntas, com as fontes. As listas dos itens 4 e 5 vão à parte, e não contam nessas páginas. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
 2. **O caderno**, com as consultas, as contas e os gráficos. Quem clicar em **Executar tudo** tem que chegar aos mesmos números.
 3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique. Se abriu a pasta de socorro, diga o que abriu.
 4. **Os depoimentos que você usou**, com o que cada um virou: que dia, que hora, que ponto no mapa. Diga também quais você descartou, e por quê.

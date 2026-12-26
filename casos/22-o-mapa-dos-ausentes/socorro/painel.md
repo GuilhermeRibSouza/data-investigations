@@ -37,7 +37,7 @@ O programa leu o ponto do jeito brasileiro. Troque a localidade da coluna, como 
 No **Power BI**:
 
 1. Clique em `latitude`, abra **Ferramentas de coluna** (*Column tools*) e escolha, em **Resumo** (*Summarization*), **Não resumir** (*Don't summarize*). Em **Categoria de dados** (*Data category*), escolha **Latitude**. Faça o mesmo com `longitude`. Sem isso, ele soma as latitudes.
-2. Insira o visual **Azure Maps**. Arraste `latitude` para **Latitude**, `longitude` para **Longitude** e `padaria` para **Legenda** (*Legend*).
+2. Insira o visual **Azure Maps**. Se o seu Power BI ainda mostrar os antigos, com *(retiring)* no nome, deixe-os de lado: eles vão sair do programa. Arraste `latitude` para **Latitude**, `longitude` para **Longitude** e `padaria` para **Legenda** (*Legend*).
 
 No **Tableau**: arraste `Longitude` para **Colunas** e `Latitude` para **Linhas**, as duas como **Dimensão**. O mapa aparece sozinho.
 </details>
@@ -45,9 +45,9 @@ No **Tableau**: arraste `Longitude` para **Colunas** e `Latitude` para **Linhas*
 <details>
 <summary><b>O mapa não apareceu, ou pediu uma conta</b></summary>
 
-Acontece, e depende da sua conta e da sua região. O plano B vale igual: pontos sobre a imagem do mapa.
+Sem uma conta conectada, o Power BI pede um e-mail assim que você arrasta as coordenadas. Se você cancelar, o visual fica cinza, com o aviso *"To display Azure Maps visuals, sign in"*. Com a conta conectada, ainda depende da sua região e do que o administrador liberou. O plano B vale igual: pontos sobre a imagem do mapa.
 
-No **Power BI**, use um **gráfico de dispersão** (*Scatter chart*), com `longitude` no eixo X e `latitude` no eixo Y. No formato do visual, fixe o intervalo dos dois eixos (X de -85,385 a -85,235; Y de 34,982 a 35,080), abra **Fundo da área de plotagem** (*Plot area background*), escolha o `mapa-fundo.png` e o ajuste **Preencher** (*Fill*). Desligue os títulos dos eixos e as linhas de grade, e deixe o gráfico um quarto mais largo que alto.
+No **Power BI**, use um **gráfico de dispersão** (*Scatter chart*), com `longitude` no eixo X e `latitude` no eixo Y. No formato do visual, fixe o intervalo dos dois eixos (X de -85,385 a -85,235; Y de 34,982 a 35,080), abra **Fundo da área de plotagem** (*Plot area background*), escolha o `mapa-fundo.png` e o ajuste **Preencher** (*Fill*). Desligue os títulos dos eixos e as linhas de grade, e deixe o gráfico um quarto mais largo que alto. Se os pontos incharem quando só uma camada estiver ligada, tire a coluna que está em **Tamanho** (*Size*) e escolha o tamanho no formato dos marcadores.
 
 No **Tableau**, sem internet, use **Mapa > Imagens de fundo** (*Map > Background Images*), com os mesmos quatro limites.
 </details>

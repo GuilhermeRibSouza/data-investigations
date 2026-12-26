@@ -206,7 +206,7 @@ DEPOIMENTOS = [
     ("2025-10-29", "Otis Grady", "vigia da noite, Halloran Yards",
      "Faço segunda e terça. O Neal faz o resto da semana: ele é de Jasper, gosta da noite. A folha do caminhão "
      "já vem impressa com o nome de quem está na escala, e a gente só preenche hora e hodômetro. Em agosto eu "
-     "virei avô: é uma menina, nasceu no dia 19, à noite, com três quilos e duzentos. Quer ver a foto?"),
+     "virei avô: é uma menina, nasceu com três quilos e duzentos. Quer ver a foto?"),
     ("2025-10-30", "Walter Boone", "morador da encosta",
      "Eu acho coisas. Luva, chave, uma dentadura uma vez. Ando ali às seis da manhã com a Biscuit há onze anos, "
      "e entrego tudo no posto do parque, com dia e hora. Dois desses corpos fui eu que achei, sim. Quem mais ia "
@@ -232,8 +232,7 @@ DEPOIMENTOS = [
      "Vim de Belo Horizonte há onze anos e coordeno a noite desde 2021. São cinco linhas, e cada uma tem a sua "
      "última viagem. A regra é antiga: o último ônibus sai na hora, com ou sem quem estava para chegar. Já "
      "escrevi três memorandos pedindo cinco minutos de tolerância. Mandei para vocês a planilha das últimas "
-     "viagens de todas as linhas, com o previsto e o real, e as validações dos cartões. Ninguém me perguntou "
-     "nada sobre elas."),
+     "viagens de todas as linhas, com o previsto e o real, e as validações dos cartões."),
     ("2025-11-05", "Lorraine Pike", "motorista de ônibus da noite",
      "Quando o trem de carga fecha o cruzamento, eu desligo o motor e conto vagão. Os passageiros olham o "
      "relógio e não falam comigo. Eu sei o que eles estão pensando. Eu também estou pensando, e não posso fazer "
@@ -247,7 +246,7 @@ DEPOIMENTOS = [
     ("2025-11-07", "Dra. Helen Zhou", "médica-legista",
      "As causas, por ordem de data: indeterminada, traumatismo, asfixia, indeterminada, traumatismo, asfixia. "
      "Não desenhem nada com isso. Quase todos ficaram dias ao relento, e 'indeterminada' é falta de resposta, "
-     "não é resposta. Reparem nos sapatos, que ninguém me perguntou. Quem anda até ali chega com barro."),
+     "não é resposta. E reparem nos sapatos."),
     ("2025-11-10", "Tess Calloway", "repórter do Chattanooga Ledger",
      "Publiquei o que tinha. O mapa era meu, os seis meses de trabalho eram meus. Sobre os relógios, eu tinha uma "
      "fonte. Uma. Prefiro não falar mais disso."),
