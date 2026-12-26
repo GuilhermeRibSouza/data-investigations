@@ -115,7 +115,7 @@ DEPOIMENTOS = [
      "Eu corro ali aos domingos. Parei para amarrar o tênis e vi a mochila. Estava a uns quinze passos da "
      "estrada, nem era trilha direito. Lembro de pensar que quem deixou aquilo ali não quis andar muito."),
     ("2025-05-18", "Monica Okafor", "irmã de Denise Okafor, mora em Nashville",
-     "Eu estava lavando a louça, em casa, em Nashville, com o relógio do fogão bem na minha frente: dez e "
+     "Eu estava lavando a louça, em casa, com o relógio do fogão bem na minha frente: dez e "
      "quarenta e seis da noite, quinta-feira. A mensagem dizia: 'Fiquei a pé de novo. Arrumei carona, amanhã "
      "te ligo.' Respondi com um coração, e ela nunca viu o coração. A Denise andava com tudo contado, o "
      "dinheiro e o tempo. Até o cartão do ônibus ela escolheu: o que terminava em 0707, que é o dia do "
@@ -176,8 +176,8 @@ DEPOIMENTOS = [
     ("2025-10-17", "Kayla Brooks", "ligou para a linha de denúncias",
      "Foi na véspera do 4 de julho, já tinha gente soltando fogos. Ele parou e perguntou para que lado eu ia. "
      "Falei que o meu namorado estava chegando de moto, e ele quis saber o nome do meu namorado. Quem pergunta "
-     "isso? Inventei um nome. Ele disse que depois das onze não passa mais ninguém ali, e ficou esperando comigo "
-     "até eu fingir que atendia o telefone."),
+     "isso? Inventei um nome. Ele não foi embora: ficou ali comigo, de motor ligado, até eu fingir que atendia "
+     "o telefone."),
     ("2025-10-18", "Curtis Bell", "ligou para a linha de denúncias",
      "Eu estava no ônibus com a moça da central de atendimento, na noite em que ela sumiu. Descemos no fim da "
      "linha, éramos três a pé. Eu moro perto e fui andando; o outro também. Ela ficou debaixo da luz, mexendo no "
@@ -190,7 +190,7 @@ DEPOIMENTOS = [
     ("2025-10-22", "Madame Celeste", "vidente, ligou para a linha de denúncias",
      "Sonhei com água parada e com a letra W. A primeira consulta é cortesia para a polícia."),
     ("2025-10-28", "Victor Halloran", "dono do Halloran Yards",
-     "O pátio é propriedade privada, e a nossa segurança cuida dos dois lados da Broad, da rodovia até o riacho. "
+     "O pátio é propriedade privada, e a nossa segurança cuida dele e de tudo em volta, da rodovia até o riacho. "
      "O que acontece ali, meus homens resolvem. É assim desde o meu pai. A câmera do portão grava por cima de si "
      "mesma a cada trinta dias, então não posso ajudar com datas. As folhas do caminhão e as notas de "
      "combustível dos últimos três meses eu já mandei. Ninguém me disse para que servem."),
@@ -200,15 +200,13 @@ DEPOIMENTOS = [
      "levar o caderno."),
     ("2025-10-29", "Neal Hargrove", "vigia da noite, Halloran Yards",
      "De quarta a domingo, das nove e meia da noite às seis. Cuido do portão, do pátio e da calçada. Depois das "
-     "onze não passa mais ninguém aqui. O ponto fica vazio, nunca vi passageiro parado, e nunca precisei chamar "
-     "a polícia: pode conferir. Da noite da moça da central de atendimento eu sei responder, porque guardo "
-     "recibo para o imposto. Saí para jantar, como tenho direito, e às onze e cinquenta e oito estava em "
+     "onze não passa mais ninguém aqui, o ponto fica vazio. Vocês me perguntaram da noite da moça da central "
+     "de atendimento, e dessa eu sei responder, porque guardo recibo para o imposto. Saí para jantar, como tenho direito, e às onze e cinquenta e oito estava em "
      "Kimball, pagando a conta. São vinte e sete milhas. Das outras noites eu não lembro."),
     ("2025-10-29", "Otis Grady", "vigia da noite, Halloran Yards",
      "Faço segunda e terça. O Neal faz o resto da semana: ele é de Jasper, gosta da noite. A folha do caminhão "
-     "já vem impressa com o nome de quem está na escala, e a gente só preenche hora e hodômetro. Em agosto minha "
-     "filha teve bebê, e o Neal me cobriu nas terças. Acho que ninguém trocou o nome na folha. É uma menina, "
-     "nasceu no dia 19, com três quilos e duzentos. Quer ver a foto?"),
+     "já vem impressa com o nome de quem está na escala, e a gente só preenche hora e hodômetro. Em agosto eu "
+     "virei avô: é uma menina, nasceu no dia 19, à noite, com três quilos e duzentos. Quer ver a foto?"),
     ("2025-10-30", "Walter Boone", "morador da encosta",
      "Eu acho coisas. Luva, chave, uma dentadura uma vez. Ando ali às seis da manhã com a Biscuit há onze anos, "
      "e entrego tudo no posto do parque, com dia e hora. Dois desses corpos fui eu que achei, sim. Quem mais ia "

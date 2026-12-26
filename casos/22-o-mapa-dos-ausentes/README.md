@@ -65,7 +65,7 @@ O banco [caso22.db](caso22.db) tem quinze tabelas e cobre de 1º de maio de 2024
 | `validacoes` | 18.879 linhas: `cartao`, `data_hora`, `linha` e `parada` |
 | `ultimas_viagens` | 2.745 linhas, uma por linha de ônibus e por noite: `noite`, `linha`, `saida_prevista`, `saida_real`, `chegada_prevista` e `chegada_real` |
 | `empresas` | 5 linhas: `empresa`, `ramo`, `lugar`, `veiculo`, `descricao` e `como_registra` |
-| `saidas_veiculos` | 7.262 linhas, uma por saída: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
+| `saidas_veiculos` | 7.267 linhas, uma por saída: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
 | `recibos` | 33 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
 
 Como os registros funcionam:
@@ -104,12 +104,12 @@ As regras do jogo são as do Caso 21: cada pessoa responde um número fixo de pe
 Responda na ordem que quiser:
 
 1. **O mapa.** Os seis pontos ficam juntos, e a casa de Walter Boone fica no meio deles. O que esse mapa prova sobre ele, e o que não prova? Mostre com um mapa e com uma conta, comparando com registros que não têm nada a ver com as mortes.
-2. **A série.** Quais dessas mortes contam a mesma história? Diga o que as une e mostre, em Python, a chance de ser coincidência. Se alguma não couber, diga o que os registros mostram sobre ela.
+2. **A série.** Quais dessas mortes contam a mesma história? Diga o que as une e mostre, em Python, a chance de ser coincidência: explique o que você sorteou, e por quê. Se alguma não couber, diga o que os registros mostram sobre ela.
 3. **O lugar.** Onde as pessoas da série cruzaram o caminho de quem fez isso? Aponte no mapa, e chegue ao mesmo lugar por mais dois caminhos que não dependam um do outro.
-4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd, e o de qualquer outra pessoa que você ache que deva ser conferido. Mostre a linha do tempo, com a hora de cada registro. Uma parte desta resposta não está nos dados: traga a fonte.
+4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd, e o de qualquer outra pessoa que você ache que deva ser conferido. Mostre a linha do tempo, com a hora de cada registro.
 5. **O nome.** Diga quem, para quais mortes, e com que provas. Depois escreva o que pode ser dito na televisão na sexta-feira, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
 
-**A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. E um registro estranho só vale alguma coisa se você mostrar que ele **não** acontece nas outras noites.
+**A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. Nem tudo o que você precisa saber está no banco: quando usar um fato de fora, traga a fonte. E um registro estranho só vale alguma coisa se você mostrar que ele **não** acontece nas outras noites.
 
 ## O seu painel
 
@@ -130,7 +130,7 @@ Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página*
 
 ## O que entregar
 
-1. **Uma página de conclusão**, em texto, respondendo às cinco perguntas, com as fontes. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
+1. **Uma página de conclusão**, em texto, respondendo às cinco perguntas, com as fontes. As listas dos itens 4 e 5 vão à parte, e não contam nessa página. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
 2. **O caderno**, com as consultas, as contas e os gráficos. Quem clicar em **Executar tudo** tem que chegar aos mesmos números.
 3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique.
 4. **Os depoimentos que você usou**, com o que cada um virou: que dia, que hora, que ponto no mapa. Diga também quais você descartou, e por quê.

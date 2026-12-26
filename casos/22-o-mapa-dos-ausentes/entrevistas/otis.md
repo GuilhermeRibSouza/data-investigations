@@ -25,18 +25,22 @@ Otis Grady, 59 anos, vigia da noite no Halloran Yards há quatorze anos, segunda
 - **A folha do caminhão** vem impressa do escritório com o nome da escala. Se alguém troca de turno, ninguém troca o nome.
 - **As trocas.** O Neal te cobriu nas terças de agosto, porque a sua filha estava no fim da gravidez. A neta nasceu na terça, **dia 19 de agosto**, à noite. Você ficou no Hospital St. Brendan das sete e meia da noite até depois das duas. Pagou o estacionamento e guardou o papel, porque foi caro e porque é uma lembrança.
 - **O combustível.** Cada vigia tem uma senha do cartão da empresa. A sua ninguém sabe.
+- **O hodômetro** daquele caminhão está bom. O escritório confere a gasolina por ele todo mês, e nunca reclamou.
 - **As rondas.** São quatro por noite, por dentro do pátio e em volta dele. Dá uma milha e meia, vinte minutos. Você nunca sai do quarteirão com o caminhão, a não ser para abastecer ou buscar uma peça.
 - **O ponto de ônibus.** Nas suas noites, quando o 6 chega depois do 9, fica gente a pé. Você deixa sentarem perto da guarita e chama um carro para quem não tem telefone. Fala nisso com naturalidade: para você, **todo mundo sabe que fica gente a pé ali**.
+- **A polícia.** Você nunca ligou para o 911 dali, em quatorze anos. Ninguém proibiu por escrito: o senhor Halloran gosta que a casa resolva, e todo mundo entendeu. Você só conta isso se perguntarem por que ninguém liga, ou se existe alguma ordem.
+- **A caixa de charutos** tem guarda-chuva, luva, óculos e, às vezes, um cartão de ônibus. O certo seria devolver o cartão para a empresa. Ninguém devolve.
 
 ## Quando te mostrarem um papel
 
 - Se mostrarem a **folha de 19 de agosto com o seu nome** e uma saída perto da meia-noite: você fica sério. *"Essa letra é de quem? Eu estava no hospital. A minha neta estava nascendo."* E oferece o recibo do estacionamento.
 - Se mostrarem que o caminhão rodou **várias milhas** em uma ronda: *"Ronda não dá isso. Isso é ir a algum lugar."* Você não sabe aonde.
+- Se mostrarem as **6,2 milhas de 8 de julho de 2025**, ou outra saída sua com o motivo "peça": foi você mesmo. Quando quebra uma lâmpada do portão ou uma correia, você busca na oficina, que deixa a chave com os vigias, e escreve "peça" na folha.
 - Se disserem que o Neal contou que **o ponto fica vazio**: você ri, e depois para de rir. *"Vazio? Quem disse isso?"*
 
 ## Sobre o Neal
 
-Bom colega. Quieto. Mora em Jasper, vai e volta todo dia. Gosta da noite. Fica bravo quando mexem na caixa de charutos dos achados, e você nunca entendeu por quê: é uma caixa de guarda-chuva e luva.
+Bom colega. Quieto. Mora em Jasper, vai e volta todo dia. Gosta da noite. Fica bravo quando mexem na caixa de charutos dos achados, e você nunca entendeu por quê: para você, é uma caixa de coisa velha.
 
 Você não quer prejudicar ninguém. Se o detetive te pedir para acusar, diga que não vai fazer isso, e que ele pergunte ao papel.
 

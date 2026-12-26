@@ -149,6 +149,8 @@ print(quatro, "em", vezes)
 
 Saem **7 em 200 mil**. A conta exata é (43 × 42 × 41 × 40) ÷ (549 × 548 × 547 × 546): uma em **30.337**. Mesmo que você tenha testado vinte ideias antes desta, continua sendo pouco provável demais para acaso.
 
+**Existe mais de uma conta certa.** Dá para sortear só entre as noites em que cada um pegou o 6, e aí sai uma em **15.084**. Dá para descontar o fato de você ter escolhido quatro mortes entre seis, e aí sai perto de uma em mil. Todas contam a mesma história. O que não pode faltar é dizer **o que** você sorteou.
+
 E o costume é o contrário. Nas noites normais, quem costuma trocar do 6 para o 9 troca em **98%** das vezes.
 
 ### O que mais as quatro têm em comum
@@ -163,7 +165,7 @@ A causa da morte **não** serve para separar: ela mistura os grupos, e a legista
 
 Nada da série combina com ela. Foi num domingo à tarde, o cartão do ônibus estava na carteira, a bota tinha barro até o cano, e havia "só as pegadas dela".
 
-O que aconteceu está no calendário. Carol fazia tudo pelo relógio: subia às quatro e meia, ficava na pedra até as seis e chegava ao carro às sete, "ainda com luz". No sábado, 2 de novembro de 2024, o sol se pôs às **18h45**. No domingo o horário de verão acabou, e o sol se pôs às **17h44**. O mesmo passeio, no mesmo horário, terminava no escuro.
+O que aconteceu está no calendário. Carol fazia tudo pelo relógio: subia às quatro e meia, ficava na pedra até as seis e chegava ao carro às sete, "ainda com luz". No sábado, 2 de novembro de 2024, o sol se pôs às **18h45**. No domingo o horário de verão acabou, e o sol se pôs às **17h44** (17h45 em algumas fontes). O mesmo passeio, no mesmo horário, terminava no escuro.
 
 A última foto dela é das **17h38**, com o sol encostando no horizonte. A pedra fica a 2,6 quilômetros do carro, por uma trilha estreita, quase uma hora a pé. O corpo estava no caminho de volta. Não tinha lanterna. Às 18h10, Leon Tate chegou ao estacionamento: "já estava escuro", e o Subaru era o único carro.
 
@@ -213,13 +215,13 @@ print(emb.head(6))
 | Ponto | Embarques | Chamados a até 500 m |
 |---|---|---|
 | **Broad St / W 27th St** | **4.617** | **0** |
-| E 4th St / Cherry St | 4.191 | 89 |
+| E 4th St / Cherry St | 4.191 | 90 |
 | Hamilton Ave / Wert St | 778 | 2 |
 | McCallie Ave / Magnolia St | 711 | 27 |
-| E 4th St / Lindsay St | 650 | 69 |
+| E 4th St / Lindsay St | 650 | 70 |
 | E 3rd St / Hampton St | 623 | 8 |
 
-O mapa tem outros vazios: o rio, a serra, a curva sem casas ao norte. Todos se explicam, e por nenhum deles passa gente à noite. Este é o único lugar onde **milhares de pessoas** esperam ônibus no escuro e ninguém nunca ligou para a polícia. Victor Halloran diz por quê: "A nossa segurança cuida dos dois lados da Broad, da rodovia até o riacho. O que acontece ali, meus homens resolvem."
+O mapa tem outros vazios: o rio, a serra, a curva sem casas ao norte. Todos se explicam, e por nenhum deles passa gente à noite. Este é o único lugar onde **milhares de pessoas** esperam ônibus no escuro e ninguém nunca ligou para a polícia. Victor Halloran diz por quê. A segurança dele cuida do pátio "e de tudo em volta, da rodovia até o riacho. O que acontece ali, meus homens resolvem."
 
 É a resposta do enigma de Edna Marsh. **Todo lugar por onde passa gente reclama de alguma coisa. Ela nunca atendeu ninguém do paraíso** porque o lugar sem queixa nenhuma não é o paraíso: é o lugar onde alguém decide que a queixa não sai dali.
 
@@ -234,7 +236,7 @@ O mapa tem outros vazios: o rio, a serra, a curva sem casas ao norte. Todos se e
 | Priya Raman | 12 de junho | 12/06/2025 | |
 | Kayla Brooks | véspera do 4 de julho | 03/07/2025 | |
 
-As **seis datas** estão entre as 43 noites em que o 6 perdeu o 9.
+As **seis datas** estão entre as 43 noites em que o 6 perdeu o 9. E nas seis a folha do Halloran Yards mostra o caminhão saindo entre 23h46 e 23h51. O guincho de Cal Dugan, também branco e de luz amarela, estava na garagem em três delas.
 
 **E as linhas no mapa.** Ligue o lugar onde cada um foi visto ao lugar onde foi achado. As linhas de Marcus, Hannah, Denise e Peter passam a cerca de 90, 140, 310 e 340 metros daquele ponto. As de Carol e Dennis passam a mais de 1,7 quilômetro. É o desenho que faz qualquer um levantar da cadeira, e **vale menos do que parece**: trocando os pares entre si, 2 das 24 combinações passam tão perto quanto. As linhas dizem **onde olhar**. Quem prova são os cartões, os horários e o vazio.
 
@@ -287,7 +289,7 @@ Ele saiu às 23h50 e pagou às 0h58: **68 minutos** para uma viagem de trinta e 
 ### Quem mais tinha álibi
 
 - **Otis Grady.** A folha de 19 de agosto tem o nome dele, e o caminhão saiu às 23h47. Mas ele estava no hospital: recibo da cafeteria às 23h51 e do estacionamento, com entrada às 19h36 e saída às 2h14. A folha já vem impressa, e ninguém trocou o nome.
-- **Cal Dugan**, o do guincho branco. O caderno dele mostra um serviço em andamento nas quatro noites, entre as 23h40 e a meia-noite.
+- **Cal Dugan**, o do guincho branco. O caderno dele mostra um serviço em andamento nas quatro noites, entre as 23h40 e a meia-noite. É a palavra dele em papel, e sozinha não basta. O que o afasta é o resto: ele roda igual nas noites boas e nas ruins, não estava na rua em várias das noites dos relatos, e nada o liga à guarita de onde saiu o cartão.
 - **A caminhonete do parque** nunca rodou depois das 22h30.
 - **Grant Sewell.** O recibo das 21h52 desmente o "não saí mais", mas só para a noite de Dennis.
 
@@ -318,21 +320,41 @@ ORDER BY saida;
 
 A última coluna foi medida nas ruas do OpenStreetMap. Qualquer serviço de mapas dá um valor parecido. Em linha reta dá menos, e é o piso: o hodômetro nunca pode ficar abaixo dela.
 
-**Agora o normal.** Saídas entre 23h40 e meia-noite aconteceram em **11 das 43** noites de conexão perdida, e em **2 das outras 506**. O caminhão não sai nessa hora por rotina. Sai quando fica gente a pé.
+**Agora o normal.** Saídas entre 23h40 e meia-noite aconteceram em **16 das 43** noites de conexão perdida, e em **2 das outras 506**. O caminhão não sai nessa hora por rotina. Sai quando fica gente a pé. E só com um vigia: nas 13 noites em que era outro que estava de serviço, ele não saiu nenhuma vez.
 
-**2. O cartão de Hannah.** Dez dias depois da morte dela, o 3864-4993 volta a ser usado: **21 vezes**, de 3 a 28 de março, sempre no 9, sempre naquele ponto. Exatamente nesses dias, o cartão 3068-5634, um dos mais assíduos do ponto, para. É a June. Ela conta que ganhou um cartão da **caixa da guarita**, "no primeiro sábado de março". É o dia **1º**, e a folha diz quem estava de serviço: N. Hargrove. O cartão que faltava no corpo de Hannah estava na guarita dele oito dias depois que ela sumiu.
+A janela não foi escolhida a dedo. Conte só as saídas longas, de mais de duas milhas:
+
+| Janela | Nas 43 noites de conexão perdida | Nas outras 506 |
+|---|---|---|
+| 23h40 a 23h59 | 11 | 2 |
+| 23h35 a 23h59 | 11 | 3 |
+| 22h30 a 1h | 11 | 4 |
+
+**E o hodômetro não é "velho".** Neal alega isso na entrevista. No mesmo caminhão, com os mesmos números, **2.196 rondas** deram de 1,2 a 1,8 milha. Um hodômetro com defeito erraria em qualquer noite.
+
+**2. O cartão de Hannah.** Oito dias depois da morte dela, o 3864-4993 volta a ser usado: **22 vezes**, de 1º a 28 de março, sempre no 9, sempre naquele ponto. Exatamente nesses dias, o cartão 3068-5634, um dos mais assíduos do ponto, para. É a June. Ela conta que ganhou um cartão da **caixa da guarita**, "no primeiro sábado de março". É o dia **1º**, o mesmo do primeiro embarque, e a folha diz quem estava de serviço: N. Hargrove. O corpo de Hannah só seria achado no dia 9.
 
 **3. O álibi que se desfaz**, na pergunta 4.
 
-**4. A noite que não tem o nome dele.** Em 19 de agosto a folha diz O. Grady. Otis diz que Neal o cobriu, e isso seria só a palavra de um colega. Mas o combustível daquela noite, às 22h19, foi pago com a **senha de N. Hargrove**. Nas outras oito notas, a senha é sempre de quem está na folha.
+**4. A noite que não tem o nome dele.** Em 19 de agosto a folha diz O. Grady. Só que a neta dele nasceu nessa noite, e dois recibos o põem no hospital. A folha já vem impressa com o nome da escala. Quem estava no caminhão? O combustível daquela noite, às 22h19, foi pago com a **senha de N. Hargrove**. Nas outras oito notas, a senha é sempre de quem está na folha.
 
-**5. O que ele disse.** "O ponto fica vazio, nunca vi passageiro parado." Em 43 noites, em dezoito meses, sobrou gente naquela calçada. Otis fala disso como de uma coisa que todo mundo sabe. E três pessoas que não se conhecem ouviram do homem da caminhonete a mesma frase que está no depoimento de Neal: **depois das onze não passa mais ninguém**.
+**5. O que ele disse.** "Depois das onze não passa mais ninguém aqui, o ponto fica vazio." Em 43 noites, em dezoito meses, sobrou gente naquela calçada. Na entrevista, Otis fala disso como de uma coisa que todo mundo sabe. E duas pessoas que não se conhecem, Olivia e Ruth Ann, ouviram do homem da caminhonete quase a mesma frase: **a esta hora não passa mais ninguém**.
 
 ### O que enfraquece, e tem que estar escrito
 
 - **Ninguém o viu com nenhum dos quatro.** Curtis Bell ouviu um motor.
-- **As caronas existiram, e quase todas acabaram bem.** Das 11 saídas em noite de conexão perdida, sete não têm morte nenhuma. Uma delas é a de Priya Raman, que chegou em casa e o defende. A saída do caminhão, sozinha, não acusa ninguém. É a soma que pesa.
+- **As caronas existiram, e quase todas acabaram bem.** Das 16 saídas em noite de conexão perdida, 12 não têm morte nenhuma. Em cinco ele voltou em minutos, e são as noites de quem ligou para a linha de denúncias. Em sete ele foi longe. Uma dessas é a de Priya Raman, que chegou em casa e o defende. A saída do caminhão, sozinha, não acusa ninguém. É a soma que pesa.
 - **O hodômetro mede o caminhão**, não o motorista. E mede milhas, não o caminho.
+- **A carona que ele admite não explica dois deles.** Apertado na entrevista, Neal fala em "uma senhora ou uma moça sozinha". Marcus e Peter eram homens. Para eles, só há os registros.
+- **A força não é a mesma nas quatro mortes.** Escreva isso, porque é o que o promotor vai perguntar:
+
+| Morte | O que há daquela noite, além da conexão perdida | Força |
+|---|---|---|
+| Hannah | saída longa, e o cartão que saiu da guarita | a maior |
+| Denise | saída longa, e o álibi que se desfaz | grande |
+| Peter | saída longa, a senha e a folha com outro nome | grande |
+| Marcus | só a saída longa | a menor: depende da semelhança com as outras |
+
 - **A caixa de charutos** ficava ao alcance de mais gente. Um cartão perdido pode ter sido só achado na calçada.
 - **Não há motivo** nos registros. Não invente um.
 - **Não há prova física.** O caminhão existe, e precisa de perícia antes de alguém lavá-lo.
@@ -423,10 +445,10 @@ RETURN COUNTROWS(FILTER(chamados, SQRT(((chamados[latitude] - la) * 111) ^ 2 + (
 
 | Pergunta | O que clicar | Resposta |
 |---|---|---|
-| O gerente do Hotel Marlow | lugar Hotel Marlow; depois, hora de 22 a 3 | **88** chamados, **18** entre 22h e 4h |
+| O gerente do Hotel Marlow | lugar Hotel Marlow; depois, hora de 22 a 3 | **89** chamados, **18** entre 22h e 4h |
 | O guarda do parque | lugar Estacionamento de Cravens; depois, `entregue_por` | **24** objetos, **2** do Walter |
 | A coordenadora dos ônibus | linha 4, sexta-feira | **532** embarques |
-| O xerife | tabela de lugares, pela medida | **Biblioteca do Centro: 96** |
+| O xerife | tabela de lugares, pela medida | **Biblioteca do Centro: 97** |
 
 A última pergunta é uma armadilha boa. Para responder, você ordena os lugares do maior para o menor. Se olhar **o outro lado da lista**, há quatro lugares com zero chamados. Dois ficam na serra, onde não há embarque nenhum: Cravens e Sunset Rock. Os outros dois são o Quiosque da June e o Halloran Yards, com **4.617 embarques**. O painel que esconde o zero esconde o caso.
 
@@ -450,10 +472,10 @@ Nenhuma delas carrega prova. Todas apontam para onde olhar.
 
 | Pessoa | O que ela entrega | Onde confirmar |
 |---|---|---|
-| **Walter Boone** | O enigma do restaurante: "é o único restaurante do mundo em que eu chego antes de sair de casa". Sai às 21h55 e chega às 21h30. É o fuso, dito como piada. E que os dois corpos que achou estavam perto da estrada | `recibos`; `vitimas`, no mapa |
+| **Walter Boone** | O enigma do restaurante: "é o único restaurante do mundo em que eu chego antes de sair de casa". Sai às 21h55 e chega às 21h30. É o fuso, dito como piada. Que os dois corpos que achou estavam perto da estrada. E que contou a Renner da caminhonete, e ele parou de escrever | `recibos`; `vitimas`, no mapa |
 | **Monica Okafor** | Que em Nashville é mais cedo, se perguntarem as horas. Que Denise só entraria no carro de alguém que parecesse **trabalhar** | `validacoes`, `ultimas_viagens` |
 | **June Albright** | Que quem escolheu o cartão foi Neal, com a frase "a dona não volta". Que quatro das vítimas eram fregueses do quiosque | `validacoes`, `saidas_veiculos` |
-| **Otis Grady** | Que ronda dá uma milha e meia. Que **fica gente a pé** ali, e todo mundo sabe. Que estava no hospital em 19 de agosto | `saidas_veiculos`, `recibos` |
+| **Otis Grady** | Que ronda dá uma milha e meia. Que **fica gente a pé** ali, e todo mundo sabe. Que a casa prefere resolver sem ligar para a polícia, e daí o vazio no mapa. Que o hodômetro está bom. Que Neal o cobriu nas terças de agosto | `saidas_veiculos`, `recibos` |
 | **Neal Hargrove** | Nada que ele queira dar. Uma mudança de versão sobre as caronas, e "então fui jantar tarde" | `saidas_veiculos`, `recibos` |
 
 A frase que June conta é a mais grave do caso, e é a **palavra de uma pessoa com medo**. Ela não entra na conta das duas evidências. O que entra é o cartão, que foi usado.
@@ -485,7 +507,7 @@ O que um bom painel desta investigação tem:
 5. **Ler `10:58 PM` como a hora daqui.** É o erro da força-tarefa, e ele inocenta um e acusa o outro, ao contrário.
 6. **Descobrir o fuso e só usá-lo em Walter.** O mesmo fato tem que valer para todo mundo.
 7. **Usar as linhas do mapa como prova.** Elas são bonitas, e 2 das 24 combinações fazem igual.
-8. **Contar as caronas como crimes.** Sete saídas do caminhão terminaram bem.
+8. **Contar as caronas como crimes.** Doze saídas do caminhão terminaram sem morte.
 9. **Juntar `validacoes` com `paradas` só pelo código**, e triplicar os embarques do centro.
 10. **Entregar Grant Sewell como assassino de Dennis.** O recibo e a frase bastam para abrir uma investigação. Não bastam para fechá-la.
 

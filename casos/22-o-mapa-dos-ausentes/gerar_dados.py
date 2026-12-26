@@ -308,7 +308,7 @@ def monta_cartoes(atraso):
     for n in NOITES:
         if n.weekday() == 6 or R.random() > 0.88:
             continue
-        emprestado = date(2025, 3, 3) <= n <= date(2025, 3, 28)
+        emprestado = date(2025, 3, 1) <= n <= date(2025, 3, 28)
         valida(hannah if emprestado else june, "9", n, 2, 0)
     for v, chance in ((0, 0.45), (0, 0.4), (1, 0.45), (1, 0.4), (1, 0.35), (2, 0.35), (2, 0.3)):
         c = cria()
@@ -420,6 +420,13 @@ def monta_chamados():
         t = hora(S.choice(NOITES), S.choices(range(24), [5, 4, 3, 2, 1, 1, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 7, 8, 9, 9, 8])[0],
                  S.randrange(60))
         linhas.append((t, S.choices(list(TIPOS), list(TIPOS.values()))[0], *p))
+    # em volta da área, os chamados rareiam aos poucos: ninguém patrulha com compasso
+    estado = S.getstate()
+    for i, (t, tipo, *p) in enumerate(linhas):
+        while no_vazio(p) or S.random() > (km(p, PONTO) - 0.42) / 0.38:
+            p = sorteia_ponto(trechos, acum, 12)
+        linhas[i] = (t, tipo, *p)
+    S.setstate(estado)
     linhas.sort()
     return [(f"C{i:04d}", txt(t), tipo, la, lo) for i, (t, tipo, la, lo) in enumerate(linhas, 1)], evitados
 
@@ -517,6 +524,12 @@ def por_do_sol(dia):
 RUA_KM = {"V1": 5.68, "V3": 2.81, "V4": 5.32, "V5": 4.05}
 KIMBALL_IDA, KIMBALL_VOLTA = 25.5, 27.3        # milhas: da encosta até Kimball, e de Kimball ao pátio
 CASAS_KM = [2.6, 3.3, 3.6, 4.4, 5.2, 6.1]      # caronas que terminaram bem
+# as noites de quem ligou para a linha de denúncias: ele saiu, ofereceu carona e voltou para o pátio
+ABORDAGENS = {date(2024, 10, 31): (51, 8, 0.4), date(2024, 11, 27): (47, 7, 0.5), date(2025, 3, 9): (48, 6, 0.4),
+              date(2025, 4, 20): (47, 12, 0.9), date(2025, 7, 3): (46, 19, 0.3)}      # minuto da saída, duração, milhas
+# o guincho nas quatro noites: a hora das outras três saídas
+GUINCHO = {"V1": ((18, 25), (20, 40), (26, 10)), "V3": ((18, 7), (20, 52), (24, 50)),
+           "V4": ((17, 58), (20, 31), (25, 48)), "V5": ((18, 41), (21, 3), (26, 27))}
 
 
 def escala(n):
@@ -563,11 +576,15 @@ def monta_veiculos():
             dura = round(2 * caronas[n] / 38 * 60) + T.randint(4, 7)
             noite.append((ini, ini + dura * MIN, round(2 * caronas[n] / MILHA + T.uniform(0.0, 0.3), 1), "ronda"))
             meia = max(meia, ini + (dura + 12) * MIN)
+        elif n in ABORDAGENS:
+            minuto, dura, milhas = ABORDAGENS[n]
+            noite.append((hora(n, 23, minuto), hora(n, 23, minuto + dura), milhas, "ronda"))
         elif n in avulsas:
             ini = hora(n, 23, T.randint(32, 58)) if avulsas.index(n) < 4 else hora(n, 25, T.randint(20, 55))
             milhas = round(T.uniform(1.8, 6.5), 1)
             fim = ini + round(milhas * MILHA / 34 * 60 + T.randint(6, 14)) * MIN
-            noite.append((ini, fim, milhas, T.choice(["lanche", "peça", "banco"]) if T.random() < 0.6 else "ronda"))
+            motivo = T.choice(["lanche", "peça", "banco"]) if T.random() < 0.6 else "ronda"
+            noite.append((ini, fim, milhas, "peça" if quem == "O. Grady" else motivo))
             if ini.hour == 23:
                 meia = max(meia, fim + 9 * MIN)
         noite.append((meia, meia + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "ronda"))
@@ -579,7 +596,8 @@ def monta_veiculos():
         # os outros veículos seguem a vida deles
         t = hora(n, 18, T.randint(0, 70))
         if n in NOITE.values():                      # quatro noites de trabalho comum para o guincho
-            for a, b in ((18, 25), (20, 40), (23, T.randint(8, 22)), (26, 10)):
+            cedo, noitinha, tarde = GUINCHO[caso]
+            for a, b in (cedo, noitinha, (23, T.randint(8, 22)), tarde):
                 ini = hora(n, a, b)
                 milhas = round(T.uniform(17, 26), 1)
                 fim = ini + round(milhas * MILHA / 42 * 60 + T.randint(30, 40)) * MIN

@@ -131,6 +131,8 @@ confere("os outros vazios quase não têm passageiro", all(embarques[p] < 200 fo
         {NOME[p]: embarques[p] for p in zeros})
 confere("todo chamado e todo objeto cabem no quadro do mapa",
         all(34.982 <= p[0] <= 35.080 and -85.385 <= p[1] <= -85.235 for p in chamados + [a for a, _ in achados]))
+anel = [sum(a <= km(PONTO, x) < b for x in chamados) / (math.pi * (b * b - a * a)) for a, b in ((0.5, 0.65), (0.9, 1.2))]
+confere("a borda do vazio não é um corte de compasso", anel[0] < 0.6 * anel[1], [round(x, 1) for x in anel])
 confere("nenhum chamado entre a rodovia e o riacho, dos dois lados da Broad",
         not any(35.0222 <= la <= 35.0291 and -85.3200 <= lo <= -85.3112 for la, lo in chamados))
 
@@ -283,6 +285,10 @@ for (v,) in sql("SELECT DISTINCT veiculo FROM saidas_veiculos"):
 confere("nenhum hodômetro pula e nenhuma saída começa antes de a anterior acabar", buracos == 0, buracos)
 
 
+def folha_de(n):
+    return next(s[0] for s in saidas if noite_de(s[1]) == n)
+
+
 def janela(t):
     return t.hour == 23 and t.minute >= 40
 
@@ -301,8 +307,19 @@ for v in ("V1", "V3", "V5"):
             f"{s[3]} milhas, {reta:.1f} em linha reta")
     confere(f"{v}: o ônibus chegou antes de o caminhão sair",
             0 < (s[1] - dt(f"{QUATRO[v]} {u6[str(QUATRO[v])][3]}")) / MIN < 16, u6[str(QUATRO[v])][3])
-confere("nenhum outro cartão para de vez numa noite em que o caminhão saiu",
-        {x for x, n in sumidos if n in nas_falhas} == {DONO[v] for v in ("V1", "V4", "V5")})
+param = {x: n for x, n in sumidos if n in nas_falhas and x not in DONO.values()}
+confere("numa noite em que o caminhão saiu, só para mais um cartão: o do Jerome, que comprou um carro",
+        list(param.values()) == [date(2025, 4, 20)], param)
+confere("nas seis noites dos relatos a folha mostra o caminhão saindo", set(relatos) <= nas_falhas)
+de_outros = {n for n in FALHA if folha_de(n) != "N. Hargrove" and n != QUATRO["V5"]}
+confere("com outro vigia de serviço, ele nunca sai nas noites de atraso", not de_outros & nas_falhas, len(de_outros))
+largas = []
+for a, b in ((700, 719), (695, 719), (630, 780)):
+    longe = {noite_de(s[1]) for s in saidas if s[3] > 2 and a <= (s[1].hour * 60 + s[1].minute - 720) % 1440 <= b}
+    largas.append((len(longe & FALHA), len(longe - FALHA)))
+confere("as saídas longas resistem a janelas maiores", largas == [(11, 2), (11, 3), (11, 4)], largas)
+confere("nenhuma ronda do Otis passa de 1,8 milha",
+        not [s for s in saidas if s[0] == "O. Grady" and s[4] == "ronda" and s[3] > 1.8 and noite_de(s[1]) != QUATRO["V5"]])
 rondas = [s[3] for s in saidas if s[4] == "ronda" and not janela(s[1]) and s[1].hour != 1]
 confere("a ronda comum tem de 1,2 a 1,8 milha", sorted(rondas)[len(rondas) // 100] >= 1.2 and sorted(rondas)[-len(rondas) // 100] <= 1.8,
         f"{min(rondas)} a {max(rondas)}")
@@ -312,6 +329,10 @@ for v, n in QUATRO.items():
     t = dt(f"{n} {u6[str(n)][3]}")
     livre[v] = not any(a < t + 25 * MIN and b > t for a, b in guincho)
 confere("o guincho estava em serviço nas quatro noites", not any(livre.values()))
+fora = [n for n in relatos if not any(a <= (s := next(x[1] for x in tarde if noite_de(x[1]) == n)) <= b for a, b in guincho)]
+confere("o guincho estava na garagem em três das seis noites dos relatos", len(fora) == 3, len(fora))
+horas = Counter(f"{a:%H:%M}" for a, _ in guincho if noite_de(a) in QUATRO.values())
+confere("as noites do caso não repetem horários no caderno do guincho", max(horas.values()) == 1, horas.most_common(2))
 parque = [dt(b) for b, in sql("SELECT volta FROM saidas_veiculos WHERE veiculo = 'SP-4'")]
 confere("a caminhonete do parque nunca anda depois das 22h30", max(t.hour * 60 + t.minute for t in parque) < 22 * 60 + 30)
 
@@ -337,6 +358,8 @@ toque = ultima["V4"][0]
 confere("a mensagem lida em Nashville às 22h46 é das 23h46 daqui",
         toque > datetime(2025, 5, 15, 22, 46) and dt(f"2025-05-15 {u6['2025-05-15'][3]}") < datetime(2025, 5, 15, 23, 46) < s4[1],
         f"embarque {toque:%H:%M}, chegada {u6['2025-05-15'][3]}, saída do caminhão {s4[1]:%H:%M}")
+confere("todo diesel do guincho cai dentro de uma saída do caderno",
+        all(any(a <= r[3] <= b for a, b in guincho) for r in rec if r[0] == "Cal Dugan"))
 senhas = [(noite_de(r[3]), r[5].split("senha de ")[1]) for r in rec if "senha de" in r[5]]
 folha = {noite_de(s[1]): s[0] for s in saidas}
 diferentes = [(n, s, folha[n]) for n, s in senhas if folha[n] != s]
@@ -399,6 +422,7 @@ marlow = [dt(t) for t, la, lo in sql("SELECT data_hora, latitude, longitude FROM
 sexta4 = sum(dt(t).weekday() == 4 for t, in sql("SELECT data_hora FROM validacoes WHERE linha = '4'"))
 por_lugar = Counter({l: sum(km(q, x) <= RAIO for x in chamados) for l, q in LUGAR.items()}).most_common()
 sem_chamado = {l for l, n in por_lugar if n == 0}
+no_6 = {v: {noite_de(y[0]) for y in valid[x] if y[1] == "6"} for v, x in DONO.items()}
 frases = {
     "centro dos seis pontos": f"**{round(1000 * km(centro, casa), -1):.0f} metros**",
     "sorteio de objetos": f"**{100 * perto:.0f}%** dos sorteios",
@@ -406,6 +430,8 @@ frases = {
     "objetos da encosta": f"# {len(encosta)} dos {len(achados)}",
     "noites de atraso": f"**{len(FALHA)} noites em {len(NOITES)}**",
     "chance": f"**{br(round(1 / chance4))}**",
+    "chance entre as noites de cada um": f"**{br(round(1 / math.prod(len(d & FALHA) / len(d) for d in no_6.values())))}**",
+    "rondas comuns": f"**{br(sum(1.2 <= s[3] <= 1.8 and s[4] == 'ronda' for s in saidas))} rondas**",
     "quem troca nas noites boas": f"**{100 * (1 - trocam[False][1] / trocam[False][0]):.0f}%** das vezes",
     **{f"último embarque de {v}": f"| {DONO[v]} | {dia(ultima[v][0])}, {hora(ultima[v][0])} | {NOME[ultima[v][2]]} |" for v in QUATRO},
     **{f"ônibus na noite de {v}": f"| {dia(n)}, {NOME_CURTO[v]} | {hora(u6[str(n)][3])} | {hora(u9[str(n)][1])} |"

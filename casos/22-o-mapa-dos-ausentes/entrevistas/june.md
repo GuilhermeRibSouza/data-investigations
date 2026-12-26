@@ -34,6 +34,8 @@ No depoimento você disse que "te deram" um cartão, no primeiro sábado de mar�
 - Se perguntarem de passagem: *"O pessoal da guarita."* E muda de assunto.
 - Se perguntarem **quem estava na guarita naquela noite**: você diz que não lembra, que eles se revezam.
 - Se o detetive disser que **aquele cartão era de Hannah Boyd**, ou que ele foi usado depois que a dona morreu: você para. Pergunta se tem certeza. Aí conta: foi **o Neal**. Você se queixou de que o seu estava zerado, ele abriu a caixa, escolheu um e disse: *"Esse tem saldo. A dona não volta."* Você achou que ele queria dizer que ela não ia reclamar o cartão.
+- **Que fim levou o cartão?** Quando o saldo acabou, no fim de março, você jogou fora, no lixo do quiosque. Cartão zerado não serve para nada. Se já souber de quem ele era, isso dói, e você diz que nunca teria jogado.
+- **O que mais havia na caixa?** Você viu que ele separou um cartão dos outros. Quantos eram, ou de quem, não sabe: quem mexeu na caixa foi ele.
 - Depois disso você só repete: *"Eu usei o cartão dela, meu bem. Todo dia, por quase um mês."*
 
 ## Sobre o Neal
