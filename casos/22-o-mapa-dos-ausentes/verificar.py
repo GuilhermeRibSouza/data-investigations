@@ -3,8 +3,8 @@
 Um registro só serve de prova se for raro. Por isso cada pista é medida duas vezes:
 nas noites do caso e em todas as outras. Se o estranho acontece sempre, ele não prova
 nada, e o caso está quebrado. E como este caso esconde a resposta em dados sujos, há
-três réguas a mais: quem lê só os depoimentos não chega ao nome, quem não limpa os dados
-erra, e tudo o que o gabarito afirma sai do que o detetive recebe. Use depois de rodar
+três réguas a mais: os depoimentos nunca dizem o nome, quem não limpa os dados erra, e tudo
+o que o gabarito afirma sai do que o detetive recebe. Use depois de rodar
 o gerar_dados.py:
 
     python verificar.py
@@ -339,12 +339,29 @@ nomes = Counter(n for n, in sql("SELECT nome FROM desaparecidos"))
 confere("nenhum nome repetido entre os desaparecidos", max(nomes.values()) == 1, nomes.most_common(1))
 
 # ------------------------------------------------------- o caminhão ---------
-print("\n== O caminhão")
+print("\n== As folhas")
+QUEM = {"NH": "Hargrove", "OG": "Grady", "BK": "Kemp", "D.": "Dugan"}
+
+
+def assina(q):
+    """N. Hargrove, Hargrove e NH são a mesma pessoa; o campo vazio é uma folha sem assinatura."""
+    fim = (q or "").split()[-1:]
+    return QUEM.get(fim[0], fim[0]) if fim else ""
 
 
 def folha_do(veiculo):
-    return [(q.strip(), dt(a), dt(b), round(o2 - o1, 1), m.strip().lower(), o1, o2) for q, a, b, o1, o2, m in
+    return [(assina(q), dt(a), dt(b), round(o2 - o1, 1), m.strip().lower(), o1, o2) for q, a, b, o1, o2, m in
             sql("SELECT motorista, saida, volta, hodometro_saida, hodometro_volta, motivo FROM saidas_veiculos WHERE veiculo = ? ORDER BY saida", veiculo)]
+
+
+crus = {v: folha_do(v) for v, in sql("SELECT DISTINCT veiculo FROM saidas_veiculos")}
+errado = {v: [i for i, (a, b) in enumerate(zip(l, l[1:])) if b[5] < a[6]] for v, l in crus.items()}
+confere("onze leituras do hodômetro foram copiadas errado", {v: len(i) for v, i in errado.items() if i} == {"HY-2": 6, "DT-1": 5}, sum(map(len, errado.values())))
+trocadas = [(crus[v][i][6], crus[v][i + 1][5]) for v in errado for i in errado[v]]
+confere("são os mesmos algarismos, com dois trocados de lugar", all(sum(x != y for x, y in zip(f"{a:.1f}", f"{b:.1f}")) in (2, 3) and a > b for a, b in trocadas))
+confere("a mais gritante é a ronda que o gabarito cita", max(crus["HY-2"][i][3] for i in errado["HY-2"]) == 451.7)
+# conserta: vale a leitura da linha seguinte
+carros = {v: [(*s_[:3], round(l[i + 1][5] - s_[5], 1), s_[4], s_[5], l[i + 1][5]) if i in errado[v] else s_ for i, s_ in enumerate(l)] for v, l in crus.items()}
 
 
 def lacunas(lista):
@@ -352,13 +369,24 @@ def lacunas(lista):
     return [(noite_de(a[1]), a[2], b[1], round(b[5] - a[6], 1)) for a, b in zip(lista, lista[1:]) if round(b[5] - a[6], 1) != 0]
 
 
-saidas = folha_do("HY-2")
-carros = {v: folha_do(v) for v, in sql("SELECT DISTINCT veiculo FROM saidas_veiculos")}
-confere("nenhum hodômetro anda para trás e nenhuma saída começa antes de a anterior acabar",
-        all(g[3] > 0 for l in carros.values() for g in lacunas(l)) and all(a[2] <= b[1] for l in carros.values() for a, b in zip(l, l[1:])))
+confere("consertadas, nenhum hodômetro anda para trás e nenhuma saída começa antes de a anterior acabar",
+        all(x[3] > 0 for l in carros.values() for x in lacunas(l)) and all(a[2] <= b[1] for l in carros.values() for a, b in zip(l, l[1:])))
+saidas = carros["HY-2"]
+confere("nenhum dos erros cai entre as rondas que medem a noite", all(crus["HY-2"][i][1].hour in (3, 4, 5) for i in errado["HY-2"]))
 folha = {}
 for s in saidas:
     folha.setdefault(noite_de(s[1]), s[0])
+nomes_por_dia = {(q, n.weekday() < 2) for n, q in folha.items() if q}
+confere("Grady só nas segundas e terças, Hargrove e Kemp nos outros dias", nomes_por_dia == {("Grady", True), ("Hargrove", False), ("Kemp", False)})
+kemp = sorted(n for n, q in folha.items() if q == "Kemp")
+confere("Kemp cobriu duas semanas de julho", (kemp[0], kemp[-1], len(kemp)) == (date(2025, 7, 16), date(2025, 7, 27), 10), (kemp[0], kemp[-1]))
+sem_nome = {n for n, q in folha.items() if not q}
+confere("26 folhas sem assinatura, e a de Marcus é uma delas", len(sem_nome) == 26 and sem_nome & set(QUATRO.values()) == {QUATRO["V1"]})
+confere("todas as linhas de uma noite têm o mesmo vigia", all(s[0] == folha[noite_de(s[1])] for s in saidas))
+TROCAS = {date(2025, 8, 5), date(2025, 8, 12), date(2025, 8, 19)}
+vigia = {n: "Hargrove" if n in TROCAS else q or ("Grady" if n.weekday() < 2 else "Hargrove") for n, q in folha.items()}
+
+print("\n== O caminhão")
 antes, depois = {}, {}
 for s in saidas:
     n = noite_de(s[1])
@@ -368,26 +396,39 @@ for s in saidas:
         depois.setdefault(n, s[5])
 rodou = {n: round(depois[n] - antes[n], 1) for n in antes if n in depois}
 longe = {n for n, m in rodou.items() if m > 2}
-curto = {n for n, m in rodou.items() if 0.25 < m < 1.1}
-rondas_da = Counter(noite_de(s[1]) for s in saidas if s[4] == "ronda")
-faltam_duas = {n for n in longe if rondas_da[n] <= 2}
+curto = {n for n, m in rodou.items() if 0.3 <= m <= 1}
+confere("nada cai em cima das linhas de corte", not [m for m in rodou.values() if 0.2 < m < 0.3 or 1 < m < 1.2 or 1.9 < m < 2.2])
 confere("nas quatro noites o caminhão andou muito entre as rondas", set(QUATRO.values()) <= longe, {v: rodou[n] for v, n in QUATRO.items()})
-confere("isso é raro nas outras noites", (len(longe & FALHA), len(longe - FALHA)) == (12, 8), f"{len(rodou)} noites medidas")
-confere("duas das vinte são de rondas esquecidas", len(faltam_duas) == 2 and {folha[n] for n in faltam_duas} == {"O. Grady"}, faltam_duas)
-certas = longe - faltam_duas
-confere("sobram 11 contra 7", (len(certas & FALHA), len(certas - FALHA)) == (11, 7))
-confere("de 0,3 a 1 milha, só em cinco noites, todas de atraso e de quem ligou", curto <= FALHA and curto == set(relatos.values()) - {relatos["Priya"]},
-        {f"{n:%d/%m/%y}": rodou[n] for n in curto})
-paradas_ = sum(rodou[n] <= 0.2 for n in rodou if n not in FALHA) / sum(n not in FALHA for n in rodou)
-confere("nas noites comuns ele quase não sai do lugar", paradas_ > 0.85, f"{100 * paradas_:.0f}%")
-de_outros = {n for n in FALHA if folha[n] != "N. Hargrove" and n != QUATRO["V5"]}
-confere("com outro vigia, nenhuma viagem longa em noite de atraso", not de_outros & (certas | curto), len(de_outros) + 1)
-confere("na noite do Super Bowl o caminhão não saiu do lugar", rodou[SUPER_BOWL] == 0)
+confere("só pelas milhas, ele sai mais nas noites comuns", (len(longe & FALHA), len(longe - FALHA), len(curto & FALHA), len(curto - FALHA)) == (12, 16, 7, 15),
+        f"{len(rodou)} noites medidas")
+confere("dá para medir as 43 noites de conexão perdida", FALHA <= set(rodou))
+saiu = longe | curto
+
+
+def conta(quem, perdida):
+    noites = [n for n in rodou if (vigia[n] == "Hargrove") == quem and (n in FALHA) == perdida]
+    return sum(n in saiu for n in noites), len(noites)
+
+
+CRUZA = {(q, p): conta(q, p) for q in (True, False) for p in (True, False)}
+confere("com Hargrove, o caminhão sai quando a conexão falha", CRUZA[True, True] == (18, 29) and CRUZA[True, False] == (27, 352), CRUZA)
+sem_ajuste = [n for n in FALHA if vigia[n] == "Hargrove" and n != QUATRO["V5"]]
+confere("sem corrigir a noite de Peter dá 17 de 28", (sum(n in saiu for n in sem_ajuste), len(sem_ajuste)) == (17, 28))
+confere("com os outros vigias, não", CRUZA[False, True] == (1, 14) and CRUZA[False, False] == (4, 145))
+(a_, n_a), (b_, n_b) = CRUZA[True, True], CRUZA[True, False]
+acaso_dele = sum(math.comb(a_ + b_, k) * math.comb(n_a + n_b - a_ - b_, n_a - k) for k in range(a_, n_a + 1)) / math.comb(n_a + n_b, n_a)
+confere("e isso não é acaso", acaso_dele < 1e-9, f"{acaso_dele:.0e}")
+confere("nem precisa das quatro mortes: as outras 14 já bastam", sum(math.comb(a_ - 4 + b_, k) * math.comb(n_a + n_b - 4 - (a_ - 4 + b_), n_a - 4 - k)
+        for k in range(a_ - 4, n_a - 3)) / math.comb(n_a + n_b - 4, n_a - 4) < 1e-6)
+do_patio = {q: n for q, n in relatos.items() if q != "Kayla"}
+confere("cinco dos relatos são do caminhão do pátio, e o da Kayla não", set(do_patio.values()) <= saiu and rodou[relatos["Kayla"]] == 0)
+LABOR = date(2025, 9, 1)
+confere("nas noites do Super Bowl e do Labor Day ele não saiu do lugar, e o 6 chegou na hora", rodou[SUPER_BOWL] == rodou[LABOR] == 0 and LABOR not in FALHA)
 por_dia = defaultdict(list)
 for s in saidas:
     por_dia[noite_de(s[1])].append(s)
 buraco = {n: m for n, _, b, m in lacunas(saidas) if noite_de(b) == n and m > 1.9 and n in QUATRO.values()}
-confere("em duas das noites as milhas só estão no hodômetro", buraco == {QUATRO["V1"]: 7.2, QUATRO["V3"]: 3.6}, buraco)
+confere("em duas das noites as milhas só estão no hodômetro", buraco == {QUATRO["V1"]: 8.1, QUATRO["V3"]: 4.2}, buraco)
 v1 = [s for s in por_dia[QUATRO["V1"]]]
 confere("a folha da noite de Marcus parece vazia", all(s[4] == "ronda" and s[3] <= 1.8 for s in v1) and len(v1) == 4)
 v3 = next(s for s in por_dia[QUATRO["V3"]] if s[1].hour == 23)
@@ -397,50 +438,62 @@ extras = [s for s in saidas if s[4] == "ronda" and s[3] <= 1.8 and s[1].hour == 
 confere("rondas nessa hora existem em outras noites", len({noite_de(s[1]) for s in extras}) > 25, len(extras))
 s4 = next(s for s in por_dia[QUATRO["V4"]] if s[4] == "jantar")
 s5 = next(s for s in por_dia[QUATRO["V5"]] if s[1].hour == 23)
-confere("a da noite de Peter tem o nome de outro", s5[0] == "O. Grady" and s5[3] == 5.1, f"{s5[1]:%H:%M} a {s5[2]:%H:%M}")
-IDA_E_VOLTA = {"V1": 7.1, "V3": 3.5, "V5": 5.0}              # por rua, na malha do OpenStreetMap
-for v, m in (("V1", 7.2), ("V3", 3.6), ("V5", s5[3])):
-    reta = 2 * km(PONTO, CORPO[v]) / 1.609344
-    confere(f"{v}: as milhas cabem na ida e volta até onde o corpo foi achado", 1.0 < m / reta < 2.0 and 0 <= m - IDA_E_VOLTA[v] < 0.2,
-            f"{m} milhas, {reta:.1f} em linha reta, {IDA_E_VOLTA[v]} por rua")
-esquecidas = [g for g in lacunas(saidas) if noite_de(g[2]) == g[0] and 1.1 < g[3] < 1.9]
+confere("a da noite de Peter tem o nome de outro", s5[0] == "Grady" and s5[3] == 5.8, f"{s5[1]:%H:%M} a {s5[2]:%H:%M}")
+IDA_E_VOLTA = {"V1": 7.1, "V3": 3.5, "V4": 56.1, "V5": 5.0}              # o caminho mais curto, por rua, na malha do OpenStreetMap
+MILHAS = {"V1": 8.1, "V3": 4.2, "V4": s4[3], "V5": s5[3]}
+confere("as milhas cabem na viagem, com folga e sem bater em cheio", all(0.5 < MILHAS[v] - IDA_E_VOLTA[v] < 1.5 for v in QUATRO),
+        {v: round(MILHAS[v] - IDA_E_VOLTA[v], 1) for v in QUATRO})
+esquecidas = [x for x in lacunas(saidas) if noite_de(x[2]) == x[0] and 1.1 < x[3] < 1.9]
 confere("esquecer uma ronda não é raro", len(esquecidas) >= 20, len(esquecidas))
 rondas = [s for s in saidas if s[4] == "ronda" and 1.1 <= s[3] <= 1.9]
 confere("a ronda comum tem de 1,2 a 1,8 milha", len(rondas) > 2000 and min(s[3] for s in rondas) >= 1.2 and max(s[3] for s in rondas) <= 1.8, len(rondas))
 
 jeito = defaultdict(list)
 for s in rondas:
-    jeito[s[0], noite_de(s[1])].append((s[3], (s[2] - s[1]) / MIN))
-media = {k: tuple(sum(y[i] for y in l) / len(l) for i in (0, 1)) for k, l in jeito.items()}
-grady = {n: m for (q, n), m in media.items() if q == "O. Grady"}
-TROCAS = {date(2025, 8, 5), date(2025, 8, 12), date(2025, 8, 19)}
+    jeito[noite_de(s[1])].append((s[3], (s[2] - s[1]) / MIN))
+media = {n: tuple(sum(y[i] for y in l) / len(l) for i in (0, 1)) for n, l in jeito.items()}
+grady = {n: m for n, m in media.items() if folha[n] == "Grady"}
 confere("as três noites mais lentas de Grady são três terças de agosto", set(sorted(grady, key=lambda n: -grady[n][1])[:3]) == TROCAS, len(grady))
 confere("e são também as três de rondas mais longas", set(sorted(grady, key=lambda n: -grady[n][0])[:3]) == TROCAS)
-neal = [m for (q, n), m in media.items() if q == "N. Hargrove"]
+neal = [m for n, m in media.items() if folha[n] == "Hargrove"]
 confere("nelas o jeito é o do outro vigia", all(grady[n][0] >= min(m[0] for m in neal) and grady[n][1] >= min(m[1] for m in neal) for n in TROCAS))
+de_grady = [m for n, m in grady.items() if n not in TROCAS]
+confere("as rondas da noite de Marcus também são do tamanho das de Hargrove", media[QUATRO["V1"]][0] > max(m[0] for m in de_grady) and media[QUATRO["V1"]][1] > max(m[1] for m in de_grady),
+        tuple(round(x, 2) for x in media[QUATRO["V1"]]))
 
 print("\n== O guincho e os outros")
 guincho = carros["DT-1"]
 tarde = {noite_de(s[1]) for s in guincho if s[1].hour == 23 and s[1].minute >= 40}
 confere("o guincho sai perto da meia-noite nas quatro noites", set(QUATRO.values()) <= tarde)
-base = (len(tarde & FALHA) - 4) / (len(FALHA) - 4), len(tarde - FALHA) / (len(NOITES) - len(FALHA))
-confere("e em um terço de todas as outras, com ou sem atraso", all(0.28 < b < 0.42 for b in base) and abs(base[0] - base[1]) < 0.05,
+base = len(tarde & FALHA) / len(FALHA), len(tarde - FALHA) / (len(NOITES) - len(FALHA))
+confere("e em mais de um quarto de todas, com ou sem conexão perdida", all(0.2 < b < 0.35 for b in base) and abs(base[0] - base[1]) < 0.05,
         f"{len(tarde)} de {len(NOITES)}; {base[0]:.0%} e {base[1]:.0%}")
 GARAGEM = LUGAR["Dugan Towing"]
 CAL = {v: next(s for s in guincho if noite_de(s[1]) == n and s[1].hour == 23) for v, n in QUATRO.items()}
 piso = {v: (km(GARAGEM, PONTO) + km(PONTO, CORPO[v]) + km(CORPO[v], GARAGEM)) / 1.609344 for v in QUATRO}
-confere("em duas das quatro ele não rodou o bastante, nem em linha reta", [CAL[v][3] >= piso[v] for v in QUATRO] == [True, False, True, False],
+confere("pelas milhas, só a noite de Peter o exclui: o rival é de verdade", [CAL[v][3] >= piso[v] + 2 for v in QUATRO] == [True, True, True, False],
         {v: (CAL[v][3], round(piso[v], 1)) for v in QUATRO})
-confere("nas outras duas caberia: o rival é de verdade", all(CAL[v][3] > piso[v] + 2 for v in ("V1", "V4")))
-pula = {g[0] for g in lacunas(guincho) if noite_de(g[2]) == g[0]}
-confere("o caderno dele também tem falhas, mas não nessas noites", len(pula) > 30 and not pula & set(QUATRO.values()), len(pula))
-na_rua = [q for q, n in relatos.items() if any(s[1] <= datetime(n.year, n.month, n.day, 23, 59) and s[2] >= datetime(n.year, n.month, n.day, 23, 42) for s in guincho)]
-confere("em cinco das seis noites dos relatos o guincho estava na garagem", len(na_rua) == 1, na_rua)
-confere("e saiu na noite errada do Dale", SUPER_BOWL in tarde)
+confere("nas noites de Hannah e Denise ele sai depois da mensagem", CAL["V3"][1] > datetime(2025, 2, 21, 23, 44) and CAL["V4"][1] > datetime(2025, 5, 15, 23, 46),
+        [f"{CAL[v][1]:%H:%M}" for v in ("V3", "V4")])
+confere("e a garagem fica a mais de duas milhas do ponto", km(GARAGEM, PONTO) / 1.609344 > 2, round(km(GARAGEM, PONTO) / 1.609344, 1))
+
+
+def guincho_na_rua(n):
+    fim = datetime(n.year, n.month, n.day, 23, 59)
+    return [s for s in guincho if s[1] <= fim and s[2] >= fim - 17 * MIN]
+
+
+na_rua = {q for q, n in relatos.items() if guincho_na_rua(n)}
+confere("na noite da Kayla e na do Super Bowl quem estava na rua era o guincho", "Kayla" in na_rua and bool(guincho_na_rua(SUPER_BOWL)), sorted(na_rua))
+confere("nas de Ben, Jerome e Priya ele estava na garagem", na_rua == {"Olivia", "Ruth Ann", "Kayla"})
 parque = carros["SP-4"]
 confere("a caminhonete do parque nunca anda depois das 22h30", max((s[2].hour, s[2].minute) for s in parque) < (22, 30))
-dias_parque = {g[0] for g in lacunas(parque)}
+dias_parque = {x[0] for x in lacunas(parque)}
 confere("ela roda de dia em muitas datas, mas não depois das quatro noites", 0.3 < len(dias_parque) / len(parque) < 0.6 and not dias_parque & set(QUATRO.values()))
+van = [s for s in carros["SB-1"] if noite_de(s[1]) == LABOR and s[1].hour == 23]
+confere("a van azul do Labor Day era a do hospital", len(van) == 1 and van[0][0] == "Ruiz", f"{van[0][1]:%H:%M} a {van[0][2]:%H:%M}")
+confere("a van volta sempre até as 23h42, e o furgão só sai depois das 4h20",
+        max(f"{s[2]:%H:%M}" for s in carros["SB-1"]) == "23:42" and min(f"{s[1]:%H:%M}" for s in carros["RL-3"]) == "04:20")
 
 # ------------------------------------------------------ recibos e fuso ------
 print("\n== Recibos e fuso")
@@ -460,24 +513,29 @@ confere("lido sem fuso, o recibo do Neal é um álibi, e não cabe na própria f
         f"saiu {s4[1]:%H:%M}, pagou {n_[3]:%H:%M}")
 confere("com o fuso, cabe tudo: encosta, estrada e recibo", s4[1] + 60 * MIN < n_[3] + HORA < s4[2] - 30 * MIN,
         f"{s4[1]:%H:%M} -> {n_[3] + HORA:%H:%M} -> {s4[2]:%H:%M}, {s4[3]} milhas")
-confere("as milhas passam das 54,6 de ir e voltar de Kimball", s4[3] > 54.6 + 1, f"{s4[3]}")
+confere("as milhas sozinhas não o acusam: ir e voltar de Kimball dá quase o mesmo", 54.6 < s4[3] < 54.6 + 3, f"{s4[3]}")
 toque = ultima["V4"][0]
 confere("a mensagem lida em Nashville às 22h46 é das 23h46 daqui",
         toque > datetime(2025, 5, 15, 22, 46) and dt(f"2025-05-15 {u6['2025-05-15'][3]}") < datetime(2025, 5, 15, 23, 46) < s4[1],
         f"embarque {toque:%H:%M}, chegada {u6['2025-05-15'][3]}, saída do caminhão {s4[1]:%H:%M}")
 confere("todo diesel do guincho cai dentro de uma saída do caderno",
         all(any(s[1] <= r[3] <= s[2] for s in guincho) for r in rec if r[0] == "Cal Dugan"))
-senhas = [(noite_de(r[3]), r[5].split("senha de ")[1]) for r in rec if "senha de" in r[5]]
-diferentes = [(n, s, folha[n]) for n, s in senhas if folha[n] != s]
-confere("a senha do combustível só discorda da folha em 19 de agosto",
-        diferentes == [(QUATRO["V5"], "N. Hargrove", "O. Grady")], f"{len(senhas)} notas")
-confere("há notas dos dois vigias", {s for _, s in senhas} == {"N. Hargrove", "O. Grady"}, Counter(s for _, s in senhas))
+senhas = [(noite_de(r[3]), r[5].split("senha ")[1]) for r in rec if "senha " in r[5]]
+dono_da_senha = {"4471": "Hargrove", "2068": "Grady"}
+diferentes = [(n, x, folha[n]) for n, x in senhas if folha[n] != dono_da_senha[x]]
+confere("a senha do combustível só discorda da folha em 19 de agosto", diferentes == [(QUATRO["V5"], "4471", "Grady")], f"{len(senhas)} notas")
+confere("a senha não diz de quem é, e aparece sete vezes com um e três com o outro",
+        Counter(folha[n] for n, _ in senhas if n != QUATRO["V5"]) == {"Hargrove": 7, "Grady": 3} and not re.search(r"Hargrove|Grady|Kemp", " ".join(r[5] for r in rec)))
 confere("cada nota de combustível cai dentro de uma saída da folha",
         all(any(s[1] <= r[3] <= s[2] and s[4] == "combustível" for s in por_dia[noite_de(r[3])]) for r in rec if r[0] == "Halloran Yards"))
 otis = sorted(r[3] for r in rec if r[0] == "Otis Grady")
 confere("o Otis estava no hospital enquanto o caminhão andava", otis[0] < s5[2] and otis[1] > s5[2], otis[:2])
-grant = [r[3] for r in rec if r[0] == "Grant Sewell" and r[3].date() == date(2025, 9, 27)]
-confere("o recibo desmente o 'fui direto para casa' do Grant", grant and grant[0].hour == 21, grant)
+grant = sorted((r[3], r[1]) for r in rec if r[0] == "Grant Sewell" and r[3].date() >= date(2025, 9, 27))
+confere("Grant estava aos pés da montanha naquela noite, e no cartório antes de acharem o corpo",
+        [(f"{q:%d %H:%M}", l) for q, l in grant] == [("27 21:52", "Posto Scenic"), ("29 09:06", "Cartório do condado")] and grant[1][0].date() < date.fromisoformat(VIT["V6"][5]))
+confere("ele mora perto da loja, e longe do posto", km(LUGAR["Casa de Grant Sewell"], LUGAR["Rourke & Sewell Ferramentas"]) < 1 and km(LUGAR["Casa de Grant Sewell"], LUGAR["Posto Scenic"]) > 8)
+trent = next(r for r in rec if r[0] == "Trent Voss")
+confere("o recibo do bar tira o Trent da frente", trent[1] == "The Lamplighter" and "6:00 PM às 2:00 AM" in trent[4] and trent[3] == datetime(2025, 9, 28, 2, 20))
 
 # ------------------------------------------------ Carol e Dennis -----------
 print("\n== As outras duas")
@@ -496,15 +554,17 @@ confere("três empresas têm caminhonete branca de luz âmbar", len(seg) == 3)
 # ------------------------------------------------- só com os depoimentos ----
 print("\n== Só com os depoimentos")
 fala = {p: t for p, t in sql("SELECT pessoa, texto FROM depoimentos")}
+tudo = " ".join(fala.values())
 confere("são 39 depoimentos", len(fala) == 39)
-citam = [p for p, t in fala.items() if re.search(r"\bNeal\b|Hargrove", t)]
-confere("só o colega de turno diz o nome do vigia", citam == ["Otis Grady"], citam)
-confere("ninguém conta que ganhou ou deu um cartão", not [p for p, t in fala.items() if re.search(r"caixa|achados e perdidos|me deram|deu um cartão", t) and "cartão" in t])
-confere("Neal não oferece álibi, hora nem recibo", not re.search(r"Kimball|jantar|recibo|maio|onze", fala["Neal Hargrove"]))
-confere("June e Otis não falam de quem fica a pé", not re.search(r"a pé|carona|falha|perde", fala["June Albright"] + fala["Otis Grady"]))
-confere("ninguém explica a conexão, só pede cinco minutos", [p for p, t in fala.items() if "pedindo cinco minutos" in t] == ["Renata Prado"]
-        and not re.search(r"linha 6|linha 9|conex", " ".join(fala.values())))
-confere("ninguém fala de fuso nem de relógio de outra cidade", not re.search(r"fuso|uma hora (?:a|de) menos|mais cedo aqui", " ".join(fala.values()), re.I))
+esconde = r"Neal|Hargrove|Otis|Grady|Kemp|Halloran|vigia|guarita|Grant|Sewell|sócio"
+confere("nenhum depoimento fala dos vigias, do pátio nem do sócio", not re.search(esconde, tudo) and not set(fala) & {"Neal Hargrove", "Otis Grady", "Bobby Kemp", "Grant Sewell"},
+        re.findall(esconde, tudo) or "")
+confere("nem o guia", not re.search(esconde, (AQUI / "README.md").read_text(encoding="utf-8")))
+confere("e nenhuma denúncia descreve uniforme, bordado ou crachá do motorista", not re.search(r"uniforme|bordad|empresa|crachá", " ".join(fala[p] for p in ("Olivia Tran", "Ben Castellano", "Ruth Ann Mabry", "Priya Raman", "Jerome Fields", "Kayla Brooks", "Dale Purvis", "Wendy Sparks"))))
+confere("ninguém conta que ganhou ou deu um cartão", not [p for p, t in fala.items() if re.search(r"caixa de charutos|achados e perdidos|me deram|deu um cartão", t)])
+confere("June não fala de quem fica a pé, nem da Broad", not re.search(r"a pé|carona|falha|perde|Broad", fala["June Albright"]))
+confere("ninguém explica a conexão", not re.search(r"linha 6|linha 9|conex|(?<!e )cinco minutos", tudo))
+confere("ninguém fala de fuso nem de relógio de outra cidade", not re.search(r"fuso|uma hora (?:a|de) menos|mais cedo aqui", tudo, re.I))
 confere("nem a legista nem a guarda dizem o que olhar", not re.search(r"sapato|sola|calendário|horário de verão", fala["Dra. Helen Zhou"] + fala["Dana Pruitt"]))
 
 # ------------------------------------------------------------- textos -------
@@ -545,7 +605,7 @@ no_6 = {v: [n for x in ([*peter] if v == "V5" else [DONO[v]]) for n, l in por_no
 cada1 = round(1 / math.prod(len([n for n in d if n in FALHA]) / len(d) for d in no_6.values()), -2)
 lin = [f"{round(1000 * passam[v], -1):.0f}" for v in QUATRO]
 quiosque, patio = (dict(por_lugar)[x] for x in ("Quiosque da June", "Halloran Yards"))
-JEITO = {q: [sum(s_[i] for s_ in l) / len(l) for i in (0, 1)] for q in ("O. Grady", "N. Hargrove") for l in
+JEITO = {q: [sum(s_[i] for s_ in l) / len(l) for i in (0, 1)] for q in ("Grady", "Hargrove") for l in
          [[(s[3], (s[2] - s[1]) / MIN) for s in rondas if s[0] == q]]}
 frases = {
     "noites impossíveis": f"**{len(impossiveis)} noites**",
@@ -570,16 +630,23 @@ frases = {
     "a fatia da noite": f"{100 * fatia:.0f}% dos chamados são desse horário",
     "horário do silêncio": f"é das {hora(ali[-1])}, e o primeiro da manhã, das {hora(ali[0])}",
     "as linhas no mapa": "{}, {}, {} e {} metros".format(*lin), "trocas dos pares": f"{melhor} das 24 combinações",
-    "noites longas": f"| mais de 2 | **{len(longe & FALHA)}** | {len(longe - FALHA)} |", "noites curtas": f"| de 0,3 a 1 | **{len(curto)}** | 0 |",
-    "noites sem medida": f"Em {len(NOITES) - len(rodou)} noites não dá para medir",
-    "a proporção": f"{100 * len(certas & FALHA) / len(FALHA & set(rodou)):.0f}% contra {br(100 * len(certas - FALHA) / len(set(rodou) - FALHA), 1)}%",
-    "noites paradas": f"em {100 * paradas_:.0f}% das vezes",
-    "noites de Grady": f"**{len(grady)} noites** com o nome de Grady",
-    "o jeito de cada um": f"Otis faz {br(JEITO['O. Grady'][0], 2)} milha em {JEITO['O. Grady'][1]:.0f} minutos. Neal faz {br(JEITO['N. Hargrove'][0], 2)} em {JEITO['N. Hargrove'][1]:.0f}",
+    "noites longas": f"| mais de 2 | {len(longe & FALHA)} | **{len(longe - FALHA)}** |", "noites curtas": f"| de 0,3 a 1 | {len(curto & FALHA)} | **{len(curto - FALHA)}** |",
+    "noites medidas": f"Nas outras {len(set(rodou) - FALHA)} |", "noites sem medida": f"Em {len(NOITES) - len(rodou)} noites não dá para medir",
+    "a conta que decide": f"| **Neal Hargrove** | **{a_} de {n_a}**, ou {100 * a_ / n_a:.0f}% | {b_} de {n_b}, ou {100 * b_ / n_b:.0f}% |",
+    "os outros vigias": "| Otis Grady e Bobby Kemp | {} de {} | {} de {}, ou {:.0f}% |".format(*CRUZA[False, True], *CRUZA[False, False], 100 * CRUZA[False, False][0] / CRUZA[False, False][1]),
+    "quantas vezes mais": "**oito vezes** mais comum" if 7.5 < (a_ / n_a) / (b_ / n_b) < 8.5 else "?", "noites sem morte": f"**das {a_} noites, {a_ - 4} não têm morte nenhuma**",
+    "folhas sem assinatura": f"Em {len(sem_nome)} noites do Halloran Yards", "noites de Grady": f"**{len(grady)} noites** com a assinatura de Grady",
+    "o jeito de cada um": f"Grady faz {br(JEITO['Grady'][0], 2)} milha em {JEITO['Grady'][1]:.0f} minutos. Hargrove faz {br(JEITO['Hargrove'][0], 2)} em {JEITO['Hargrove'][1]:.0f}",
+    "o jeito na noite de Marcus": f"**Marcus**: {br(media[QUATRO['V1']][0], 2)} milha em {media[QUATRO['V1']][1]:.0f} minutos",
+    **{f"milhas na noite de {v}": f"| {NOME_CURTO[v]} | {br(rodou[n], 1)} |" for v, n in QUATRO.items()},
     "guincho": f"**{len(tarde)} das {len(NOITES)} noites**, {100 * len(tarde) / len(NOITES):.0f}% do tempo",
+    "guincho e conexão": f"em {len(tarde & FALHA)} de {len(FALHA)}. Nas outras, em {len(tarde - FALHA)} de {len(NOITES) - len(FALHA)}",
     "acaso do guincho": f"uma vez em {round(math.comb(len(NOITES), 4) / math.comb(len(tarde), 4))}", "guincho nas outras": f"em mais {len(tarde) - 4}",
-    **{f"milhas do guincho em {v}": f"| {NOME_CURTO[v]} | {br(CAL[v][3], 1)} | {br(piso[v], 1)} |" for v in QUATRO},
-    **{f"relato de {q}": f"| {dia(n)} | sim | {'**' + br(rodou[n], 1) + '**' if rodou[n] > 1 else br(rodou[n], 1)}" for q, n in relatos.items()},
+    **{f"o guincho em {v}": f"| {NOME_CURTO[v]} | {hora(CAL[v][1])} | {m} | {br(CAL[v][3], 1)} | {br(piso[v], 1)} |"
+       for v, m in (("V1", "*não há*"), ("V3", "23h44"), ("V4", "23h46"), ("V5", "*não há*"))},
+    **{f"relato de {q}": f"| {dia(n)} | sim | {'**' + br(rodou[n], 1) + '**' if rodou[n] > 1 or not rodou[n] else br(rodou[n], 1)}" for q, n in relatos.items()},
+    **{f"o guincho na noite de {q}": f"saiu às {hora(next(s[1] for s in guincho if noite_de(s[1]) == n and s[1].hour == 23))}" for q, n in (("Kayla", relatos["Kayla"]), ("Ruth Ann", relatos["Ruth Ann"]), ("Dale", SUPER_BOWL))},
+    "a van do Labor Day": f"das {hora(van[0][1])} às {hora(van[0][2])}", "relato da Wendy": f"| {dia(LABOR)} | **não** | **0,0** |",
     "relato do Dale": f"| {dia(SUPER_BOWL)} | **não** | **0,0** |",
     "usos do cartão da Hannah": f"**{sum(turno(y[0]) > QUATRO['V3'] for y in valid[DONO['V3']])} vezes**",
     "cartão da June": f"o cartão {junes[0]}", "cartões de Peter": f"o **{peter[0]}** para em 11 de março de 2025, e o **{peter[1]}**",
@@ -625,9 +692,9 @@ for (tabela,) in sql("SELECT name FROM sqlite_master WHERE type = 'table'"):
     if not m or m.group(1) != br(n):
         confere(f"o guia conta as linhas de {tabela}", False, br(n))
 
-FOLHAS = ["walter", "monica", "june", "otis", "neal"]
+FOLHAS = ["bobby", "cal", "diego", "harold", "june", "leon", "mabel", "monica", "neal", "otis", "patrick", "walter"]
 segredos = "|".join([*DONO.values(), peter[0], junes[0]]) + (
-    r"|30\.337|\b43 (?:de|em|das|noites)|4\.627|23h50|23h47|0h58|56,3|7,2|3,6 milhas|1h34|23h58|fuso|Central Time|Eastern|"
+    r"|30\.337|\b43 (?:de|em|das|noites)|4\.627|23h50|23h47|0h58|57,4|8,1|4,2 milhas|18 de 29|4471|2068|1h34|23h58|fuso|Central Time|Eastern|"
     r"adiantad|relógio da linha|ltrim|código da linha|não anotad|sem anotação")
 SOCORRO = ["LEIA-ANTES", "empurroes", "sql", "python", "painel"]
 vazam = {f: re.findall(segredos, texto(f), re.I) for f in ["README.md", "caderno.ipynb", "mapa-no-painel.md"] + [f"entrevistas/{n}.md" for n in ["como-usar", *FOLHAS]]
@@ -651,9 +718,24 @@ senhor = {n: len(re.findall(r"\bo senhor\b(?! Halloran)|\bao senhor\b(?! Hallora
 confere("nenhuma folha supõe o gênero do detetive", not any(senhor.values()), senhor)
 limites = {n: re.findall(r"`\(resposta \d de (\d)\)`", texto(f"entrevistas/{n}.md")) for n in FOLHAS}
 confere("cada folha diz quantas respostas tem", all(len(set(v)) == 1 for v in limites.values()), limites)
+confere("são doze pessoas, com quatro respostas cada", len(limites) == 12 and {x for v in limites.values() for x in v} == {"4"})
 confere("e o como-usar diz o mesmo", all(re.search(rf"\({n}\.md\) \|[^|]*\| {limites[n][0]} \|", texto("entrevistas/como-usar.md")) for n in FOLHAS))
 confere("toda folha recusa pergunta dupla e pergunta larga", all("Uma pergunta por vez" in texto(f"entrevistas/{n}.md") and "Pergunta larga" in texto(f"entrevistas/{n}.md") for n in FOLHAS))
 confere("a folha do Neal não oferece o álibi", "Não ofereça álibi" in texto("entrevistas/neal.md"))
+confere("o como-usar não diz quem trabalha onde", not re.search(r"Halloran|guincho|Dugan Towing|Scenic Parks|Linen|vigia|trilha", texto("entrevistas/como-usar.md")),
+        re.findall(r"Halloran|guincho|Dugan Towing|Scenic Parks|Linen|vigia|trilha", texto("entrevistas/como-usar.md")) or "")
+confere("só cinco conversas, no guia e no como-usar", "cinco" in texto("entrevistas/como-usar.md") and "Só dá tempo de ouvir cinco" in guia)
+# o que as folhas contam tem que estar nos registros
+fatos = {
+    "otis": folha[date(2024, 12, 3)] == "Grady" and any(s[3] == 5.6 and s[4] == "peça" for s in por_dia[date(2024, 12, 3)]),
+    "june": folha[date(2025, 3, 1)] == "Hargrove" and date(2025, 3, 1).weekday() == 5,
+    "bobby": folha[date(2025, 7, 27)] == "Kemp" and date(2025, 7, 27) in FALHA and rodou[date(2025, 7, 27)] < 0.3,
+    "cal": "Kayla" in na_rua and bool(guincho_na_rua(SUPER_BOWL)),
+    "diego": any(noite_de(s[1]) == QUATRO["V1"] and f"{s[1]:%H:%M}" == "23:05" for s in carros["SB-1"]) and bool(van),
+    "leon": any(r[0] == "Leon Tate" and noite_de(r[3]) == QUATRO["V5"] for r in rec),
+    "mabel": {s[0] for s in parque if noite_de(s[1]) in (QUATRO["V1"], QUATRO["V5"])} == {"Osei"},
+}
+confere("o que as folhas das entrevistas contam está nos registros", all(fatos.values()), {k for k, v in fatos.items() if not v} or "")
 
 print(f"\n{'TUDO CERTO' if not falhas else str(falhas) + ' FALHA(S)'}")
 sys.exit(bool(falhas))

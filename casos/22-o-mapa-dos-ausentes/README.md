@@ -32,7 +32,7 @@ Na sexta-feira, dia 21, às dez da manhã, o xerife vai para a televisão dizer 
 
 A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve umas trinta horas, contando o painel, e não faça tudo em um dia.
 
-> Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas` são para a sua IA ler, não você.
+> Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas`, menos o `como-usar.md`, são para a sua IA ler, não você.
 
 **Se você travar e quiser desistir,** a pasta [socorro](socorro/LEIA-ANTES.md) é para esse momento, e só para ele. Ela traz empurrões e exemplos de comandos. Nenhum arquivo dali conta a resposta, mas o caso é melhor sem eles.
 
@@ -69,8 +69,8 @@ O banco [caso22.db](caso22.db) tem quinze tabelas e cobre de 1º de maio de 2024
 | `validacoes` | 19.290 linhas: `cartao`, `data_hora`, `linha` e `parada` |
 | `ultimas_viagens` | 2.745 linhas, uma por linha de ônibus e por noite: `noite`, `linha`, `saida_prevista`, `saida_real`, `chegada_prevista` e `chegada_real` |
 | `empresas` | 5 linhas: `empresa`, `ramo`, `lugar`, `veiculo`, `descricao` e `como_registra` |
-| `saidas_veiculos` | 7.113 linhas, uma por saída que alguém anotou: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
-| `recibos` | 35 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
+| `saidas_veiculos` | 7.146 linhas, uma por saída que alguém anotou: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
+| `recibos` | 36 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
 
 Como os registros funcionam:
 
@@ -97,11 +97,13 @@ Eles dizem para onde olhar, e não a quem culpar. São 39, colhidos por gente di
 
 ## As entrevistas
 
-Cinco pessoas aceitaram falar com você de novo: Walter Boone, Monica Okafor, June Albright, Otis Grady e Neal Hargrove. Na pasta [entrevistas](entrevistas/) há um arquivo para cada uma.
+Doze pessoas aceitaram falar com você: Walter Boone, Monica Okafor, June Albright e as nove que dirigem para as cinco empresas. Na pasta [entrevistas](entrevistas/) há um arquivo para cada uma.
 
-**Como funciona:** envie **um arquivo por conversa** para a sua IA, seja ela paga ou gratuita, e converse. Envie sem ler: o arquivo diz como aquela pessoa reage, e ler antes estraga a conversa. Leia o [como-usar.md](entrevistas/como-usar.md) antes.
+**Só dá tempo de ouvir cinco antes de sexta.** Escolher quem, e em que ordem, é parte do trabalho. Cinco é o limite, e não a meta: dá para responder a tudo sem entrevistar ninguém.
 
-As regras são as do Caso 21, com menos respostas: cada pessoa atende quatro ou cinco perguntas, ninguém sabe o caso inteiro, elas podem mentir, e **nada se resolve só com entrevista**. Quem chega sem um registro na mão sai sem nada. Deixe para depois das consultas. Não precisa das cinco.
+**Como funciona:** envie **um arquivo por conversa** para a sua IA, seja ela paga ou gratuita, e converse. Envie sem ler: o arquivo diz como aquela pessoa reage, e ler antes estraga a conversa. A lista de nomes e as regras estão no [como-usar.md](entrevistas/como-usar.md), que você pode ler.
+
+As regras são as do Caso 21, com menos respostas: cada pessoa atende quatro perguntas, ninguém sabe o caso inteiro, elas podem mentir, e **nada se resolve só com entrevista**. Quem chega sem um registro na mão sai sem nada. Deixe para depois das consultas.
 
 ## O que a sargento precisa saber
 
@@ -119,7 +121,7 @@ São quatro perguntas. Nenhuma diz por onde começar.
 Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página**, para a sargento abrir na reunião de quinta-feira:
 
 - o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. O visual de mapa do Power BI só funciona com conta de trabalho ou de escola. Se a sua é pessoal, ou se você não tem nenhuma, veja os outros caminhos em [mapa-no-painel.md](mapa-no-painel.md): valem igual;
-- quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros. São medidas ou campos calculados, nunca números colados, e feitas sobre os dados **já tratados**;
+- quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros, em linha reta. São medidas ou campos calculados, nunca números colados, e feitas sobre os dados **já tratados**;
 - tem filtro de hora do dia e de dia da semana;
 - alguém de fora deve entender a mensagem principal em **um minuto**, e ela deve ser alguma coisa que só o mapa mostra;
 - nada de acusação na página: só o que os registros mostram.
@@ -133,11 +135,11 @@ Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página*
 
 ## O que entregar
 
-1. **Uma conclusão de até duas páginas**, em texto, respondendo às três primeiras perguntas, com as fontes. A resposta da quarta vai em uma tabela, à parte, junto com as listas dos itens 4 e 5: não contam nessas páginas. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
+1. **Uma conclusão de até duas páginas**, em texto, com letra 11, respondendo às três primeiras perguntas, com as fontes. A resposta da quarta vai em uma tabela, à parte, junto com as listas dos itens 4 e 5: não contam nessas páginas. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
 2. **O caderno**, com as consultas, as contas e os gráficos. Quem clicar em **Executar tudo** tem que chegar aos mesmos números.
 3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique. Se abriu a pasta de socorro, diga o que abriu.
 4. **Os depoimentos que você usou**, com o que cada um virou: que dia, que hora, que ponto no mapa. Diga também quais você descartou, e por quê.
-5. **A lista de perguntas que você fez nas entrevistas** e o que cada resposta mudou na sua investigação. Inclusive as que não deram em nada.
+5. **A lista de quem você ouviu e do que perguntou**, por que escolheu essas pessoas, e o que cada resposta mudou na sua investigação. Inclusive as que não deram em nada.
 
 Quando terminar, compare com o [gabarito.md](gabarito.md).
 
