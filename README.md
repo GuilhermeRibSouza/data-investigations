@@ -35,6 +35,8 @@ Não é preciso saber programar. Abra o primeiro caso e siga as instruções:
 
 A partir do Caso 21 os casos ficam mais longos, e você também **conversa com as pessoas envolvidas**: o caso traz um arquivo por pessoa, que você envia para a sua própria IA, e as pistas saem das perguntas certas.
 
+A partir do Caso 22 não há aula: cada caso é um **desafio**, com o banco, um caderno em branco e as perguntas. Para quem travar e quiser desistir, há uma pasta de socorro com empurrões, e não com respostas.
+
 O curso está em construção, e novos casos serão publicados aqui.
 
 ## Como funciona um caso

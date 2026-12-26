@@ -460,9 +460,9 @@ confere("todo cartão citado no gabarito existe", set(re.findall(r"\b\d{4}-\d{4}
 confere("todo recibo citado no gabarito existe",
         set(re.findall(r"\bR\d\d\b", gab)) <= {r for r, in sql("SELECT recibo FROM recibos")})
 
-# A mesma distância tem mais de uma conta honesta: a da aula, a do painel e a da esfera.
+# A mesma distância tem mais de uma conta honesta: a do caderno, a do painel e a da esfera.
 CONTAS = {
-    "a da aula": km,
+    "a do caderno": km,
     "111 km por grau": lambda a, b: math.hypot((a[0] - b[0]) * 111, (a[1] - b[1]) * 111 * math.cos(math.radians(a[0]))),
     "esfera": lambda a, b: 2 * 6371.0088 * math.asin(math.sqrt(
         math.sin(math.radians(b[0] - a[0]) / 2) ** 2 + math.cos(math.radians(a[0])) * math.cos(math.radians(b[0]))
@@ -470,10 +470,10 @@ CONTAS = {
 }
 contagens = {n: [sum(f(q, x) <= RAIO for x in chamados) for q in [*LUGAR.values(), *PARADA.values()]]
              + [sum(f(q, x) <= RAIO for x, _ in achados) for q in LUGAR.values()] for n, f in CONTAS.items()}
-diferem = {n: sum(a != b for a, b in zip(l, contagens["a da aula"])) for n, l in contagens.items()}
+diferem = {n: sum(a != b for a, b in zip(l, contagens["a do caderno"])) for n, l in contagens.items()}
 confere("as respostas do clique não mudam com a conta da distância",
-        all(contagens[n][:len(LUGAR)] == contagens["a da aula"][:len(LUGAR)]
-            and contagens[n][-len(LUGAR):] == contagens["a da aula"][-len(LUGAR):] for n in CONTAS), diferem)
+        all(contagens[n][:len(LUGAR)] == contagens["a do caderno"][:len(LUGAR)]
+            and contagens[n][-len(LUGAR):] == contagens["a do caderno"][-len(LUGAR):] for n in CONTAS), diferem)
 
 for (tabela,) in sql("SELECT name FROM sqlite_master WHERE type = 'table'"):
     n = sql(f"SELECT count(*) FROM {tabela}")[0][0]
@@ -484,11 +484,22 @@ for (tabela,) in sql("SELECT name FROM sqlite_master WHERE type = 'table'"):
 FOLHAS = ["walter", "monica", "june", "otis", "neal"]
 segredos = (r"2520-0619|3864-4993|6087-0707|1186-3116|3068-5634|30\.337|\b43 (?:de|em|das|noites)|4\.617|23h50|0h58|56,3|1h34|"
             r"23h58|fuso|Central Time|Eastern")
-vazam = {f: re.findall(segredos, texto(f), re.I) for f in ["README.md", "aula.ipynb"] + [f"entrevistas/{n}.md" for n in ["como-usar", *FOLHAS]]}
+SOCORRO = ["LEIA-ANTES", "empurroes", "sql", "python", "painel"]
+vazam = {f: re.findall(segredos, texto(f), re.I) for f in ["README.md", "caderno.ipynb"] + [f"entrevistas/{n}.md" for n in ["como-usar", *FOLHAS]]
+         + [f"socorro/{n}.md" for n in SOCORRO]}
 vazam = {f: v for f, v in vazam.items() if v}
 confere("nenhum arquivo do aluno entrega a solução", not vazam, vazam or "")
-reserva = re.findall(r"Neal|Walter|Hargrove|Halloran|linha 6|recibo", texto("consulta-reserva.md"))
-confere("a consulta de reserva fala do mundo, e não do caso", not reserva, reserva or "")
+reserva = re.findall(r"Neal|Walter|Hargrove|Halloran|linha 6|recibo", texto("socorro/fora-dos-dados.md"))
+confere("o arquivo do que está fora dos dados fala do mundo, e não do caso", not reserva, reserva or "")
+gente = [p.split()[0] for p, in sql("SELECT nome FROM vitimas")] + ["Neal", "Hargrove", "Otis", "June", "Walter", "Halloran", "caminh", "carona"]
+caixas = {n: [g for g in gente if g in texto(f"socorro/{n}.md")] for n in ("sql", "python", "painel")}
+confere("as caixas de ferramentas não falam do caso", not any(caixas.values()), caixas)
+solto = re.sub(r"<details>.*?</details>", "", texto("socorro/empurroes.md") + texto("socorro/fora-dos-dados.md"), flags=re.S)
+confere("todo empurrão está fechado", "?" not in solto.replace("O que está fora dos dados", ""), re.findall(r"[^\n]*\?", solto))
+respostas = re.findall(r"cartão|ônibus|vazio|fuso|objeto|zero|noite d[aeo] \w+", texto("socorro/empurroes.md"))
+confere("nenhum empurrão dá a resposta", not respostas, respostas or "")
+dicas = re.findall(r"n[ãa]o\*?\*? aconteceu|nenhum ponto|coisas comuns|ponto nenhum", guia)
+confere("o guia não diz o método", not dicas, dicas or "")
 senhor = {n: len(re.findall(r"\bo senhor\b(?! Halloran)|\bao senhor\b(?! Halloran)|\bsenhora detetive\b", texto(f"entrevistas/{n}.md"))) for n in FOLHAS}
 confere("nenhuma folha supõe o gênero do detetive", not any(senhor.values()), senhor)
 limites = {n: re.findall(r"`\(resposta \d de (\d)\)`", texto(f"entrevistas/{n}.md")) for n in FOLHAS}

@@ -2,9 +2,9 @@
 
 **Nível:** muito difícil · **Ferramentas:** SQL, Python e Power BI ou Tableau
 
-**Você vai praticar:** tudo o que aprendeu, mais uma coisa nova: ler um mapa, inclusive o que ele não mostra
+**Você vai praticar:** tudo o que aprendeu, e uma coisa que o curso ainda não pediu: investigar com um mapa
 
-**Antes deste caso:** termine os Casos 01 a 21. Não há dicas nem lista de missões. A [preparação](aula.ipynb) ensina três técnicas novas, uma de cada ferramenta, e você decide onde usá-las.
+**Este caso é um desafio.** Termine antes os Casos 01 a 21. Aqui não há aula: você recebe o banco, um [caderno](caderno.ipynb) quase em branco e as perguntas da sargento. Escolher a ferramenta e o caminho é parte do trabalho.
 
 > **O que é real e o que não é:** a história é fictícia. As pessoas, as mortes, as empresas, as linhas de ônibus e o jornal foram inventados. Mas a **cidade existe**, as **ruas e as trilhas existem**, e o **calendário é de verdade**. Você pode, e deve, pesquisar sobre eles.
 
@@ -26,13 +26,15 @@ Na sexta-feira, dia 21, às dez da manhã, o xerife vai para a televisão dizer 
 
 ## Como começar
 
-**No navegador, sem instalar nada:** abra a [preparação no Google Colab](https://colab.research.google.com/github/GuilhermeRibSouza/data-investigations/blob/main/casos/22-o-mapa-dos-ausentes/aula.ipynb). Para guardar o seu trabalho, use **Arquivo > Salvar uma cópia no Drive**.
+**No navegador, sem instalar nada:** abra o [caderno no Google Colab](https://colab.research.google.com/github/GuilhermeRibSouza/data-investigations/blob/main/casos/22-o-mapa-dos-ausentes/caderno.ipynb). Para guardar o seu trabalho, use **Arquivo > Salvar uma cópia no Drive**.
 
-**No seu computador:** baixe a pasta do caso, instale as bibliotecas com `pip install pandas matplotlib ipykernel` (se o Windows não achar o comando, use `py -m pip install pandas matplotlib ipykernel`) e abra o [aula.ipynb](aula.ipynb) no VS Code ou no JupyterLab.
+**No seu computador:** baixe a pasta do caso, instale as bibliotecas com `pip install pandas matplotlib ipykernel` (se o Windows não achar o comando, use `py -m pip install pandas matplotlib ipykernel`) e abra o [caderno.ipynb](caderno.ipynb) no VS Code ou no JupyterLab.
 
-A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve de vinte a vinte e seis horas, contando o painel, em seis ou sete dias.
+A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve pelo menos vinte horas, contando o painel, em seis ou sete dias.
 
-> Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas` são para a sua IA ler, não você. O `consulta-reserva.md` é um plano B: só abra se você **já souber** o que procura fora daqui e não conseguir achar.
+> Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas` são para a sua IA ler, não você.
+
+**Se você travar e quiser desistir,** a pasta [socorro](socorro/LEIA-ANTES.md) é para esse momento, e só para ele. Ela traz empurrões e exemplos de comandos. Nenhum arquivo dali conta a resposta, mas o caso é melhor sem eles.
 
 ## As três ferramentas
 
@@ -40,11 +42,11 @@ Você vai precisar das três. Uma resposta sem a conta que leva a ela não está
 
 | Ferramenta | O que ela faz neste caso | O que fica na entrega |
 |---|---|---|
-| **SQL** | Cruza as tabelas e procura também o que **não** aconteceu | As consultas, no caderno |
+| **SQL** | Cruza as tabelas e conta | As consultas, no caderno |
 | **Python** | Desenha os mapas, mede distância e tempo, e testa o que pode ser coincidência | As contas e pelo menos três gráficos, sendo dois mapas, no caderno |
 | **Power BI ou Tableau** | Põe tudo no mesmo mapa e refaz a conta a cada clique | O arquivo do painel |
 
-O caderno é a própria [aula](aula.ipynb): ela termina com uma célula em branco para cada pergunta, e outra que leva as tabelas para o painel.
+O [caderno](caderno.ipynb) abre o banco e o mapa, tem uma célula em branco para cada pergunta, e leva as tabelas para o painel.
 
 ## Os dados
 
@@ -103,11 +105,11 @@ As regras do jogo são as do Caso 21: cada pessoa responde um número fixo de pe
 
 Responda na ordem que quiser:
 
-1. **O mapa.** Os seis pontos ficam juntos, e a casa de Walter Boone fica no meio deles. O que esse mapa prova sobre ele, e o que não prova? Mostre com um mapa e com uma conta, comparando com registros que não têm nada a ver com as mortes.
-2. **A série.** Quais dessas mortes contam a mesma história? Diga o que as une e mostre, em Python, a chance de ser coincidência: explique o que você sorteou, e por quê. Se alguma não couber, diga o que os registros mostram sobre ela.
-3. **O lugar.** Onde as pessoas da série cruzaram o caminho de quem fez isso? Aponte no mapa, e chegue ao mesmo lugar por mais dois caminhos que não dependam um do outro.
-4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd, e o de qualquer outra pessoa que você ache que deva ser conferido. Mostre a linha do tempo, com a hora de cada registro.
-5. **O nome.** Diga quem, para quais mortes, e com que provas. Depois escreva o que pode ser dito na televisão na sexta-feira, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
+1. **O mapa.** Os seis pontos ficam juntos, e a casa de Walter Boone fica no meio deles. O xerife diz que isso o acusa. Acusa? Mostre com um mapa e com uma conta.
+2. **As mortes.** O xerife vai dizer "assassino em série". O que liga essas mortes, se é que alguma coisa liga? O que você afirmar, mostre em Python que não é coincidência, e explique a conta. Diga também o que os registros mostram sobre cada uma das seis.
+3. **O lugar.** O jornal marcou onde cada pessoa foi achada. Falta o lugar que importa: onde tudo começou. Aponte no mapa e diga como chegou lá.
+4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd. Depois confira os que ninguém conferiu. Mostre a linha do tempo, com a hora de cada registro.
+5. **O nome.** Se os registros sustentarem um nome, diga qual, de que essa pessoa é suspeita e com que provas. Depois escreva o que pode ser dito na televisão na sexta-feira, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
 
 **A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. Nem tudo o que você precisa saber está no banco: quando usar um fato de fora, traga a fonte. E um registro estranho só vale alguma coisa se você mostrar que ele **não** acontece nas outras noites.
 
@@ -115,7 +117,7 @@ Responda na ordem que quiser:
 
 Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página**, para a sargento abrir na reunião de quinta-feira:
 
-- o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. Se o visual de mapa não funcionar na sua conta, use os pontos sobre a imagem, como a aula mostra: vale igual;
+- o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. Se o visual de mapa não funcionar na sua conta, ponha os pontos sobre a imagem do mapa: vale igual;
 - quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros. São medidas ou campos calculados, nunca números colados;
 - tem filtro de hora do dia e de dia da semana;
 - alguém de fora deve entender a mensagem principal em **um minuto**;
@@ -132,7 +134,7 @@ Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página*
 
 1. **Uma página de conclusão**, em texto, respondendo às cinco perguntas, com as fontes. As listas dos itens 4 e 5 vão à parte, e não contam nessa página. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
 2. **O caderno**, com as consultas, as contas e os gráficos. Quem clicar em **Executar tudo** tem que chegar aos mesmos números.
-3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique.
+3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique. Se abriu a pasta de socorro, diga o que abriu.
 4. **Os depoimentos que você usou**, com o que cada um virou: que dia, que hora, que ponto no mapa. Diga também quais você descartou, e por quê.
 5. **A lista de perguntas que você fez nas entrevistas** e o que cada resposta mudou na sua investigação. Inclusive as que não deram em nada.
 

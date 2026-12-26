@@ -36,7 +36,7 @@ Leia de novo o depoimento escrito daquela pessoa, na tabela `depoimentos`. A ent
 
 Traga a **data, a hora, o número e o nome da tabela**. Um exemplo inventado, de uma história que não é esta: *"a senhora disse que o cinema estava vazio, mas a bilheteria vendeu 212 ingressos naquela sessão. Quem eram essas pessoas?"* é uma pergunta. *"O que a senhora sabe?"* é uma resposta perdida.
 
-E faça também perguntas pequenas, sobre a vida de cada um: a que horas saiu de casa, como estava a estrada, que horas são aí. Às vezes a pista está onde a pessoa não acha que há nada para esconder.
+E faça também perguntas pequenas, sobre a vida de cada um: como foi o dia, o que jantou, como volta para casa. Às vezes a pista está onde a pessoa não acha que há nada para esconder.
 
 ## Se você não tem IA nenhuma
 
@@ -46,4 +46,4 @@ Nesse caso, diga isso na sua entrega e responda com o que os registros mostram.
 
 ## Uma coisa que vale para a vida
 
-Uma testemunha que erra não é uma testemunha que mente. Quase todo erro honesto tem uma explicação pequena e boba: o relógio de quem olhou, o nome que a pessoa dá à noite, o lugar onde ela estava quando soube. Antes de decidir que alguém mentiu, procure essa explicação. Se ela não existir, aí sim.
+Uma testemunha que erra não é uma testemunha que mente. Quase todo erro honesto tem uma explicação pequena e boba. Antes de decidir que alguém mentiu, procure essa explicação. Se ela não existir, aí sim.

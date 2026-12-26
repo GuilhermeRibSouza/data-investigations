@@ -430,7 +430,7 @@ camadas[["camada", "nome", "latitude", "longitude", "data_hora", "embarques"]].t
 
 > Se `embarques` saiu com mais de 18.879 linhas, faltou o `AND p.linha = v.linha`. O ponto da E 4th com a Cherry serve a três linhas, e cada embarque dele entrou três vezes.
 
-As medidas são três cópias da que a aula ensinou, trocando a tabela. **No Power BI:**
+As medidas são três cópias da mesma, trocando a tabela. A explicação dela, com um exemplo, está em [socorro/painel.md](socorro/painel.md). **No Power BI:**
 
 ```dax
 Chamados por perto =
@@ -439,7 +439,7 @@ VAR lo = SELECTEDVALUE(lugares[longitude])
 RETURN COUNTROWS(FILTER(chamados, SQRT(((chamados[latitude] - la) * 111) ^ 2 + ((chamados[longitude] - lo) * 111 * COS(RADIANS(la))) ^ 2) <= 0.5)) + 0
 ```
 
-`Embarques por perto` usa `embarques`, e `Achados por perto` usa `achados_trilha`. **No Tableau,** relacione `lugares` com cada tabela por `1 = 1` e use o campo da aula.
+`Embarques por perto` usa `embarques`, e `Achados por perto` usa `achados_trilha`. **No Tableau,** relacione `lugares` com cada tabela por `1 = 1` e use o campo que está lá.
 
 **A prova do clique:**
 

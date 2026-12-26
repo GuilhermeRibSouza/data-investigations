@@ -1,6 +1,9 @@
-# Plano B: o que está fora dos dados
+# O que está fora dos dados
 
-**Não abra este arquivo antes de tentar.** Ele existe para o caso de uma página estar fora do ar, ou de você não conseguir achá-la. Se você ainda não sabe **o que procurar**, feche aqui e volte aos depoimentos.
+**Este arquivo é para quem já sabe que fato está procurando** e não conseguiu abrir a página, ou não a encontrou. Se você ainda não sabe o que procurar, feche aqui: ler a lista abaixo é ganhar de presente o que o caso quer que você descubra. Os [empurrões](empurroes.md) ajudam mais, e estragam menos.
+
+<details>
+<summary>Eu já sei o que estou procurando</summary>
 
 As páginas abaixo foram consultadas em 25 de dezembro de 2026.
 
@@ -40,3 +43,4 @@ Fonte: [Interstate 24 in Tennessee, na Wikipédia em inglês](https://en.wikiped
 ## O que isto não resolve
 
 Estas páginas dizem que horas eram. Elas não dizem quem estava onde. Essa parte continua sendo sua.
+</details>
