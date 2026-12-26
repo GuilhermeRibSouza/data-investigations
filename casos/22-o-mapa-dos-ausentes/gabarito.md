@@ -439,7 +439,26 @@ VAR lo = SELECTEDVALUE(lugares[longitude])
 RETURN COUNTROWS(FILTER(chamados, SQRT(((chamados[latitude] - la) * 111) ^ 2 + ((chamados[longitude] - lo) * 111 * COS(RADIANS(la))) ^ 2) <= 0.5)) + 0
 ```
 
-`Embarques por perto` usa `embarques`, e `Achados por perto` usa `achados_trilha`. **No Tableau,** relacione `lugares` com cada tabela por `1 = 1` e use o campo que está lá.
+`Embarques por perto` usa `embarques`, e `Achados por perto` usa `achados_trilha`. O jeito de pôr o mapa na página, com cada tipo de conta, está em [mapa-no-painel.md](mapa-no-painel.md).
+
+**No Tableau,** empilhe os três arquivos em um só:
+
+```python
+pontos = pd.concat([pd.read_csv("painel/chamados.csv").assign(camada="chamado"),
+                    pd.read_csv("painel/embarques.csv").assign(camada="embarque"),
+                    pd.read_csv("painel/achados_trilha.csv").assign(camada="objeto")])
+print(len(pontos))                          # 20.519
+pontos.to_csv("painel/pontos.csv", index=False, encoding="utf-8-sig")
+```
+
+Relacione `lugares` com `pontos` por `1 = 1` e faça três campos, trocando a camada:
+
+```text
+SUM(IF [Camada] = "chamado"
+    AND DISTANCE(MAKEPOINT([Latitude], [Longitude]),
+                 MAKEPOINT([Latitude (Pontos.Csv)], [Longitude (Pontos.Csv)]), 'km') <= 0.5
+    THEN 1 ELSE 0 END)
+```
 
 **A prova do clique:**
 

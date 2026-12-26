@@ -487,16 +487,18 @@ FOLHAS = ["walter", "monica", "june", "otis", "neal"]
 segredos = (r"2520-0619|3864-4993|6087-0707|1186-3116|3068-5634|30\.337|\b43 (?:de|em|das|noites)|4\.617|23h50|0h58|56,3|1h34|"
             r"23h58|fuso|Central Time|Eastern")
 SOCORRO = ["LEIA-ANTES", "empurroes", "sql", "python", "painel"]
-vazam = {f: re.findall(segredos, texto(f), re.I) for f in ["README.md", "caderno.ipynb"] + [f"entrevistas/{n}.md" for n in ["como-usar", *FOLHAS]]
+vazam = {f: re.findall(segredos, texto(f), re.I) for f in ["README.md", "caderno.ipynb", "mapa-no-painel.md"] + [f"entrevistas/{n}.md" for n in ["como-usar", *FOLHAS]]
          + [f"socorro/{n}.md" for n in SOCORRO]}
 vazam = {f: v for f, v in vazam.items() if v}
 confere("nenhum arquivo do aluno entrega a solução", not vazam, vazam or "")
 reserva = re.findall(r"Neal|Walter|Hargrove|Halloran|linha 6|recibo", texto("socorro/fora-dos-dados.md"))
 confere("o arquivo do que está fora dos dados fala do mundo, e não do caso", not reserva, reserva or "")
-gente = [p.split()[0] for p, in sql("SELECT nome FROM vitimas")] + ["Neal", "Hargrove", "Otis", "June", "Walter", "Halloran", "caminh", "carona"]
-caixas = {n: [g for g in gente if g in texto(f"socorro/{n}.md")] for n in ("sql", "python", "painel")}
+gente = [p.split()[0] for p, in sql("SELECT nome FROM vitimas")] + ["Neal", "Hargrove", "Otis", "June", "Walter", "Halloran", "caminhão", "caminhonete", "carona"]
+caixas = {n: [g for g in gente if g in texto(f"{n}.md")] for n in ("socorro/sql", "socorro/python", "socorro/painel", "mapa-no-painel")}
 confere("as caixas de ferramentas não falam do caso", not any(caixas.values()), caixas)
 solto = re.sub(r"<details>.*?</details>", "", texto("socorro/empurroes.md") + texto("socorro/fora-dos-dados.md"), flags=re.S)
+limites_mapa = [m in texto("mapa-no-painel.md") and m in guia for m in ("-85,385", "-85,235", "34,982", "35,080")]
+confere("os limites do mapa são os mesmos no guia e no arquivo do mapa", all(limites_mapa), limites_mapa)
 confere("todo empurrão está fechado", "?" not in solto.replace("O que está fora dos dados", ""), re.findall(r"[^\n]*\?", solto))
 respostas = re.findall(r"cartão|ônibus|vazio|fuso|objeto|zero|noite d[aeo] \w+", texto("socorro/empurroes.md"))
 confere("nenhum empurrão dá a resposta", not respostas, respostas or "")

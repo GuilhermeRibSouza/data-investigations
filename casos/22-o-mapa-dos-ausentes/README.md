@@ -117,7 +117,7 @@ Responda na ordem que quiser:
 
 Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página**, para a sargento abrir na reunião de quinta-feira:
 
-- o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. No Power BI, o visual de mapa só desenha com uma conta conectada. Se você não tem conta, ou se ele não funcionar na sua, ponha os pontos sobre a imagem do mapa: vale igual;
+- o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. O visual de mapa do Power BI só funciona com conta de trabalho ou de escola. Se a sua é pessoal, ou se você não tem nenhuma, veja os outros caminhos em [mapa-no-painel.md](mapa-no-painel.md): valem igual;
 - quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros. São medidas ou campos calculados, nunca números colados;
 - tem filtro de hora do dia e de dia da semana;
 - alguém de fora deve entender a mensagem principal em **um minuto**;
