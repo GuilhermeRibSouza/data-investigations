@@ -66,7 +66,8 @@ LUGARES = [
 EMPRESAS = [
     ("Halloran Yards", "pátio de contêineres, com segurança própria", "Halloran Yards", "HY-2",
      "caminhonete branca, barra de luz âmbar no teto",
-     "folha por noite, já impressa com o nome da escala; o vigia preenche hora e hodômetro"),
+     "folha por noite: o escritório imprime o cabeçalho com a escala, o vigia preenche hora e hodômetro; "
+     "o hodômetro é conferido com a gasolina todo mês"),
     ("Dugan Towing", "guincho", "Dugan Towing", "DT-1",
      "caminhonete-guincho branca, barra de luz âmbar no teto",
      "caderno do motorista, com hora, hodômetro e tipo de serviço"),
@@ -82,11 +83,11 @@ EMPRESAS = [
 # (colhido em, pessoa, papel, texto)
 DEPOIMENTOS = [
     ("2024-08-16", "Keisha Tillery", "esposa de Marcus Tillery",
-     "O Marcus lava lençol de hospital há nove anos. Sai às onze, chega em casa um pouco depois da "
-     "meia-noite, come em pé, na pia, e me pergunta da aula. Na quinta acordei às três da manhã e o prato "
-     "ainda estava coberto. Ele nunca usou relógio: dizia que o ônibus era o relógio dele. No cordão do "
-     "pescoço vão sempre juntos o crachá e o cartão do ônibus. O cartão termina em 0619, e a gente se casou "
-     "num 19 de junho. Ele mostrava isso para todo mundo, como se a máquina tivesse adivinhado."),
+     "O Marcus lava lençol de hospital há nove anos. Sai às onze, chega em casa um pouco depois da meia-noite,"
+     " come em pé, na pia, e me pergunta da aula. Na quinta acordei às três da manhã e o prato ainda estava "
+     "coberto. Ele nunca usou relógio: dizia que o ônibus era o relógio dele. No cordão do pescoço vão sempre "
+     "juntos o crachá e o cartão do ônibus. A gente se casou no Juneteenth, e os quatro últimos números do "
+     "cartão são essa data. Ele mostrava isso para todo mundo, como se a máquina tivesse adivinhado."),
     ("2024-08-16", "Rosa Delgado", "colega de Marcus na lavanderia do hospital",
      "Saímos juntos na quarta, como sempre. Eu tenho carro, ele não. Passei por ele às onze e dez: estava no "
      "ponto, debaixo da baleia, balançando o cordão, e fez sinal para eu ir embora, que estava tudo bem. "
@@ -94,14 +95,13 @@ DEPOIMENTOS = [
      "todos os dias."),
     ("2024-11-04", "Robert Whitfield", "marido de Carol Ann Whitfield",
      "Todo domingo, da primavera até o frio, a Carol sobe para ver a tarde cair naquela pedra virada para o "
-     "oeste. Eu tenho o joelho ruim e fico. Sai às quatro e meia, senta lá até as seis em ponto e às sete está "
-     "no carro, ainda com luz. Foram trinta e um anos dando aula: ela faz tudo pelo relógio. Ontem saiu na "
-     "mesma hora de sempre. Às oito eu liguei para o parque."),
+     "oeste. Eu tenho o joelho ruim e fico. Sai às quatro e meia, senta lá até as seis em ponto e às sete está"
+     " no carro, ainda com luz. Foram trinta e um anos dando aula, e ela nunca chegou atrasada a lugar nenhum."
+     " Ontem saiu na mesma hora de sempre. Às oito eu liguei para o parque."),
     ("2024-11-05", "Dana Pruitt", "guarda do parque",
      "Achamos por volta das dez da manhã, embaixo de um trecho estreito da trilha do paredão, uns oito metros "
      "abaixo. Folha molhada na beirada e um risco comprido de bota na terra. Só as pegadas dela, e nenhuma ao "
-     "lado. Não tinha lanterna. Todo ano alguém se perde nesta mesma semana. Já pedi uma placa: as pessoas "
-     "acertam o relógio de casa e não acertam a caminhada."),
+     "lado. Não tinha lanterna. Não era turista: subia ali havia anos, e conhecia a trilha melhor do que eu."),
     ("2025-02-23", "Brianna Cole", "dividia o apartamento com Hannah Boyd",
      "Na sexta, às onze e quarenta e quatro da noite, ela me escreveu: 'arrumei carona, me espera acordada'. "
      "Esperei até as três. Não disse de quem era a carona, e eu achei que fosse alguém do restaurante. A Hannah "
@@ -112,23 +112,23 @@ DEPOIMENTOS = [
      "sexta a Hannah atravessou para o ponto, o que fica em frente ao pato de neon, e o ônibus veio logo. Vi ela "
      "subir, vi sentar na janela. Ninguém seguiu aquele ônibus. Eu teria visto: a rua estava vazia."),
     ("2025-03-09", "Megan Ortiz", "encontrou Hannah Boyd",
-     "Eu corro ali aos domingos. Parei para amarrar o tênis e vi a mochila. Estava a uns quinze passos da "
-     "estrada, nem era trilha direito. Lembro de pensar que quem deixou aquilo ali não quis andar muito."),
+     "Eu corro ali aos domingos. Parei para amarrar o tênis e vi a mochila, a uns quinze passos da estrada. "
+     "Achei que alguém tinha esquecido. Cheguei a pegar pela alça."),
     ("2025-05-18", "Monica Okafor", "irmã de Denise Okafor, mora em Nashville",
-     "Eu estava lavando a louça, em casa, com o relógio do fogão bem na minha frente: dez e "
-     "quarenta e seis da noite, quinta-feira. A mensagem dizia: 'Fiquei a pé de novo. Arrumei carona, amanhã "
-     "te ligo.' Respondi com um coração, e ela nunca viu o coração. A Denise andava com tudo contado, o "
-     "dinheiro e o tempo. Até o cartão do ônibus ela escolheu: o que terminava em 0707, que é o dia do "
-     "aniversário dela."),
+     "Eu estava lavando a louça, em casa, com o relógio do fogão bem na minha frente: dez e quarenta e seis da"
+     " noite, quinta-feira. A mensagem dizia: 'Fiquei a pé de novo. Arrumei carona, amanhã te ligo.' Respondi "
+     "com um coração, e ela nunca viu o coração. A Denise andava com tudo contado, o dinheiro e os dias. Até o"
+     " cartão do ônibus ela escolheu pelos quatro últimos números, que eram o aniversário dela: três dias "
+     "depois do Quatro de Julho."),
     ("2025-05-19", "Tasha Reed", "colega de Denise na central de atendimento",
      "Nosso turno acaba às dez e quarenta e cinco. Naquela quinta a gente desceu junto e ficou conversando na "
      "porta da velha fábrica de pianos até o ônibus dela aparecer. Era o último, e ele passa ali antes das "
      "onze. Ela subiu, eu fui a pé para casa. A polícia me perguntou se ela parecia com medo. Parecia com sono."),
     ("2025-08-22", "Samuel Price", "porteiro da noite do Hotel Marlow",
-     "Fiz a ronda da meia-noite de quarta-feira, dia 20, e anotei no livro: recepção trocada, tudo em ordem. O "
-     "Peter já tinha saído fazia uns quarenta minutos. Passou por mim na porta giratória, me desejou uma noite "
-     "sem hóspedes e foi para o ponto da esquina, com aquele livro debaixo do braço. Foi a última vez que eu vi "
-     "o Peter. Quarta-feira, dia 20: está escrito de próprio punho."),
+     "Fiz a ronda da meia-noite de quarta-feira, dia 20, e anotei no livro: recepção trocada, tudo em ordem. O"
+     " Peter já tinha saído fazia uns quarenta minutos. Passou por mim na porta giratória, me desejou uma "
+     "noite sem hóspedes e foi para o ponto da esquina, com aquele livro debaixo do braço. Foi a última vez "
+     "que eu vi o Peter."),
     ("2025-08-22", "Ingrid Lindqvist", "filha de Peter Lindqvist",
      "Meu pai fica na recepção das três às onze, de segunda a sexta. Não dirige desde a cirurgia no olho. O "
      "hotel dá o cartão do ônibus aos funcionários, e ele brincava que era o único benefício que nunca "
@@ -141,115 +141,110 @@ DEPOIMENTOS = [
     ("2025-10-05", "Kelly Rourke", "filha de Dennis Rourke",
      "Meu pai dormia de relógio. Era do meu avô. Ônibus? Ele teve picape desde os dezesseis anos, acho que "
      "nunca entrou em um. A picape ficou na loja, trancada. Ele e o Grant vinham brigando por causa da "
-     "sociedade: pelo contrato, se um morre, o outro fica com a loja inteira. Meu pai queria desfazer isso. "
-     "Iam assinar na segunda-feira."),
+     "sociedade: pelo contrato, se um morre, o outro fica com a loja inteira. Iam assinar uma mudança na "
+     "segunda-feira."),
     ("2025-10-10", "Rev. Amos Tully", "reverendo em Highland Park",
      "Cada pessoa que some nesta cidade tem o nome escrito no quadro da entrada da igreja. Foram sessenta e "
      "seis em dezoito meses. Apaguei sessenta, porque voltaram: uma briga, uma dívida, um hospital, uma "
-     "vergonha. O jornal só imprime os seis. Quando alguém disser que os seis são parecidos, pergunte: "
-     "parecidos com quem?"),
+     "vergonha. O jornal só imprime os outros seis, sempre juntos, sempre na mesma ordem."),
     ("2025-10-12", "Ray Colley", "telefonou de Knoxville para a linha de denúncias",
      "Fui eu. Os seis. Eu subia com eles e ficava com os relógios. Estão todos guardados, só não lembro onde. "
      "Pode escrever aí o meu nome, com dois L."),
     ("2025-10-13", "Olivia Tran", "ligou para a linha de denúncias",
-     "Foi na noite de Halloween do ano passado, e eu estava fantasiada de abelha, o que não ajuda. Desci no fim "
-     "da linha e não tinha mais ônibus. Uma caminhonete branca encostou, com uma luz amarela no teto. O homem "
-     "disse que àquela hora não passava mais ninguém, e que me deixava em casa. Era educado. Foi a educação que "
-     "me assustou. Liguei para a minha irmã na frente dele, e ele foi embora."),
+     "Foi na noite de Halloween do ano passado, e eu estava fantasiada de abelha, o que não ajuda. Desci do "
+     "ônibus e não tinha mais outro. Uma caminhonete branca encostou, com uma luz amarela no teto, e o homem "
+     "disse que me deixava em casa. Era educado. Foi a educação que me assustou. Liguei para a minha irmã na "
+     "frente dele, e ele foi embora."),
     ("2025-10-14", "Ben Castellano", "ligou para a linha de denúncias",
-     "Véspera de Ação de Graças, no ano passado, eu com uma torta no colo. O quiosque já estava fechado. Um "
-     "sujeito de jaqueta escura, com um bordado no peito, encostou a caminhonete e perguntou para que lado eu "
-     "ia. Olhou a torta, olhou para mim, que tenho um metro e noventa e cinco, e disse: 'Você dá conta de ir "
-     "andando.' Dei. Mas por que ele parou, então?"),
+     "Véspera de Ação de Graças, no ano passado, eu com uma torta no colo e sem ônibus. Um sujeito de jaqueta "
+     "escura, com um bordado no peito, encostou a caminhonete e perguntou para que lado eu ia. Olhou a torta, "
+     "olhou para mim, que tenho um metro e noventa e cinco, e disse: 'Você dá conta de ir andando.' Dei. Mas "
+     "por que ele parou, então?"),
     ("2025-10-14", "Ruth Ann Mabry", "ligou para a linha de denúncias",
-     "Foi no domingo em que a gente adianta o relógio, neste ano. Eu me enrolei com a hora, claro, e fiquei a "
-     "pé. O rapaz da caminhonete disse: 'A esta hora não passa mais ninguém, minha senhora.' Eu respondi que "
-     "estava esperando o meu genro. Eu não tenho genro. Tenho setenta e um anos e ainda sei mentir."),
+     "Foi no domingo em que a gente adianta o relógio, neste ano. Fiquei a pé. O rapaz da caminhonete disse: "
+     "'A esta hora não passa mais ninguém, minha senhora.' Eu respondi que estava esperando o meu genro. Eu "
+     "não tenho genro. Tenho setenta e um anos e ainda sei mentir."),
     ("2025-10-15", "Priya Raman", "ligou para a linha de denúncias",
-     "Estão falando mal de um homem decente. No dia 12 de junho eu fiquei a pé, tarde da noite, e um segurança "
-     "numa caminhonete branca me levou até a porta de casa, em Lookout Valley, e esperou eu acender a luz. Não "
-     "aceitou dinheiro. Se todo mundo fosse assim, esta cidade era outra."),
+     "Estão falando mal de um homem decente. No dia 12 de junho eu fiquei a pé, tarde da noite, e um homem de "
+     "uniforme, numa caminhonete branca, me levou até a porta de casa, em Lookout Valley, e esperou eu acender"
+     " a luz. Não aceitou dinheiro. Se todo mundo fosse assim, esta cidade era outra."),
     ("2025-10-16", "Jerome Fields", "ligou para a linha de denúncias",
-     "Domingo de Páscoa, eu de terno. Esperei sozinho, com contêiner empilhado atrás de mim e a rodovia "
-     "zunindo. Passou uma caminhonete branca, deu a volta e passou de novo, devagar. Não parou. Fui a pé, "
-     "olhando para trás. Na semana seguinte comprei um carro."),
+     "Domingo de Páscoa, eu de terno. Esperei sozinho, com a rodovia zunindo. Passou uma caminhonete branca, "
+     "deu a volta e passou de novo, devagar. Não parou. Fui a pé, olhando para trás. Na semana seguinte "
+     "comprei um carro."),
     ("2025-10-17", "Kayla Brooks", "ligou para a linha de denúncias",
      "Foi na véspera do 4 de julho, já tinha gente soltando fogos. Ele parou e perguntou para que lado eu ia. "
      "Falei que o meu namorado estava chegando de moto, e ele quis saber o nome do meu namorado. Quem pergunta "
      "isso? Inventei um nome. Ele não foi embora: ficou ali comigo, de motor ligado, até eu fingir que atendia "
      "o telefone."),
     ("2025-10-18", "Curtis Bell", "ligou para a linha de denúncias",
-     "Eu estava no ônibus com a moça da central de atendimento, na noite em que ela sumiu. Descemos no fim da "
-     "linha, éramos três a pé. Eu moro perto e fui andando; o outro também. Ela ficou debaixo da luz, mexendo no "
-     "telefone. Quando virei a esquina, ouvi um motor pegar. Durante cinco meses eu disse a mim mesmo que não "
-     "tinha ouvido nada."),
+     "Eu estava no ônibus com a moça da central de atendimento, na noite em que ela sumiu. Descemos no mesmo "
+     "ponto, e éramos três a pé. Eu moro perto e fui andando; o outro também. Ela ficou debaixo da luz, "
+     "mexendo no telefone. Durante cinco meses eu disse a mim mesmo que não tinha visto nada. E não vi. Só "
+     "ouvi um motor pegar."),
     ("2025-10-20", "Gladys Moreau", "vizinha de Walter Boone",
      "Ele sai de casa ainda no escuro e volta com coisas nos bolsos. E de madrugada, mais de uma vez, vi farol "
      "na estrada: uma caminhonete clara, com uma luz amarela em cima, subindo devagar. Não digo que é ele. Digo "
      "que durmo mal desde o ano passado."),
+    ("2025-10-21", "Dale Purvis", "ligou para a linha de denúncias",
+     "Foi no domingo do Super Bowl, neste ano. Eu saí da casa do meu cunhado, fiquei a pé e uma caminhonete "
+     "branca me ofereceu carona. Tinha uma luz amarela, isso eu lembro. Eu tinha bebido, então não me peça a "
+     "hora. Agradeci e fui andando, que era melhor para todo mundo."),
     ("2025-10-22", "Madame Celeste", "vidente, ligou para a linha de denúncias",
      "Sonhei com água parada e com a letra W. A primeira consulta é cortesia para a polícia."),
     ("2025-10-28", "Victor Halloran", "dono do Halloran Yards",
-     "O pátio é propriedade privada, e a nossa segurança cuida dele e de tudo em volta, da rodovia até o riacho. "
-     "O que acontece ali, meus homens resolvem. É assim desde o meu pai. A câmera do portão grava por cima de si "
-     "mesma a cada trinta dias, então não posso ajudar com datas. As folhas do caminhão e as notas de "
-     "combustível dos últimos três meses eu já mandei. Ninguém me disse para que servem."),
+     "O pátio é propriedade privada, e a segurança é nossa. É assim desde o meu pai. A câmera do portão grava "
+     "por cima de si mesma a cada trinta dias, então não posso ajudar com datas. As folhas do caminhão e as "
+     "notas de combustível dos últimos três meses eu já mandei. Ninguém me disse para que servem."),
     ("2025-10-28", "Cal Dugan", "motorista de guincho",
      "Minha caminhonete é branca e tem luz amarela, sim. Desde junho metade da cidade me olha torto por isso. "
-     "Ando de noite porque é de noite que os carros quebram. Está tudo no caderno: hora, milha e serviço. Pode "
-     "levar o caderno."),
+     "Ando de noite porque é de noite que os carros quebram, e à meia-noite os bares esvaziam. Está tudo no "
+     "caderno: hora, milha e serviço. Quando eu esqueço de anotar, eu esqueço. Pode levar o caderno."),
     ("2025-10-29", "Neal Hargrove", "vigia da noite, Halloran Yards",
-     "De quarta a domingo, das nove e meia da noite às seis. Cuido do portão, do pátio e da calçada. Depois das "
-     "onze não passa mais ninguém aqui, o ponto fica vazio. Vocês me perguntaram da noite da moça da central "
-     "de atendimento, e dessa eu sei responder, porque guardo recibo para o imposto. Saí para jantar, como tenho direito, e às onze e cinquenta e oito estava em "
-     "Kimball, pagando a conta. São vinte e sete milhas. Das outras noites eu não lembro."),
+     "De quarta a domingo, das nove e meia da noite às seis. Cuido do portão, do pátio e da calçada. É um "
+     "serviço quieto, e eu gosto assim. A folha do caminhão está com vocês. Das noites eu não lembro: são "
+     "todas iguais."),
     ("2025-10-29", "Otis Grady", "vigia da noite, Halloran Yards",
-     "Faço segunda e terça. O Neal faz o resto da semana: ele é de Jasper, gosta da noite. A folha do caminhão "
-     "já vem impressa com o nome de quem está na escala, e a gente só preenche hora e hodômetro. Em agosto eu "
-     "virei avô: é uma menina, nasceu com três quilos e duzentos. Quer ver a foto?"),
+     "Faço segunda e terça, há quatorze anos. O Neal faz o resto da semana. É ronda, portão e café. Neste ano "
+     "eu virei avô, e é disso que eu gosto de falar. É uma menina, nasceu com três quilos e duzentos. Quer ver"
+     " a foto?"),
     ("2025-10-30", "Walter Boone", "morador da encosta",
-     "Eu acho coisas. Luva, chave, uma dentadura uma vez. Ando ali às seis da manhã com a Biscuit há onze anos, "
-     "e entrego tudo no posto do parque, com dia e hora. Dois desses corpos fui eu que achei, sim. Quem mais ia "
-     "achar? Na noite da moça da churrascaria eu estava em Kimball, como toda sexta: sopa, torta de noz-pecã e a "
-     "Patty me contando da neta. Guardo os recibos numa caixa de sapato. Dei ao investigador. Ele olhou a hora e "
-     "sorriu."),
+     "Eu acho coisas. Luva, chave, uma dentadura uma vez. Ando ali às seis da manhã com a Biscuit há onze "
+     "anos, e entrego tudo no posto do parque, com dia e hora. Dois desses corpos fui eu que achei, sim. Quem "
+     "mais ia achar? Na noite da moça da churrascaria eu estava em Kimball, como toda sexta: sopa, torta de "
+     "noz-pecã e a Patty me contando da neta. Guardo os recibos numa caixa de sapato. Dei ao investigador."),
     ("2025-10-30", "Leon Tate", "manutenção das trilhas",
-     "Fecho os estacionamentos quando o sol se põe, e a hora muda todo dia. No domingo em que a professora sumiu "
-     "cheguei a Cravens às seis e dez. Já estava escuro, e tinha um carro só, um Subaru verde. Deixei o aviso no "
-     "para-brisa e a cancela aberta, que é o que manda o manual. Eu devia ter esperado."),
+     "Fecho os estacionamentos quando o sol se põe. No domingo em que a professora sumiu cheguei a Cravens às "
+     "seis e dez, e tinha um carro só, um Subaru verde. Deixei o aviso no para-brisa e a cancela aberta, que é"
+     " o que manda o manual. Eu devia ter esperado."),
     ("2025-10-31", "June Albright", "dona do quiosque de café",
-     "Vendo café na calçada desde que o ponto existe. Fecho às onze e quinze, pego o último ônibus e vou para "
-     "casa. O que acontece depois eu não sei, e não vi nada. As pessoas esquecem de tudo: guarda-chuva, marmita, "
-     "cartão. Vai para uma caixa de charutos, na guarita. Neste ano, no primeiro sábado de março, o meu cartão "
-     "estava zerado e eu estava apertada, e me deram um da caixa, com saldo. Usei até acabar. Isso é crime?"),
+     "Vendo café na calçada da Broad desde que o ponto existe, de segunda a sábado. Fecho às onze e quinze, "
+     "pego o último ônibus com o meu cartão de idosa e vou para casa. O que acontece depois eu não sei. Quem "
+     "trabalha em pé não fica reparando nos outros. Eu vendo café."),
     ("2025-11-03", "Edna Marsh", "supervisora do atendimento 911",
-     "Vinte e nove anos atendendo telefone nesta cidade. Quer saber como é um bairro? Veja do que ele reclama. "
-     "Um liga por causa de cachorro, outro por causa de tiro, e onde não mora ninguém liga o alarme. Todo lugar "
-     "por onde passa gente reclama de alguma coisa. O pastor diz que no paraíso não há queixa. Pois em vinte e "
-     "nove anos, detetive, nunca atendi ninguém do paraíso. Pense no que isso quer dizer. Não é o que o pastor "
-     "pensa."),
+     "Vinte e nove anos atendendo telefone nesta cidade. Cada bairro reclama do seu jeito: um liga por causa "
+     "de cachorro, outro por causa de tiro, e onde não mora ninguém liga o alarme. O reverendo diz que no "
+     "paraíso não há queixa. Pode ser. Em vinte e nove anos, detetive, nunca atendi ninguém de lá."),
     ("2025-11-05", "Renata Prado", "coordenadora da noite, Scenic City Transit",
-     "Vim de Belo Horizonte há onze anos e coordeno a noite desde 2021. São cinco linhas, e cada uma tem a sua "
-     "última viagem. A regra é antiga: o último ônibus sai na hora, com ou sem quem estava para chegar. Já "
-     "escrevi três memorandos pedindo cinco minutos de tolerância. Mandei para vocês a planilha das últimas "
-     "viagens de todas as linhas, com o previsto e o real, e as validações dos cartões."),
+     "Vim de Belo Horizonte há onze anos e coordeno a noite desde 2021. São cinco linhas. Já escrevi três "
+     "memorandos pedindo cinco minutos, e ninguém respondeu. Mandei para vocês o que pediram: as validações "
+     "dos cartões e a planilha das últimas viagens. Saíram do sistema do jeito que estão. Ninguém aqui tem "
+     "tempo de conferir."),
     ("2025-11-05", "Lorraine Pike", "motorista de ônibus da noite",
      "Quando o trem de carga fecha o cruzamento, eu desligo o motor e conto vagão. Os passageiros olham o "
-     "relógio e não falam comigo. Eu sei o que eles estão pensando. Eu também estou pensando, e não posso fazer "
-     "nada."),
+     "relógio e não falam comigo. Não posso fazer nada. Eu também estou olhando."),
     ("2025-11-06", "Patty Rowe", "garçonete em Kimball",
-     "O Walter? Banqueta do canto, sexta sim, sexta também. Chega umas nove e meia, quando o salão acalma, e só "
-     "levanta quando eu começo a virar as cadeiras. A cozinha fecha às onze, e ele paga uns minutos antes, para "
-     "eu não ter que reabrir o caixa. Naquela sexta de fevereiro trouxe um pote de mel para a minha neta, que "
-     "faz anos no dia 21. O seu colega marcou de me ligar às oito e ligou às sete, eu ainda de touca. Detetive "
-     "com pressa é assim."),
+     "O Walter? Banqueta do canto, sexta sim, sexta também. Chega quando o salão acalma, e só levanta quando "
+     "eu começo a virar as cadeiras. A cozinha fecha às onze, e ele paga uns minutos antes, para eu não ter "
+     "que reabrir o caixa. Naquela sexta de fevereiro trouxe um pote de mel para a minha neta, que faz anos no"
+     " dia 21."),
     ("2025-11-07", "Dra. Helen Zhou", "médica-legista",
      "As causas, por ordem de data: indeterminada, traumatismo, asfixia, indeterminada, traumatismo, asfixia. "
-     "Não desenhem nada com isso. Quase todos ficaram dias ao relento, e 'indeterminada' é falta de resposta, "
-     "não é resposta. E reparem nos sapatos."),
+     "Quase todos ficaram dias ao relento, e 'indeterminada' é falta de resposta, não é resposta. Eu não "
+     "assino mais do que isso."),
     ("2025-11-10", "Tess Calloway", "repórter do Chattanooga Ledger",
-     "Publiquei o que tinha. O mapa era meu, os seis meses de trabalho eram meus. Sobre os relógios, eu tinha uma "
-     "fonte. Uma. Prefiro não falar mais disso."),
+     "Publiquei o que tinha. O mapa era meu, os seis meses de trabalho eram meus. A fonte é uma pessoa que eu "
+     "conheço há anos, e nome eu não dou."),
     ("2025-11-12", "Det. Paul Renner", "força-tarefa, memorando para a coletiva",
      "Seis corpos, uma encosta. O centro dos seis pontos cai a menos de cem metros da casa de Walter Boone, 63, "
      "que mora sozinho e dirige um Buick azul. Ele achou dois dos corpos. Cinco das seis vítimas moravam a poucos "

@@ -10,7 +10,10 @@ Todos os registros nascem da mesma linha do tempo. A ordem é sempre esta:
           -> saídas do caminhão -> hodômetro -> recibos
 
 Assim um registro nunca desmente o outro por acidente: o que não bate é o que o
-caso esconde. Depois de gerar, rode o verificar.py, que tenta derrubar o gabarito.
+caso esconde. Só no fim, quando a história já está pronta, cada sistema estraga os
+dados do seu jeito: um relógio que não voltou a hora, cartões trocados, linhas
+repetidas, chegadas em branco, saídas que ninguém anotou. O hodômetro não esquece.
+Depois de gerar, rode o verificar.py, que tenta derrubar o gabarito.
 """
 
 import bisect
@@ -26,8 +29,10 @@ import textos
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BANCO = os.path.join(AQUI, "caso22.db")
 R = random.Random(22112025)      # noites, ônibus e cartões
-S = random.Random(17112025)      # chamados, trilhas, desaparecidos
+S = random.Random(17112025)      # trilhas e desaparecidos
 T = random.Random(27092025)      # veículos e recibos
+C = random.Random(24102025)      # chamados
+U = random.Random(25122025)      # o que cada sistema estragou
 
 INICIO, FIM = date(2024, 5, 1), date(2025, 10, 31)
 NOITES = [INICIO + timedelta(days=n) for n in range((FIM - INICIO).days + 1)]
@@ -161,9 +166,10 @@ ENDERECO = {"V1": (35.00052, -85.32862), "V2": (35.00735, -85.32655), "V3": (35.
 
 RELATOS = [date(2024, 10, 31), date(2024, 11, 27), date(2025, 3, 9), date(2025, 4, 20), date(2025, 7, 3)]
 CARONA_BOA = date(2025, 6, 12)
-SEM_FALHA = {date(2024, 11, 3), date(2025, 8, 20), date(2025, 9, 27), date(2025, 8, 5), date(2025, 8, 12)}
+SEM_FALHA = {date(2025, 2, 9), date(2024, 11, 3), date(2025, 8, 20), date(2025, 9, 27), date(2025, 8, 5), date(2025, 8, 12)}
 FERIAS = (date(2025, 7, 14), date(2025, 7, 27))
 TROCAS = {date(2025, 8, 5), date(2025, 8, 12), date(2025, 8, 19)}
+SUPER_BOWL = date(2025, 2, 9)      # a noite que um dos relatos cita, e em que nada aconteceu
 
 
 def noites_de_falha():
@@ -358,6 +364,98 @@ def monta_cartoes(atraso):
     return sorted(cartoes), sorted(valid, key=lambda x: (x[1], x[0])), donos
 
 
+# ------------------------------------------- o que cada sistema estragou -----
+TROCA_DO_PETER = date(2025, 3, 12)              # o hotel deu outro cartão a ele
+RELOGIO_6 = (datetime(2024, 11, 3, 2), datetime(2025, 3, 9, 2))      # as máquinas da linha 6 não voltaram a hora
+DOIS_DIGITOS = datetime(2025, 7, 1)             # o sistema novo escreve "06" em vez de "6"
+
+
+def noite_de(t):
+    return (t - timedelta(hours=6)).date()
+
+
+def baldeadores(valid):
+    """Para cada noite, quem pegou o último 6 e quem também pegou o 9, entre os que têm esse costume."""
+    seis, nove = {}, {}
+    ordem = {CODIGO[p[0]]: i for i, p in enumerate(LINHAS["6"])}
+    for c, t, linha, parada in valid:
+        n = noite_de(t)
+        if linha == "6" and t >= hora(n, 22, 35) + 2 * ordem[parada] * MIN:      # a última viagem, e não a de antes
+            seis.setdefault(n, set()).add(c)
+        if linha == "9" and parada == CODIGO[LINHAS["9"][0][0]]:
+            nove.setdefault(n, set()).add(c)
+    vezes = {}
+    for n, quem in seis.items():
+        for c in quem & nove.get(n, set()):
+            vezes[c] = vezes.get(c, 0) + 1
+    fixos = {c for c, k in vezes.items() if k >= 8}
+    return {n: (seis.get(n, set()) & fixos, seis.get(n, set()) & nove.get(n, set()) & fixos) for n in NOITES}
+
+
+def apaga_chegadas(ultimas, valid):
+    """Noites em que ninguém anotou a chegada. Na linha 6, os cartões ainda contam o que houve."""
+    quem = baldeadores(valid)
+    perdidas = [n for n in sorted(FALHA) if n not in NOITE.values() and n not in RELATOS and n != CARONA_BOA
+                and len(quem[n][0]) >= 3 and not quem[n][1]]
+    normais = [n for n in NOITES if n not in FALHA and n not in SEM_FALHA and len(quem[n][1]) >= 2]
+    branco = {("6", n) for n in [NOITE["V1"], U.choice(perdidas), *U.sample(normais, 10)]}
+    for linha in ("2", "4", "9", "11"):
+        branco |= {(linha, n) for n in U.sample([n for n in NOITES if n not in NOITE.values()], U.randint(5, 9))}
+    return [(*u[:5], None if (u[1], date.fromisoformat(u[0])) in branco else u[5]) for u in ultimas]
+
+
+def estraga_cartoes(cartoes, valid, donos):
+    """Cartões trocados no meio do caminho, relógio adiantado, código novo de linha e linhas repetidas."""
+    cartoes, valid = list(cartoes), list(valid)
+    usados = {c[0] for c in cartoes}
+    dados = {c[0]: c for c in cartoes}
+
+    def troca(velho, ultimo, emitido):
+        """O cartão velho para em `ultimo`; o novo, com a mesma rotina, começa em `emitido`."""
+        novo = velho
+        while novo in usados or novo[5:] in ("0619", "0707"):
+            novo = f"{U.randint(1000, 9899)}-{U.randint(0, 9999):04d}"
+        usados.add(novo)
+        cartoes.append((novo, dados[velho][1], dados[velho][2], emitido.isoformat()))
+        valid[:] = [(novo if c == velho and noite_de(t) >= emitido else c, t, linha, p) for c, t, linha, p in valid
+                    if not (c == velho and ultimo < noite_de(t) < emitido)]
+        return novo
+
+    donos = dict(donos)
+    donos["V5 antigo"] = donos["V5"]
+    donos["V5"] = troca(donos["V5"], TROCA_DO_PETER - timedelta(days=1), TROCA_DO_PETER)
+
+    # passageiros vivos que perderam o cartão logo depois de uma noite de falha
+    quem, trocados = baldeadores(valid), []
+    meio = [n for n in sorted(FALHA) if date(2024, 8, 1) < n < date(2025, 9, 1) and n not in NOITE.values()]
+    U.shuffle(meio)
+    for n in meio:
+        livres = sorted(c for c in quem[n][0] if c not in donos.values() and c not in [t[0] for t in trocados]
+                        and all(sum(1 for x, t, *_ in valid if x == c and (t < hora(n, 0)) == antes) >= 40
+                                for antes in (True, False)))
+        if livres and len(trocados) < 4:
+            c = U.choice(livres)
+            trocados.append((c, troca(c, n, n + timedelta(days=U.randint(2, 6))), n))
+    # e outros, em noites quaisquer
+    vezes = {}
+    for c, *_ in valid:
+        vezes[c] = vezes.get(c, 0) + 1
+    outros = sorted(c for c, k in vezes.items() if k >= 90 and c not in donos.values()
+                    and c not in {x for t in trocados for x in t[:2]} and dados.get(c, ("", "", ""))[2] == "máquina")
+    for c in U.sample(outros, 7):
+        n = U.choice([n for n in NOITES if date(2024, 9, 1) < n < date(2025, 8, 15) and n not in FALHA])
+        troca(c, n, n + timedelta(days=U.randint(2, 9)))
+
+    linhas = []
+    for c, t, linha, p in valid:
+        if linha == "6" and RELOGIO_6[0] <= t < RELOGIO_6[1]:
+            t += 60 * MIN
+        linhas.append((c, t, linha if t < DOIS_DIGITOS else linha.zfill(2), p))
+        if U.random() < 0.015:
+            linhas.append(linhas[-1])
+    return sorted(cartoes), sorted(linhas, key=lambda x: (x[1], x[0])), donos, trocados
+
+
 # ------------------------------------------------------------- no mapa -------
 def pedacos(classes):
     """Trechos de rua com o comprimento acumulado, para sortear pontos neles."""
@@ -392,15 +490,15 @@ def movimento(p):
 def no_vazio(p):
     """A área da segurança particular: o pátio e os dois lados da Broad."""
     patio = 35.0222 <= p[0] <= 35.0291 and -85.3200 <= p[1] <= -85.3112
-    return patio or km(p, PONTO) < 0.42
+    return patio or km(p, PONTO) < 0.52
 
 
-def sorteia_ponto(trechos, acum, desvio):
+def sorteia_ponto(trechos, acum, desvio, sorte):
     while True:
-        a, b = trechos[bisect.bisect(acum, S.random() * acum[-1])]
-        f = S.random()
+        a, b = trechos[bisect.bisect(acum, sorte.random() * acum[-1])]
+        f = sorte.random()
         lat, lon = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
-        p = (round(lat + S.gauss(0, desvio) / 110950, 5), round(lon + S.gauss(0, desvio) / 91150, 5))
+        p = (round(lat + sorte.gauss(0, desvio) / 110950, 5), round(lon + sorte.gauss(0, desvio) / 91150, 5))
         if 34.9860 < p[0] < 35.0790 and -85.3840 < p[1] < -85.2360:
             return p
 
@@ -409,24 +507,32 @@ TIPOS = {"barulho": 20, "acidente de trânsito": 14, "furto": 15, "pessoa suspei
          "briga": 7, "veículo abandonado": 6, "animal solto": 5, "queda de energia": 4, "vandalismo": 6}
 
 
+def de_noite(t):
+    """As horas em que só a segurança particular está no pátio."""
+    return t.hour < 6 or (t.hour, t.minute) >= (21, 30)
+
+
+MARCOS = [(la, lo) for *_, la, lo in textos.LUGARES] + [(p[1], p[2]) for lista in LINHAS.values() for p in lista]
+
+
+def na_risca(p):
+    """A 500 metros de um lugar, ninguém fica em cima da risca: a contagem não pode depender da fórmula."""
+    return any(abs(km(p, m) - 0.5) < 0.004 for m in MARCOS)
+
+
 def monta_chamados():
+    """De dia se liga de todo canto. De noite, em volta do pátio, ninguém liga para a polícia."""
     trechos, acum = pedacos({"rua": 1.0, "rua larga": 1.6, "avenida": 2.3})
     linhas, evitados = [], 0
-    while len(linhas) < 1400:
-        p = sorteia_ponto(trechos, acum, 12)
-        if no_vazio(p):
-            evitados += 1
-            continue
-        t = hora(S.choice(NOITES), S.choices(range(24), [5, 4, 3, 2, 1, 1, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 7, 8, 9, 9, 8])[0],
-                 S.randrange(60))
-        linhas.append((t, S.choices(list(TIPOS), list(TIPOS.values()))[0], *p))
-    # em volta da área, os chamados rareiam aos poucos: ninguém patrulha com compasso
-    estado = S.getstate()
-    for i, (t, tipo, *p) in enumerate(linhas):
-        while no_vazio(p) or S.random() > (km(p, PONTO) - 0.42) / 0.38:
-            p = sorteia_ponto(trechos, acum, 12)
-        linhas[i] = (t, tipo, *p)
-    S.setstate(estado)
+    while len(linhas) < 2400:
+        p = sorteia_ponto(trechos, acum, 12, C)
+        t = hora(C.choice(NOITES), C.choices(range(24), [5, 4, 3, 2, 1, 1, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 7, 8, 9, 9, 8])[0],
+                 C.randrange(60))
+        evitados += de_noite(t) and no_vazio(p)
+        # à noite, em volta do pátio, os chamados rareiam aos poucos: ninguém patrulha com compasso
+        while na_risca(p) or de_noite(t) and (no_vazio(p) or C.random() > (km(p, PONTO) - 0.52) / 0.38):
+            p = sorteia_ponto(trechos, acum, 12, C)
+        linhas.append((t, C.choices(list(TIPOS), list(TIPOS.values()))[0], *p))
     linhas.sort()
     return [(f"C{i:04d}", txt(t), tipo, la, lo) for i, (t, tipo, la, lo) in enumerate(linhas, 1)], evitados
 
@@ -492,7 +598,7 @@ def monta_desaparecidos():
         if (primeiros[i], sobrenomes[i]) in zip(primeiros[:i], sobrenomes[:i]):
             sobrenomes[i], sobrenomes[i - 1] = sobrenomes[i - 1], sobrenomes[i]
     for i, fim in enumerate(desfechos):
-        mora, achado = (sorteia_ponto(trechos, acum, 15) for _ in range(2))
+        mora, achado = (sorteia_ponto(trechos, acum, 15, S) for _ in range(2))
         n = S.choice(NOITES[:-20])
         if fim == "estava em um hospital":
             achado = (35.04865, -85.29165)
@@ -530,9 +636,12 @@ CASAS_KM = [2.6, 3.3, 3.6, 4.4, 5.2, 6.1]      # caronas que terminaram bem
 # as noites de quem ligou para a linha de denúncias: ele saiu, ofereceu carona e voltou para o pátio
 ABORDAGENS = {date(2024, 10, 31): (51, 8, 0.4), date(2024, 11, 27): (47, 7, 0.5), date(2025, 3, 9): (48, 6, 0.4),
               date(2025, 4, 20): (47, 12, 0.9), date(2025, 7, 3): (46, 19, 0.3)}      # minuto da saída, duração, milhas
-# o guincho nas quatro noites: a hora das outras três saídas
+# o guincho nas quatro noites: a hora das outras saídas, e a saída perto da meia-noite (minuto, duração, milhas)
 GUINCHO = {"V1": ((18, 25), (20, 40), (26, 10)), "V3": ((18, 7), (20, 52), (24, 50)),
            "V4": ((17, 58), (20, 31), (25, 48)), "V5": ((18, 41), (21, 3), (26, 27))}
+MEIA_NOITE = {"V1": (46, 55, 11.8), "V3": (51, 28, 4.3), "V4": (48, 64, 14.6), "V5": (44, 32, 5.0)}
+# (milhas, minutos) de uma ronda comum: cada vigia tem o seu jeito de dar a volta no pátio
+RONDA = {"O. Grady": ((1.2, 1.5), (17, 21)), "N. Hargrove": ((1.4, 1.8), (20, 26)), "B. Kemp": ((1.3, 1.6), (18, 24))}
 
 
 def escala(n):
@@ -544,84 +653,126 @@ def escala(n):
 
 
 def monta_veiculos():
-    """Uma linha por saída, com hodômetro contínuo em cada veículo."""
+    """Uma linha por saída anotada. As outras não viram linha, mas o hodômetro anda do mesmo jeito."""
     saidas, notas = {e[3]: [] for e in textos.EMPRESAS}, []
 
     do_neal = sorted(n for n in FALHA if escala(n) == "N. Hargrove" and n < date(2025, 9, 1)
                      and n not in NOITE.values() and n not in RELATOS and n != CARONA_BOA)
     caronas = dict(zip(sorted(T.sample(do_neal, 6)), T.sample(CASAS_KM, 6)))
+    sem_nota = set(T.sample(sorted(caronas), 3)) | {CARONA_BOA} | {date(2024, 11, 27), date(2025, 3, 9), date(2025, 7, 3)}
     caronas[CARONA_BOA] = 6.3
+    contadas = set(NOITE.values()) | set(caronas) | set(ABORDAGENS) | TROCAS | {SUPER_BOWL}
     combustivel = {n for i, n in enumerate(NOITES) if i % 9 == 4}
     combustivel = {n for n in combustivel if n not in TROCAS and n not in FALHA} | {NOITE["V5"]}
-    avulsas = T.sample([n for n in NOITES if n not in FALHA and n not in combustivel and n not in TROCAS], 14)
+    avulsas = T.sample([n for n in NOITES if n not in FALHA and n not in combustivel and n not in contadas], 17)
+    esquecidas = set(avulsas[2:4] + avulsas[5:9])
+    comuns = [n for n in NOITES if n not in NOITE.values()]          # o guincho não sabe de falha de ônibus
+    guincho_tarde = {n for grupo in ([n for n in comuns if n in FALHA], [n for n in comuns if n not in FALHA])
+                     for n in T.sample(grupo, round(0.29 * len(grupo)))}
 
     for n in NOITES:
-        quem, noite = escala(n), []
+        quem, noite = escala(n), []                  # (saída, volta, milhas, motivo); motivo None: ninguém anotou
+        milha, minuto_ = RONDA["N. Hargrove" if n in TROCAS else quem]
+
+        def ronda(ini):
+            esqueceu = n not in contadas and T.random() < 0.03
+            noite.append((ini, ini + T.randint(*minuto_) * MIN, round(T.uniform(*milha), 1), None if esqueceu else "ronda"))
+
         if n in combustivel:
             ini = hora(n, 22, T.randint(4, 12))
             noite.append((ini, ini + T.randint(12, 17) * MIN, round(T.uniform(0.7, 0.9), 1), "combustível"))
             notas.append((n, ini + T.randint(5, 9) * MIN, quem if n not in TROCAS else "N. Hargrove"))
-        ini = hora(n, 22, T.randint(30, 38) if n in combustivel else T.randint(0, 14))
-        noite.append((ini, ini + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "ronda"))
+        ronda(hora(n, 22, T.randint(30, 38) if n in combustivel else T.randint(0, 14)))
         caso = next((v for v, d in NOITE.items() if d == n), None)
         meia = hora(n, 24, T.randint(26, 41))
-        if caso == "V4":
-            ini, fim = hora(n, 23, 50), hora(n, 25, 34)
-            noite.append((ini, fim, round(RUA_KM[caso] / MILHA + KIMBALL_IDA + KIMBALL_VOLTA + 0.2, 1), "jantar"))
+        if caso == "V1":                             # não anotou a saída
+            noite.append((hora(n, 23, 49), hora(n, 24, 36), round(2 * RUA_KM[caso] / MILHA + 0.1, 1), None))
+            meia = hora(n, 24, 52)
+        elif caso == "V3":                           # anotou uma ronda, e calou o que veio depois
+            noite.append((hora(n, 23, 41), hora(n, 24, 6), 1.5, "ronda"))
+            noite.append((hora(n, 24, 10), hora(n, 24, 44), round(2 * RUA_KM[caso] / MILHA + 0.1, 1), None))
+            meia = hora(n, 24, 58)
+        elif caso == "V4":                           # anotou tudo, com um recibo na mão
+            noite.append((hora(n, 23, 50), hora(n, 25, 34),
+                          round(RUA_KM[caso] / MILHA + KIMBALL_IDA + KIMBALL_VOLTA + 0.2, 1), "jantar"))
             meia = hora(n, 25, 49)
-        elif caso:
-            ini = hora(n, 23, {"V1": 49, "V3": 52, "V5": 47}[caso])
-            dura = {"V1": 47, "V3": 36, "V5": 41}[caso]
-            noite.append((ini, ini + dura * MIN, round(2 * RUA_KM[caso] / MILHA + 0.1, 1), "ronda"))
-            meia = ini + (dura + 14) * MIN
+        elif caso == "V5":                           # anotou, na folha com o nome de outro
+            noite.append((hora(n, 23, 47), hora(n, 24, 28), round(2 * RUA_KM[caso] / MILHA + 0.1, 1), "ronda"))
+            meia = hora(n, 24, 42)
         elif n in caronas:
             ini = hora(n, 23, T.randint(45, 54))
             dura = round(2 * caronas[n] / 38 * 60) + T.randint(4, 7)
-            noite.append((ini, ini + dura * MIN, round(2 * caronas[n] / MILHA + T.uniform(0.0, 0.3), 1), "ronda"))
+            noite.append((ini, ini + dura * MIN, round(2 * caronas[n] / MILHA + T.uniform(0.0, 0.3), 1),
+                          None if n in sem_nota else "ronda"))
             meia = max(meia, ini + (dura + 12) * MIN)
         elif n in ABORDAGENS:
             minuto, dura, milhas = ABORDAGENS[n]
-            noite.append((hora(n, 23, minuto), hora(n, 23, minuto + dura), milhas, "ronda"))
+            noite.append((hora(n, 23, minuto), hora(n, 23, minuto + dura), milhas, None if n in sem_nota else "ronda"))
         elif n in avulsas:
-            ini = hora(n, 23, T.randint(32, 58)) if avulsas.index(n) < 4 else hora(n, 25, T.randint(20, 55))
-            milhas = round(T.uniform(1.8, 6.5), 1)
+            ini = hora(n, 23, T.randint(32, 58)) if avulsas.index(n) < 7 else hora(n, 25, T.randint(20, 55))
+            milhas = round(T.uniform(1.9, 7.8), 1)
             fim = ini + round(milhas * MILHA / 34 * 60 + T.randint(6, 14)) * MIN
             motivo = T.choice(["lanche", "peça", "banco"]) if T.random() < 0.6 else "ronda"
-            noite.append((ini, fim, milhas, "peça" if quem == "O. Grady" else motivo))
+            noite.append((ini, fim, milhas, None if n in esquecidas else "peça" if quem == "O. Grady" else motivo))
             if ini.hour == 23:
                 meia = max(meia, fim + 9 * MIN)
-        noite.append((meia, meia + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "ronda"))
+        elif n not in contadas and T.random() < 0.09:      # uma ronda a mais, sem hora certa
+            ronda(hora(n, 23, T.randint(12, 48)))
+            meia = max(meia, noite[-1][1] + 9 * MIN)
+        ronda(meia)
         for h in (27, 29):
-            ini = hora(n, h, T.randint(0, 16))
-            noite.append((ini, ini + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "ronda"))
-        saidas["HY-2"] += [(quem, *s) for s in sorted(noite)]
+            ronda(hora(n, h, T.randint(0, 16)))
+        noite.sort(key=lambda s: s[0])
+        if n not in contadas:                        # manobras dentro do pátio
+            for _, fim, *_ in noite[:-1]:
+                if T.random() < 0.18:
+                    saidas["HY-2"].append((quem, fim + 2 * MIN, fim + 4 * MIN, T.choice([0.1, 0.1, 0.2]), None))
+        saidas["HY-2"] += [(quem, a, b, m, motivo if motivo != "ronda" else T.choices(["ronda", "Ronda", "ronda "], [8, 2, 1])[0])
+                           for a, b, m, motivo in noite]
+        if T.random() < (0.7 if (n + timedelta(days=1)).weekday() < 5 else 0.15):       # a folha só cobre a noite
+            saidas["HY-2"].append((quem, hora(n, 34), hora(n, 41), round(T.uniform(0.8, 14.0), 1), None))
 
-        # os outros veículos seguem a vida deles
-        t = hora(n, 18, T.randint(0, 70))
-        if n in NOITE.values():                      # quatro noites de trabalho comum para o guincho
-            cedo, noitinha, tarde = GUINCHO[caso]
-            for a, b in (cedo, noitinha, (23, T.randint(8, 22)), tarde):
-                ini = hora(n, a, b)
+        # o guincho: sai perto da meia-noite em quase um terço das noites, com ou sem falha de ônibus
+        def reboca(ini, milhas, dura, anotada=True):
+            servico = T.choice(["reboque", "pane", "chave trancada", "acidente"])
+            nome = T.choices(["C. Dugan", "Dugan", "Cal D."], [12, 3, 1])[0]
+            saidas["DT-1"].append((nome, ini, ini + dura * MIN, milhas, servico if anotada else None))
+            return ini + dura * MIN
+
+        if caso:                                     # quatro noites de trabalho comum
+            minuto, dura, milhas = MEIA_NOITE[caso]
+            reboca(hora(n, 23, minuto), milhas, dura)
+            for a, b in GUINCHO[caso]:
                 milhas = round(T.uniform(17, 26), 1)
-                fim = ini + round(milhas * MILHA / 42 * 60 + T.randint(30, 40)) * MIN
-                saidas["DT-1"].append(("C. Dugan", ini, fim, milhas, T.choice(["reboque", "pane", "acidente"])))
-            t = hora(n, 29)
-        while t < hora(n, 29):
-            milhas = round(T.uniform(4, 26), 1)
-            fim = t + round(milhas * MILHA / 42 * 60 + T.randint(18, 40)) * MIN
-            saidas["DT-1"].append(("C. Dugan", t, fim, milhas, T.choice(["reboque", "pane", "chave trancada", "acidente"])))
-            t = fim + T.randint(25, 200) * MIN
-        por = por_do_sol(n)
-        ini = por + T.randint(4, 14) * MIN
+                reboca(hora(n, a, b), milhas, round(milhas * MILHA / 42 * 60 + T.randint(30, 40)))
+        else:
+            t = hora(n, 18, T.randint(0, 70))
+            alvo = hora(n, 23, T.randint(40, 59)) if n in guincho_tarde else None
+            while t < hora(n, 29):
+                if alvo and t + 102 * MIN > alvo:
+                    t, alvo = alvo, None
+                milhas = round(T.uniform(4, 26), 1)
+                t = reboca(t, milhas, round(milhas * MILHA / 42 * 60 + T.randint(18, 40)), T.random() > 0.05)
+                t += T.randint(25, 200) * MIN
+                if alvo:
+                    t = min(t, alvo)
+        if T.random() < 0.5:
+            saidas["DT-1"].append(("", hora(n, 34), hora(n, 40), round(T.uniform(3, 40), 1), None))
+
+        ini = por_do_sol(n) + T.randint(4, 14) * MIN
         if n == date(2024, 11, 3):
             ini = hora(n, 17, 52)
-        quem = "L. Tate" if n.weekday() not in (1, 2) else "M. Osei"
-        saidas["SP-4"].append((quem, ini, ini + T.randint(48, 66) * MIN, round(T.uniform(14.2, 17.8), 1), "fechamento"))
+        nome = T.choices(["L. Tate", "Tate"], [5, 1])[0] if n.weekday() not in (1, 2) else T.choices(["M. Osei", "Osei"], [5, 1])[0]
+        saidas["SP-4"].append((nome, ini, ini + T.randint(48, 66) * MIN, round(T.uniform(14.2, 17.8), 1), "fechamento"))
+        if caso is None and T.random() < 0.45:
+            saidas["SP-4"].append(("", hora(n, 32), hora(n, 38), round(T.uniform(1.5, 18.0), 1), None))
         for h, quem in ((19, "D. Ruiz"), (23, "D. Ruiz"), (31, "P. Lyle")):
             ini = hora(n, h, T.randint(0, 9))
             saidas["SB-1"].append((quem, ini, ini + T.randint(24, 33) * MIN, round(T.uniform(5.8, 6.6), 1), "funcionários"))
         ini = hora(n, 28, T.randint(20, 40))
         saidas["RL-3"].append(("H. Moss", ini, ini + T.randint(70, 95) * MIN, round(T.uniform(10.5, 13.0), 1), "entrega"))
+        if T.random() < 0.6:
+            saidas["RL-3"].append(("", hora(n, 33), hora(n, 39), round(T.uniform(4, 30), 1), None))
 
     linhas = []
     odometro = {"HY-2": 41207.4, "DT-1": 118930.2, "SP-4": 60114.8, "SB-1": 87450.0, "RL-3": 73012.6}
@@ -629,10 +780,11 @@ def monta_veiculos():
     for veiculo, lista in saidas.items():
         o = odometro[veiculo]
         for quem, ini, fim, milhas, motivo in sorted(lista, key=lambda s: s[1]):
-            linhas.append((empresa[veiculo], veiculo, quem, txt(ini), txt(fim), round(o, 1), round(o + milhas, 1), motivo))
+            if motivo:
+                linhas.append((empresa[veiculo], veiculo, quem, txt(ini), txt(fim), round(o, 1), round(o + milhas, 1), motivo))
             o = round(o + milhas, 1)
     linhas.sort(key=lambda l: (l[3], l[1]))
-    return linhas, notas, caronas
+    return linhas, notas, caronas, sem_nota
 
 
 def monta_recibos(notas):
@@ -645,7 +797,7 @@ def monta_recibos(notas):
          for d, v in (((2025, 1, 31, 22, 54), 17.20), ((2025, 2, 7, 22, 51), 17.20), ((2025, 2, 21, 22, 58), 18.45),
                       ((2025, 3, 7, 22, 49), 17.20), ((2025, 5, 16, 22, 55), 17.90), ((2025, 8, 15, 22, 52), 17.90))]
     r += [
-        ("Neal Hargrove", "Interstate Travel Stop", kimball, papel(2025, 5, 15, 23, 58), 11.35, "sanduíche, café grande", "cartão de crédito"),
+        ("Neal Hargrove", "Interstate Travel Stop", kimball, papel(2025, 5, 15, 23, 58), 11.35, "sanduíche, café grande, para viagem", "cartão de crédito"),
         ("Neal Hargrove", "Jasper Hardware", "Jasper, TN", papel(2025, 9, 8, 15, 12), 42.80, "filtro, óleo", "cartão de crédito"),
         ("Neal Hargrove", "Interstate Travel Stop", kimball, papel(2025, 9, 29, 13, 5), 9.80, "café, revista", "dinheiro"),
         ("Otis Grady", "Cafeteria do Hospital St. Brendan", cidade, papel(2025, 8, 19, 23, 51), 6.75, "café, bolinho", "cartão de débito"),
@@ -676,10 +828,12 @@ def monta_recibos(notas):
 # ---------------------------------------------------------------- banco -----
 def main():
     atraso, ultimas = monta_viagens()
-    cartoes, valid, _ = monta_cartoes(atraso)
+    cartoes, valid, donos = monta_cartoes(atraso)
+    ultimas = apaga_chegadas(ultimas, valid)
+    cartoes, valid, *_ = estraga_cartoes(cartoes, valid, donos)
     casa = next((la, lo) for nome, _, _, la, lo in textos.LUGARES if nome == "Casa de Walter Boone")
     chamados, evitados = monta_chamados()
-    veiculos, notas, _ = monta_veiculos()
+    veiculos, notas, *_ = monta_veiculos()
 
     tabelas = {
         "vitimas": ("caso TEXT, nome TEXT, idade INTEGER, ocupacao TEXT, sumiu_em TEXT, achado_em TEXT, "
@@ -720,7 +874,7 @@ def main():
     con.commit()
     con.execute("VACUUM")
     con.close()
-    print("Chamados que cairiam na área da segurança particular:", evitados)
+    print("Chamados noturnos que cairiam na área da segurança particular:", evitados)
     print("Banco pronto:", BANCO)
 
 

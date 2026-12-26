@@ -4,11 +4,11 @@ Nesta pasta há cinco arquivos, um para cada pessoa que aceitou falar com você 
 
 | Arquivo | Quem é | Quantas respostas |
 |---|---|---|
-| [walter.md](walter.md) | Walter Boone, o homem do mapa | 8 |
-| [monica.md](monica.md) | Monica Okafor, irmã de Denise, por telefone | 6 |
-| [june.md](june.md) | June Albright, dona do quiosque de café | 8 |
-| [otis.md](otis.md) | Otis Grady, vigia da noite, segundas e terças | 7 |
-| [neal.md](neal.md) | Neal Hargrove, vigia da noite, de quarta a domingo | 6 |
+| [walter.md](walter.md) | Walter Boone, o homem do mapa | 5 |
+| [monica.md](monica.md) | Monica Okafor, irmã de Denise, por telefone | 4 |
+| [june.md](june.md) | June Albright, dona do quiosque de café | 5 |
+| [otis.md](otis.md) | Otis Grady, vigia da noite, segundas e terças | 5 |
+| [neal.md](neal.md) | Neal Hargrove, vigia da noite, de quarta a domingo | 4 |
 
 ## O que fazer
 
@@ -24,7 +24,9 @@ Se a sua IA não aceitar arquivos, copie o conteúdo e cole como primeira mensag
 
 ## O que esperar
 
-- **Cada pessoa responde um número fixo de perguntas.** Ela conta em voz alta ("resposta 3 de 8") e, no fim, encerra. Se for a pessoa que te perguntar alguma coisa, responder a ela não gasta nada.
+- **Cada pessoa responde um número fixo de perguntas.** Ela conta em voz alta ("resposta 3 de 5") e, no fim, encerra. Se for a pessoa que te perguntar alguma coisa, responder a ela não gasta nada.
+- **Uma pergunta por vez.** Se você mandar duas juntas, só a primeira é respondida.
+- **Ninguém oferece nada.** São poucas respostas, e uma pergunta larga gasta uma delas à toa. Quem chega com um registro na mão ouve outra conversa.
 - **Ninguém sabe o caso inteiro.** Fora do que ela sabe, a resposta é "não sei".
 - **Elas podem mentir**, e nem todas mentem. Nada do que uma pessoa disser é prova.
 - **Se você exigir a solução**, vai receber o que aquela pessoa acredita. Pelo menos uma delas acredita em algo errado.
@@ -32,7 +34,7 @@ Se a sua IA não aceitar arquivos, copie o conteúdo e cole como primeira mensag
 
 ## Antes de perguntar
 
-Leia de novo o depoimento escrito daquela pessoa, na tabela `depoimentos`. A entrevista serve para ir **além** dele: perguntar o que já está lá gasta uma resposta à toa.
+Faça primeiro as consultas. Depois leia de novo o depoimento escrito daquela pessoa, na tabela `depoimentos`. A entrevista serve para ir **além** dele: perguntar o que já está lá gasta uma resposta à toa.
 
 Traga a **data, a hora, o número e o nome da tabela**. Um exemplo inventado, de uma história que não é esta: *"a senhora disse que o cinema estava vazio, mas a bilheteria vendeu 212 ingressos naquela sessão. Quem eram essas pessoas?"* é uma pergunta. *"O que a senhora sabe?"* é uma resposta perdida.
 
@@ -40,7 +42,7 @@ E faça também perguntas pequenas, sobre a vida de cada um: como foi o dia, o q
 
 ## Se você não tem IA nenhuma
 
-Dá para fechar o caso sem as entrevistas. As cinco perguntas da sargento podem ser respondidas com os depoimentos escritos e os registros. As entrevistas confirmam, explicam e dão voz às pessoas, mas não carregam nenhuma prova sozinhas.
+Dá para fechar o caso sem as entrevistas. As quatro perguntas da sargento podem ser respondidas com os depoimentos escritos e os registros. As entrevistas confirmam, explicam e dão voz às pessoas, mas não carregam nenhuma prova sozinhas.
 
 Nesse caso, diga isso na sua entrega e responda com o que os registros mostram.
 

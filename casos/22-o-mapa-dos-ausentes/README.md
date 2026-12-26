@@ -2,9 +2,9 @@
 
 **Nível:** muito difícil · **Ferramentas:** SQL, Python e Power BI ou Tableau
 
-**Você vai praticar:** tudo o que aprendeu, e uma coisa que o curso ainda não pediu: investigar com um mapa
+**Você vai praticar:** investigar com um mapa, e com dados que chegaram do jeito que chegam no trabalho: sem limpeza e sem aviso
 
-**Este caso é um desafio.** Termine antes os Casos 01 a 21. Aqui não há aula: você recebe o banco, um [caderno](caderno.ipynb) quase em branco e as perguntas da sargento. Escolher a ferramenta e o caminho é parte do trabalho.
+**Este caso é um desafio, feito para ser difícil até para quem já usa as três ferramentas todo dia.** Termine antes os Casos 01 a 21. Aqui não há aula: você recebe o banco, um [caderno](caderno.ipynb) quase em branco e quatro perguntas abertas. Escolher a ferramenta e o caminho é parte do trabalho. Dizer "isto os registros não mostram" também.
 
 > **O que é real e o que não é:** a história é fictícia. As pessoas, as mortes, as empresas, as linhas de ônibus e o jornal foram inventados. Mas a **cidade existe**, as **ruas e as trilhas existem**, e o **calendário é de verdade**. Você pode, e deve, pesquisar sobre eles.
 
@@ -30,7 +30,7 @@ Na sexta-feira, dia 21, às dez da manhã, o xerife vai para a televisão dizer 
 
 **No seu computador:** baixe a pasta do caso, instale as bibliotecas com `pip install pandas matplotlib ipykernel` (se o Windows não achar o comando, use `py -m pip install pandas matplotlib ipykernel`) e abra o [caderno.ipynb](caderno.ipynb) no VS Code ou no JupyterLab.
 
-A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve pelo menos vinte horas, contando o painel, em seis ou sete dias.
+A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve umas trinta horas, contando o painel, e não faça tudo em um dia.
 
 > Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas` são para a sua IA ler, não você.
 
@@ -42,9 +42,9 @@ Você vai precisar das três. Uma resposta sem a conta que leva a ela não está
 
 | Ferramenta | O que ela faz neste caso | O que fica na entrega |
 |---|---|---|
-| **SQL** | Cruza as tabelas e conta | As consultas, no caderno |
-| **Python** | Desenha os mapas, mede distância e tempo, e testa o que pode ser coincidência | As contas e pelo menos três gráficos, sendo dois mapas, no caderno |
-| **Power BI ou Tableau** | Põe tudo no mesmo mapa e refaz a conta a cada clique | O arquivo do painel |
+| **SQL** | Limpa, cruza as tabelas e conta | As consultas, no caderno |
+| **Python** | Mede distância e tempo, compara padrões e testa o que pode ser coincidência | As contas e pelo menos três gráficos, sendo dois mapas, no caderno |
+| **Power BI ou Tableau** | Põe tudo no mesmo mapa e deixa mudar a hora, o dia e o lugar | O arquivo do painel |
 
 O [caderno](caderno.ipynb) abre o banco e o mapa, tem uma célula em branco para cada pergunta, e leva as tabelas para o painel.
 
@@ -52,33 +52,35 @@ O [caderno](caderno.ipynb) abre o banco e o mapa, tem uma célula em branco para
 
 O banco [caso22.db](caso22.db) tem quinze tabelas e cobre de 1º de maio de 2024 a 31 de outubro de 2025.
 
+> **Ninguém limpou estes dados.** Cada tabela veio do sistema de alguém, ou da mão de alguém, e entrou no banco como chegou. O que parecer errado pode ser defeito da máquina, preguiça de quem preencheu, ou a verdade. Descobrir qual dos três é trabalho seu, e a quarta pergunta da sargento é sobre isso.
+
 | Tabela | O que contém |
 |---|---|
 | `vitimas` | 6 linhas: `caso`, `nome`, `idade`, `ocupacao`, `sumiu_em`, `achado_em`, `latitude` e `longitude` de onde o corpo foi achado, e `causa` |
 | `pertences` | 35 linhas: `caso`, `item` e `observacao`. É tudo o que estava com cada pessoa |
-| `depoimentos` | 38 linhas: `depoimento`, `colhido_em`, `pessoa`, `papel` e `texto` |
+| `depoimentos` | 39 linhas: `depoimento`, `colhido_em`, `pessoa`, `papel` e `texto` |
 | `noticias` | 8 linhas do *Chattanooga Ledger*: `data`, `titulo` e `texto` |
 | `lugares` | 26 linhas: `lugar`, `tipo`, `descricao`, `latitude` e `longitude` |
 | `desaparecidos` | 66 linhas, uma por registro de desaparecimento: `registro`, `registrado_em`, `nome`, `idade`, `latitude_endereco`, `longitude_endereco`, `desfecho`, `encontrado_em`, `latitude_encontro` e `longitude_encontro` |
-| `chamados` | 1.400 linhas: `chamado`, `data_hora`, `tipo`, `latitude` e `longitude` |
+| `chamados` | 2.400 linhas: `chamado`, `data_hora`, `tipo`, `latitude` e `longitude` |
 | `achados_trilha` | 240 linhas, uma por objeto achado nas trilhas da cidade, dos dois lados do rio: `achado`, `data_hora`, `objeto`, `latitude`, `longitude` e `entregue_por` |
 | `paradas` | 74 linhas, uma por parada em cada linha de ônibus: `parada`, `linha`, `ordem`, `nome`, `latitude` e `longitude` |
-| `cartoes` | 718 linhas: `cartao`, `tipo`, `emissor` e `emitido_em` |
-| `validacoes` | 18.879 linhas: `cartao`, `data_hora`, `linha` e `parada` |
+| `cartoes` | 730 linhas: `cartao`, `tipo`, `emissor` e `emitido_em` |
+| `validacoes` | 19.290 linhas: `cartao`, `data_hora`, `linha` e `parada` |
 | `ultimas_viagens` | 2.745 linhas, uma por linha de ônibus e por noite: `noite`, `linha`, `saida_prevista`, `saida_real`, `chegada_prevista` e `chegada_real` |
 | `empresas` | 5 linhas: `empresa`, `ramo`, `lugar`, `veiculo`, `descricao` e `como_registra` |
-| `saidas_veiculos` | 7.267 linhas, uma por saída: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
-| `recibos` | 33 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
+| `saidas_veiculos` | 7.113 linhas, uma por saída que alguém anotou: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
+| `recibos` | 35 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
 
 Como os registros funcionam:
 
 - **O endereço** em `desaparecidos` é o da casa de quem sumiu, copiado do documento. Onde a pessoa foi **vista pela última vez**, e a que horas, ninguém pôs em tabela nenhuma: está nos depoimentos, em palavras. A tabela `lugares` ajuda a transformar as palavras em pontos no mapa.
 - **`sumiu_em`** é a data que a polícia anotou, na primeira conversa com quem deu falta.
-- **Os chamados** são um sorteio de 1.400 ligações ao 911, o telefone de emergência, atendidas pela central da cidade.
+- **Os chamados** são um sorteio de 2.400 ligações ao 911, o telefone de emergência, atendidas pela central da cidade.
 - **O ônibus.** São cinco linhas, todas as noites do ano com o mesmo horário. A tabela `validacoes` traz os embarques das três últimas viagens de cada linha. O passageiro encosta o cartão ao **entrar**, em cada ônibus que pega, e não encosta ao sair. `ordem` diz a sequência das paradas, e uma parada pode servir a mais de uma linha.
 - **Os cartões** comuns são comprados em máquina e não têm nome. As empresas também dão cartões aos funcionários.
-- **`ultimas_viagens`** traz só a última viagem da noite: quando ela saiu da primeira parada e quando chegou à última.
-- **Os veículos.** Em outubro, a força-tarefa pediu os registros de cinco empresas que rodam à noite. Quem preenche é o motorista. O hodômetro está em **milhas**.
+- **`ultimas_viagens`** traz só a última viagem da noite: quando ela saiu da primeira parada e quando chegou à última. Quem anota é o fiscal, à mão. `validacoes` vem das máquinas de dentro dos ônibus.
+- **Os veículos.** Em outubro, a força-tarefa pediu os registros de cinco empresas que rodam à noite. Quem preenche é o motorista, e só o serviço da noite: de dia os veículos também rodam, e isso ninguém mandou. O hodômetro, o contador do painel do carro, está em **milhas**.
 - **Os recibos** foram entregues pelas próprias pessoas ou pedidos às lojas. `impresso` é o que está no papel, do jeito que a máquina de cada loja imprime: mês primeiro, e `AM` ou `PM` no fim.
 - **O que não existe:** os registros das operadoras de telefone dependem de um juiz e não chegam antes de sexta. O laboratório não achou nada que aponte alguém.
 
@@ -86,12 +88,12 @@ O [mapa-fundo.png](mapa-fundo.png) é um mapa da cidade para você pôr os seus 
 
 ## Os depoimentos
 
-Neste caso eles são metade da investigação. São 38, colhidos por gente diferente, ao longo de quinze meses, e nenhum foi cruzado com outro.
+Eles dizem para onde olhar, e não a quem culpar. São 39, colhidos por gente diferente, ao longo de quinze meses, e nenhum foi cruzado com outro.
 
 - **Quase todos dizem a verdade que conhecem.** Isso não quer dizer que estejam certos: gente séria erra data, hora e lugar.
 - **Alguns mentem**, e nem todo mundo que mente fez alguma coisa.
 - **Data e lugar vêm como as pessoas falam**: um feriado, um aniversário, uma parede pintada. Transformar isso em dia, hora e ponto no mapa é trabalho seu.
-- Leia todos uma vez antes de consultar qualquer tabela. E leia de novo no meio do caminho: vários só fazem sentido depois.
+- **Nenhum depoimento basta.** Se a sua conclusão ficar de pé só com o que as pessoas disseram, desconfie dela.
 
 ## As entrevistas
 
@@ -99,40 +101,39 @@ Cinco pessoas aceitaram falar com você de novo: Walter Boone, Monica Okafor, Ju
 
 **Como funciona:** envie **um arquivo por conversa** para a sua IA, seja ela paga ou gratuita, e converse. Envie sem ler: o arquivo diz como aquela pessoa reage, e ler antes estraga a conversa. Leia o [como-usar.md](entrevistas/como-usar.md) antes.
 
-As regras do jogo são as do Caso 21: cada pessoa responde um número fixo de perguntas, ninguém sabe o caso inteiro, elas podem mentir, e **nada se resolve só com entrevista**. Não precisa das cinco.
+As regras são as do Caso 21, com menos respostas: cada pessoa atende quatro ou cinco perguntas, ninguém sabe o caso inteiro, elas podem mentir, e **nada se resolve só com entrevista**. Quem chega sem um registro na mão sai sem nada. Deixe para depois das consultas. Não precisa das cinco.
 
 ## O que a sargento precisa saber
 
-Responda na ordem que quiser:
+São quatro perguntas. Nenhuma diz por onde começar.
 
-1. **O mapa.** Os seis pontos ficam juntos, e a casa de Walter Boone fica no meio deles. O xerife diz que isso o acusa. Acusa? Mostre com um mapa e com uma conta.
-2. **As mortes.** O xerife vai dizer "assassino em série". O que liga essas mortes, se é que alguma coisa liga? O que você afirmar, mostre em Python que não é coincidência, e explique a conta. Diga também o que os registros mostram sobre cada uma das seis.
-3. **O lugar.** O jornal marcou onde cada pessoa foi achada. Falta o lugar que importa: onde tudo começou. Aponte no mapa e diga como chegou lá.
-4. **Os álibis.** Confira o de Walter Boone para a noite de Hannah Boyd, e todos os outros que aparecerem nos depoimentos. Mostre a linha do tempo, com a hora de cada registro.
-5. **O nome.** Se os registros sustentarem algum nome, diga qual, com que provas e até onde elas vão. Se não sustentarem, diga isso. Depois escreva o que pode ser dito na televisão na sexta-feira, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
+1. **O que o xerife vai dizer.** São três afirmações: que as seis pessoas foram mortas pela mesma mão, que o mapa mostra onde essa pessoa mora, e que ela é Walter Boone. Quais ficam de pé? Para cada uma, traga a conta, e diga que registro mudaria a sua resposta.
+2. **A última noite.** Para cada uma das seis pessoas: onde ela esteve, a que horas, e onde a história dela muda de rumo. Ao lado de cada linha, escreva se está **provado**, se é **provável** ou se **não dá para saber**.
+3. **A sexta-feira.** Os registros sustentam algum nome? Se sustentam, diga qual, com que provas, e escreva você mesmo a melhor defesa que essa pessoa teria. Diga também quem mais poderia ser, e por que não é. Depois, o que pode ser dito na televisão, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
+4. **Os dados.** O que está errado, repetido ou faltando neste banco? Como você descobriu, o que fez com cada defeito, e que conclusão teria saído errada se você não tivesse visto?
 
-**A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. Nem tudo o que você precisa saber está no banco: quando usar um fato de fora, traga a fonte. E um registro estranho só vale alguma coisa se você mostrar que ele **não** acontece nas outras noites.
+**A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. Nem tudo o que você precisa saber está no banco: quando usar um fato de fora, traga a fonte. E, se chamar alguma coisa de estranha, mostre com que frequência ela acontece nas outras noites.
 
 ## O seu painel
 
 Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página**, para a sargento abrir na reunião de quinta-feira:
 
 - o centro da página é **um mapa** com mais de uma camada, e quem abre pode ligar e desligar cada uma. O visual de mapa do Power BI só funciona com conta de trabalho ou de escola. Se a sua é pessoal, ou se você não tem nenhuma, veja os outros caminhos em [mapa-no-painel.md](mapa-no-painel.md): valem igual;
-- quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros. São medidas ou campos calculados, nunca números colados;
+- quem abre escolhe um lugar da lista `lugares`, e o painel diz **quantos chamados, quantos embarques e quantos objetos achados** há num raio de 500 metros. São medidas ou campos calculados, nunca números colados, e feitas sobre os dados **já tratados**;
 - tem filtro de hora do dia e de dia da semana;
-- alguém de fora deve entender a mensagem principal em **um minuto**;
+- alguém de fora deve entender a mensagem principal em **um minuto**, e ela deve ser alguma coisa que só o mapa mostra;
 - nada de acusação na página: só o que os registros mostram.
 
 **A prova do clique.** Na reunião, cada um vai perguntar uma coisa, e ninguém espera você voltar ao caderno. Com o painel aberto, responda só clicando, e anote os quatro valores na entrega. O dia da semana é o da data do registro: 0h10 de sábado já é sábado.
 
 1. O gerente do Hotel Marlow: "Quantos chamados houve num raio de 500 metros da gente? E só entre as 22h e as 4h?"
 2. O guarda do parque: "Quantos objetos foram achados num raio de 500 metros do estacionamento de Cravens? E quantos desses foi o Walter que entregou?"
-3. A coordenadora dos ônibus: "Quantos embarques a linha 4 teve às sextas-feiras?"
+3. A coordenadora dos ônibus: "Quantos embarques a linha 4 teve às sextas-feiras?" Cada embarque conta uma vez.
 4. O xerife: "De todos os lugares da lista, qual tem mais chamados num raio de 500 metros, e quantos?"
 
 ## O que entregar
 
-1. **Uma conclusão de até duas páginas**, em texto, respondendo às cinco perguntas, com as fontes. As listas dos itens 4 e 5 vão à parte, e não contam nessas páginas. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
+1. **Uma conclusão de até duas páginas**, em texto, respondendo às três primeiras perguntas, com as fontes. A resposta da quarta vai em uma tabela, à parte, junto com as listas dos itens 4 e 5: não contam nessas páginas. Ao lado de cada número, diga de que pergunta do caderno ele saiu.
 2. **O caderno**, com as consultas, as contas e os gráficos. Quem clicar em **Executar tudo** tem que chegar aos mesmos números.
 3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique. Se abriu a pasta de socorro, diga o que abriu.
 4. **Os depoimentos que você usou**, com o que cada um virou: que dia, que hora, que ponto no mapa. Diga também quais você descartou, e por quê.

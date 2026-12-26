@@ -19,6 +19,37 @@ INSERT INTO retiradas VALUES ('Ana',  '2025-05-03 08:20'), ('Bia',  '2025-05-03 
 São os pedidos por telefone e as retiradas no balcão de uma padaria.
 
 <details>
+<summary><b>Conferir se uma junção perdeu ou inventou linhas</b>: contar antes e depois</summary>
+
+Cada balconista digita o bairro do seu jeito:
+
+```python
+ensaio.executescript("""
+CREATE TABLE bairros (bairro TEXT, entregador TEXT);
+CREATE TABLE entregas (bairro TEXT, dia TEXT, paes INTEGER);
+INSERT INTO bairros  VALUES ('Centro', 'Davi'), ('Norte', 'Elis');
+INSERT INTO entregas VALUES ('Centro', '2025-05-03', 20), ('Norte', '2025-05-03', 12), ('Norte', '2025-05-03', 12),
+                            ('CENTRO', '2025-05-04', 25), ('Norte ', '2025-05-04', 9);
+""")
+pd.read_sql("""
+SELECT (SELECT count(*) FROM entregas)                                       AS entregas,
+       (SELECT count(*) FROM entregas e JOIN bairros b ON b.bairro = e.bairro) AS juntaram,
+       (SELECT count(*) FROM entregas e JOIN bairros b
+        ON lower(b.bairro) = lower(trim(e.bairro)))                          AS agora_sim,
+       (SELECT count(*) FROM (SELECT DISTINCT * FROM entregas))              AS sem_repetir
+""", ensaio)
+```
+
+São 5 entregas, e só 3 se juntam. Nenhum erro aparece: o `JOIN` joga fora em silêncio o que não encontra par. O `trim` tira os espaços das pontas, o `lower` põe tudo em minúsculas, e as 5 voltam. O `DISTINCT` mostra que uma entrega entrou duas vezes. Antes de apagar uma repetida, pergunte se duas entregas iguais podem ter mesmo acontecido.
+</details>
+
+<details>
+<summary><b>Achar o que está em branco</b>: <code>IS NULL</code></summary>
+
+Um campo vazio não é zero, e não é igual a nada, nem a outro vazio. `WHERE hora = NULL` nunca devolve linha nenhuma: o certo é `WHERE hora IS NULL`. E cuidado com as comparações: `hora > '08:00'` também deixa de fora quem está em branco, sem avisar. Conte os vazios antes de comparar qualquer coisa.
+</details>
+
+<details>
 <summary><b>Comparar uma linha com a anterior</b>: <code>LAG</code></summary>
 
 Quanto o pedido da Ana mudou de um dia para o outro? O `LAG` traz o valor da linha de antes, dentro do grupo que você escolher:
@@ -31,7 +62,7 @@ FROM pedidos
 """, ensaio)
 ```
 
-A primeira linha de cada cliente fica vazia, porque não há anterior. A explicação completa está no [Caso 04](../../04-o-pao-de-queijo-salgado/README.md).
+A primeira linha de cada cliente fica vazia, porque não há anterior. O mesmo comando acha o que falta em uma sequência: se as notas são numeradas, a diferença entre uma e a anterior tem que ser 1. A explicação completa está no [Caso 04](../../04-o-pao-de-queijo-salgado/README.md).
 </details>
 
 <details>
