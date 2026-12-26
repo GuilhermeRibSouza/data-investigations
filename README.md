@@ -48,4 +48,4 @@ O curso está em construção, e novos casos serão publicados aqui.
 
 ---
 
-**In English:** cases 01 to 21 are also available in English. [Start here](en/README.md).
+**In English:** cases 01 to 22 are also available in English. [Start here](en/README.md).

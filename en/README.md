@@ -31,8 +31,11 @@ You don't need to know how to program. Open the first case and follow the instru
 | [19: The oven in 302](cases/19-the-oven-in-302/README.md) | SQL, Python and Power BI or Tableau | Advanced |
 | [20: The corn that stepped out of line](cases/20-the-corn-that-stepped-out-of-line/README.md) | SQL, Python and Power BI or Tableau | Hard |
 | [21: What the ice took](cases/21-what-the-ice-took/README.md) | SQL, Python and Power BI or Tableau | Very hard |
+| [22: The map of the missing](cases/22-the-map-of-the-missing/README.md) | SQL, Python and Power BI or Tableau | Very hard |
 
 From Case 21 on, the cases are longer, and you also **talk to the people involved**: the case brings one file per person, which you send to your own AI, and the clues come from the right questions.
+
+From Case 22 on there is no lesson: each case is a **challenge**, with the database, a blank notebook and the questions. For anyone who gets stuck and wants to give up, there is a help folder with nudges, not answers.
 
 The course is under construction, and new cases will be published here.
 
