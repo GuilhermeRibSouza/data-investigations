@@ -5,14 +5,14 @@ Esta pasta é para quando você já tentou e quer desistir. Se ainda não chegou
 ## Antes de abrir qualquer coisa
 
 1. Levante e fique uma hora sem olhar para o caso.
-2. Releia os 38 depoimentos, do primeiro ao último, sem consultar tabela nenhuma.
+2. Releia os 39 depoimentos, do primeiro ao último, sem consultar tabela nenhuma.
 3. Escreva em uma frase o que está te travando. *"Não sei o que fazer"* ainda não é uma frase: é *"não sei o que procurar"*, ou *"sei o que procurar, e não sei escrever a consulta"*?
 
 A resposta diz qual arquivo abrir:
 
 | O que te trava | Abra |
 |---|---|
-| Não sei o que procurar | [empurroes.md](empurroes.md). Há dois para cada pergunta da sargento, e nenhum deles responde |
+| Não sei o que procurar | [empurroes.md](empurroes.md). Há dois para cada pergunta da sargento, um que serve para todas e um para quando ela devolve o seu pedido, e nenhum deles responde |
 | Sei o que quero, e não sei fazer em SQL | [sql.md](sql.md) |
 | Sei o que quero, e não sei fazer em Python | [python.md](python.md) |
 | Sei o que quero, e não sei fazer no Power BI ou no Tableau | [painel.md](painel.md) |

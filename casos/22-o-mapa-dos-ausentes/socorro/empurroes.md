@@ -1,13 +1,13 @@
 # Empurrões
 
-Dois para cada pergunta da sargento. São perguntas, e não respostas. Abra o primeiro, volte ao caso, e só abra o segundo se nada mudar em uma hora.
+Dois para cada pergunta da sargento, e dois no fim: um para quando você achar que já entendeu, e um para quando ela devolver o seu pedido. São perguntas, e não respostas. Abra o primeiro, volte ao caso, e só abra o segundo se nada mudar em uma hora.
 
-## 1. O mapa
+## 1. O que o xerife vai dizer
 
 <details>
 <summary>Primeiro empurrão</summary>
 
-O mapa responde a uma pergunta. Escreva qual é. Agora escreva a pergunta que a força-tarefa acha que ele responde. São a mesma?
+São três frases, e cada uma responde a uma pergunta diferente. Escreva as três perguntas. Alguma das frases depende de outra para ser verdade?
 </details>
 
 <details>
@@ -16,7 +16,7 @@ O mapa responde a uma pergunta. Escreva qual é. Agora escreva a pergunta que a 
 "Perto" é muito ou é pouco? Para saber, falta alguma coisa com que comparar. O que mais, neste banco, tem latitude e longitude?
 </details>
 
-## 2. As mortes
+## 2. A última noite
 
 <details>
 <summary>Primeiro empurrão</summary>
@@ -27,47 +27,49 @@ Escolha uma pessoa só. Escreva como era uma noite comum dela, hora por hora, co
 <details>
 <summary>Segundo empurrão</summary>
 
-O jornal fez uma lista com seis nomes. Quem disse que a lista está certa? E quem anotou cada data, e a partir do que alguém falou?
+O seu mapa mostra vinte e quatro horas de uma vez. As seis pessoas viveram isso tudo ao mesmo tempo?
 </details>
 
-## 3. O lugar
+## 3. A sexta-feira
 
 <details>
 <summary>Primeiro empurrão</summary>
 
-Você sabe onde cada pessoa foi achada, e os depoimentos contam onde ela foi vista. Entre um lugar e outro, o que os registros mostram?
+Ao lado de cada coisa estranha que você achou, escreva em quantas outras datas ela acontece. As que sobram têm alguma coisa em comum?
 </details>
 
 <details>
 <summary>Segundo empurrão</summary>
 
-Releia o que diz Edna Marsh. Ela está falando de bairros. Como se mede, com estas tabelas, o que ela descreve?
+Separe os registros em dois montes: os que uma pessoa escreveu, e os que uma máquina contou sozinha. Os dois montes contam a mesma história?
 </details>
 
-## 4. Os álibis
+## 4. Os dados
 
 <details>
 <summary>Primeiro empurrão</summary>
 
-Faça a linha do tempo de uma noite com todas as fontes, inclusive as mensagens de celular. Alguma coisa acontece antes do que deveria?
+Escolha duas tabelas que falam do mesmo momento. Elas concordam sempre, ou só em alguns meses?
 </details>
 
 <details>
 <summary>Segundo empurrão</summary>
 
-Todo registro foi feito por alguém, ou por uma máquina, em algum lugar. Para cada hora da sua linha do tempo, pergunte onde ela foi anotada.
+Conte as linhas antes e depois de cada junção. Quando o número muda e você não esperava, quem sumiu?
 </details>
 
-## 5. O nome
+## Quando você já tem uma explicação
 
 <details>
-<summary>Primeiro empurrão</summary>
+<summary>Um empurrão para qualquer uma das quatro</summary>
 
-Ao lado de cada coisa estranha que você achou, escreva em quantas outras noites ela acontece. As que sobram têm alguma coisa em comum?
+Suponha que ela está certa. Que outro registro, ou que outra pessoa, deveria mostrar a mesma coisa? Escreva o que você espera encontrar antes de olhar, e só então vá olhar.
 </details>
 
-<details>
-<summary>Segundo empurrão</summary>
+## Quando a sargento devolve o seu pedido
 
-Um papel diz quem **deveria** estar em um lugar. Que outro papel diz quem **estava**?
+<details>
+<summary>Um empurrão, e só um</summary>
+
+Ponha-se no lugar do juiz, que nunca ouviu falar do caso. Um número sozinho é grande ou é pequeno? Leve também aquilo com que ele se compara.
 </details>
