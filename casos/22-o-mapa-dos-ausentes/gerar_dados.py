@@ -13,19 +13,24 @@ Assim um registro nunca desmente o outro por acidente: o que não bate é o que 
 caso esconde. Só no fim, quando a história já está pronta, cada sistema estraga os
 dados do seu jeito: um relógio que não voltou a hora, cartões trocados, linhas
 repetidas, chegadas em branco, saídas que ninguém anotou, folhas sem assinatura,
-números copiados errado. O hodômetro não esquece.
+números copiados errado. O hodômetro não esquece. E, no último passo, os nomes, as senhas
+e os recibos dos vigias saem do banco e vão para o kessler.dat, trancados.
 Depois de gerar, rode o verificar.py, que tenta derrubar o gabarito.
 """
 
 import bisect
+import csv
+import io
 import json
 import math
 import os
 import random
+import re
 import sqlite3
 from datetime import date, datetime, timedelta
 
 import textos
+import trancados
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BANCO = os.path.join(AQUI, "caso22.db")
@@ -649,7 +654,9 @@ MEIA_NOITE = {NOITE["V1"]: (46, 55, 11.8), NOITE["V3"]: (51, 38, 9.4), NOITE["V4
               NOITE["V5"]: (44, 32, 5.0), KAYLA: (37, 49, 8.7), SUPER_BOWL: (45, 41, 9.9)}
 NA_GARAGEM = {date(2024, 11, 27), date(2025, 4, 20), CARONA_BOA}      # nestas o guincho não podia ser
 SENHA = {"N. Hargrove": "4471", "O. Grady": "2068", "B. Kemp": "3950"}
-ASSINA = {"N. Hargrove": ["N. Hargrove", "Hargrove", "NH"], "O. Grady": ["O. Grady", "Grady", "OG"], "B. Kemp": ["B. Kemp", "Kemp", "BK"]}
+# no alto da folha vai o número do crachá, e cada um escreve de um jeito
+ASSINA = {"N. Hargrove": ["117", "0117", "HY-117"], "O. Grady": ["204", "0204", "HY-204"], "B. Kemp": ["231", "0231", "HY-231"]}
+COBERTOS = {"HY-2", "SB-1", "RL-3"}            # três empresas cobriram o nome de quem dirigiu
 # (milhas, minutos) de uma ronda comum: cada vigia tem o seu jeito de dar a volta no pátio
 RONDA = {"O. Grady": ((1.2, 1.5), (17, 21)), "N. Hargrove": ((1.4, 1.8), (20, 26)), "B. Kemp": ((1.3, 1.6), (18, 24))}
 
@@ -873,6 +880,39 @@ def monta_recibos(notas):
             for i, (pessoa, loja, onde, t, valor, itens, como) in enumerate(r, 1)]
 
 
+# ------------------------------------------------- o que Kessler guarda -----
+DE_QUEM = {"Neal Hargrove": "117", "Otis Grady": "204"}
+
+
+def csv_de(colunas, linhas):
+    saida = io.StringIO()
+    csv.writer(saida, lineterminator="\n").writerows([colunas, *linhas])
+    return saida.getvalue()
+
+
+def separa(veiculos, recibos):
+    """O banco sai com os nomes e as senhas cobertos. O resto vai para a gaveta da sargento."""
+    folhas = {}
+    for l in veiculos:
+        if l[1] == "HY-2":
+            n = (datetime.strptime(l[3], "%Y-%m-%d %H:%M") - timedelta(hours=12)).date()
+            folhas.setdefault(n, l[2])
+    abertos = [(*l[:2], "[coberto]", *l[3:]) if l[1] in COBERTOS else l for l in veiculos]
+    extrato = [(r[0], r[4], r[7].split("senha ")[1]) for r in recibos if "senha " in r[7]]
+    guardados = {c: [] for c in DE_QUEM.values()}
+    for r in recibos:                          # o advogado cobriu tudo, menos as iniciais de quem pagou com cartão
+        if r[1] in DE_QUEM:
+            iniciais = ", titular " + " ".join(p[0] + "." for p in r[1].split()) if "cartão" in r[7] else ""
+            guardados[DE_QUEM[r[1]]].append((r[0], f"vigia, crachá {DE_QUEM[r[1]]}", *r[2:7], r[7] + iniciais))
+    a_vista = [(*r[:7], re.sub(r"senha \d+", "senha [coberta]", r[7])) for r in recibos if r[1] not in DE_QUEM]
+    colunas = ["recibo", "pessoa", "estabelecimento", "cidade", "impresso", "valor_usd", "itens", "pagamento"]
+    gaveta = trancados.tranca_tudo(
+        csv_de(["folha", "noite", "cracha"], [(f"H{i:03d}", n.strftime("%m/%d/%Y"), c) for i, (n, c) in enumerate(sorted(folhas.items()), 1)]),
+        csv_de(["recibo", "impresso", "senha"], extrato),
+        {c: csv_de(colunas, l) for c, l in guardados.items()})
+    return abertos, a_vista, gaveta
+
+
 # ---------------------------------------------------------------- banco -----
 def main():
     atraso, ultimas = monta_viagens()
@@ -882,6 +922,7 @@ def main():
     casa = next((la, lo) for nome, _, _, la, lo in textos.LUGARES if nome == "Casa de Walter Boone")
     chamados, evitados = monta_chamados()
     veiculos, notas, *_ = monta_veiculos()
+    veiculos, recibos, gaveta = separa(veiculos, monta_recibos(notas))
 
     tabelas = {
         "vitimas": ("caso TEXT, nome TEXT, idade INTEGER, ocupacao TEXT, sumiu_em TEXT, achado_em TEXT, "
@@ -910,7 +951,7 @@ def main():
         "saidas_veiculos": ("empresa TEXT, veiculo TEXT, motorista TEXT, saida TEXT, volta TEXT, "
                             "hodometro_saida REAL, hodometro_volta REAL, motivo TEXT", veiculos),
         "recibos": ("recibo TEXT, pessoa TEXT, estabelecimento TEXT, cidade TEXT, impresso TEXT, valor_usd REAL, "
-                    "itens TEXT, pagamento TEXT", monta_recibos(notas)),
+                    "itens TEXT, pagamento TEXT", recibos),
     }
     if os.path.exists(BANCO):
         os.remove(BANCO)
@@ -922,6 +963,8 @@ def main():
     con.commit()
     con.execute("VACUUM")
     con.close()
+    with open(os.path.join(AQUI, "kessler.dat"), "w", encoding="utf-8", newline="\n") as arquivo:
+        arquivo.write(gaveta)
     print("Chamados noturnos que cairiam na área da segurança particular:", evitados)
     print("Banco pronto:", BANCO)
 

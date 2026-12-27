@@ -66,7 +66,7 @@ LUGARES = [
 EMPRESAS = [
     ("Halloran Yards", "pátio de contêineres, com segurança própria", "Halloran Yards", "HY-2",
      "caminhonete branca, barra de luz âmbar no teto",
-     "folha por noite, com hora, hodômetro e motivo"),
+     "folha por noite, com hora, hodômetro e motivo; o nome de quem dirigiu veio coberto"),
     ("Dugan Towing", "guincho", "Dugan Towing", "DT-1",
      "caminhonete-guincho branca, barra de luz âmbar no teto",
      "caderno do motorista, com hora, hodômetro e tipo de serviço"),
@@ -74,9 +74,9 @@ EMPRESAS = [
      "caminhonete branca, barra de luz âmbar no teto",
      "ficha de fechamento dos estacionamentos"),
     ("Hospital St. Brendan", "van dos funcionários", "Hospital St. Brendan", "SB-1",
-     "van azul, com o nome do hospital", "planilha do turno"),
+     "van azul, com o nome do hospital", "planilha do turno; o nome de quem dirigiu veio coberto"),
     ("River City Linen", "entrega de roupa de cama", "River City Linen", "RL-3",
-     "furgão branco, sem luz no teto", "romaneio de entrega"),
+     "furgão branco, sem luz no teto", "romaneio de entrega; o nome de quem dirigiu veio coberto"),
 ]
 
 # (colhido em, pessoa, papel, texto)

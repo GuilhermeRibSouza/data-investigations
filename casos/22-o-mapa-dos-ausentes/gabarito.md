@@ -7,8 +7,8 @@
 1. **O que o xerife vai dizer.** Nenhuma das três afirmações fica de pé. São **quatro** mortes ligadas, uma queda e um crime à parte. O mapa mostra onde as pessoas caminham, e não onde mora alguém. E Walter Boone jantava em outro fuso horário quando Hannah Boyd escreveu a última mensagem.
 2. **A última noite.** Marcus Tillery, Hannah Boyd, Denise Okafor e Peter Lindqvist pegaram o último ônibus da linha 6 em noites em que ele chegou depois de o último 9 sair. Isso acontece em **43 de 549 noites**. Quatro em quatro, por acaso, é uma chance em **30 mil**. Os quatro ficaram a pé na **Broad St com a W 27th St**.
 3. **O lugar.** Perto daquele ponto há 34 chamados ao 911 de dia. Das nove e meia da noite às seis da manhã, **nenhum**. O terreno daquela esquina é um pátio com segurança própria.
-4. **O nome.** As provas apontam para **Neal Hargrove**, vigia da noite do Halloran Yards. Nenhum depoimento diz o nome dele: ele está nas assinaturas das folhas do caminhão. As folhas parecem limpas nas quatro noites. Quem conta o resto é o **hodômetro**.
-5. **Os dados.** Um relógio que não voltou a hora, um código que mudou, linhas repetidas, cartões trocados, chegadas em branco, folhas sem assinatura e viagens que ninguém anotou. Quase todos esses defeitos, sozinhos, escondem uma parte da resposta ou acusam a pessoa errada.
+4. **Quem.** As provas apontam para o **crachá 117**, um vigia da noite do Halloran Yards. As saídas do caminhão parecem limpas nas quatro noites, e quem conta o resto é o **hodômetro**. Com essa conta, Kessler abre as folhas, e as folhas têm número, e não nome. O nome é **Neal Hargrove**, e só uma pessoa o diz: June Albright.
+5. **Os dados.** Um relógio que não voltou a hora, um código que mudou, linhas repetidas, cartões trocados, chegadas em branco, folhas sem número e viagens que ninguém anotou. Quase todos esses defeitos, sozinhos, escondem uma parte da resposta ou acusam a pessoa errada.
 
 ---
 
@@ -24,8 +24,8 @@ Ela é a última da lista e a primeira a resolver. Quem deixou para o fim refez 
 | **Cartões trocados** | Um cartão para, e dias depois outro começa no mesmo ponto, na mesma viagem, nos mesmos dias da semana | Tratar os dois como a mesma pessoa | Peter parece ter sumido em março. E quatro passageiros vivos parecem vítimas |
 | **Chegadas em branco** em `ultimas_viagens` | 44 linhas, 12 delas da linha 6. Uma é a da noite de Marcus | Descobrir a chegada por outro caminho | Marcus fica fora da série |
 | **Saídas que ninguém anotou** | O hodômetro de uma saída não começa onde o da anterior acabou | Medir as milhas entre duas leituras, e não as saídas escritas | O caminhão parece parado na noite de Marcus |
-| **A mesma coisa escrita de vários jeitos**: `ronda`, `Ronda`, `ronda ` com espaço; `N. Hargrove`, `Hargrove`, `NH` | `GROUP BY` devolve grupos demais | Padronizar antes de contar | Um vigia vira três, e nenhum deles parece fazer muita coisa |
-| **Folhas sem assinatura** | Em 26 noites do Halloran Yards, o campo `motorista` está vazio. Uma delas é a de Marcus | Olhar o dia da semana e o tamanho das rondas | A noite de Marcus fica sem ninguém |
+| **A mesma coisa escrita de vários jeitos**: `ronda`, `Ronda`, `ronda ` com espaço; e, nas folhas que Kessler entrega, `117`, `0117`, `HY-117` | `GROUP BY` devolve grupos demais | Padronizar antes de contar | Um vigia vira três, e nenhum deles parece fazer muita coisa |
+| **Folhas sem número** | Em 26 noites do Halloran Yards, a coluna `cracha` das folhas está vazia. Uma delas é a de Marcus | Olhar o dia da semana e o tamanho das rondas | A noite de Marcus fica sem ninguém |
 | **Hodômetro copiado errado** | Onze vezes a leitura seguinte é **menor** que a anterior, e uma ronda de meia hora parece ter 451,7 milhas | Dois algarismos trocados de lugar: vale a leitura da linha seguinte | As viagens que chamam mais atenção são as que não aconteceram |
 | **A data de Peter**, em `vitimas` | O porteiro falou em "meia-noite de quarta-feira, dia 20", e a polícia anotou dia 20 | Usar **terça, 19 de agosto** | Três noites raras em vez de quatro |
 
@@ -326,7 +326,7 @@ Em **44%** dos sorteios, seis luvas "acusam" o Walter a menos de 500 metros. Cai
 - **"Cinco das seis vítimas moravam a poucos minutos dele."** Quatro delas moravam na **linha 9**. É a única pista boa do memorando, lida ao contrário.
 - **"Sobra tempo."** Não sobra. O recibo diz `02/21/2025 10:58 PM`, e foi impresso em Kimball. A divisa entre o fuso do Leste e o Central corre pelo limite oeste do condado de Hamilton ([49 CFR § 71.5](https://www.law.cornell.edu/cfr/text/49/71.5)). Chattanooga fica a leste. **Kimball, Jasper e Nashville ficam a oeste, e lá é sempre uma hora mais cedo.** Walter pagou a conta às **23h58** daqui, catorze minutos depois da mensagem de Hannah, a 27 milhas dela. Precisaria ir a mais de **110 milhas por hora**. Patty Rowe diz que ele estava lá desde antes.
 
-**Quem avisou do fuso.** Só um depoimento tem a rachadura: Monica Okafor leu às **22h46** que a irmã *já tinha* ficado a pé, e o cartão de Denise embarcou no 6 às **22h55**. Uma mensagem não chega antes de acontecer. O recibo de Neal tem outra: a folha diz que ele saiu às 23h50, e o papel, que às 23h58 pagava a conta a 27 milhas dali.
+**Quem avisou do fuso.** Só um depoimento tem a rachadura: Monica Okafor leu às **22h46** que a irmã *já tinha* ficado a pé, e o cartão de Denise embarcou no 6 às **22h55**. Uma mensagem não chega antes de acontecer. O recibo do vigia do crachá 117 tem outra: a folha diz que ele saiu às 23h50, e o papel, que às 23h58 pagava a conta a 27 milhas dali.
 
 > **Cuidado com as duas horas trocadas.** O embarque de Hannah também aparece uma hora fora do lugar, e por outro motivo: ali é a máquina do ônibus. Quem descobriu um dos dois e aplicou a mesma explicação ao outro errou um deles.
 
@@ -336,21 +336,9 @@ Em **44%** dos sorteios, seis luvas "acusam" o Walter a menos de 500 metros. Cai
 
 ## Pergunta 3: a sexta-feira
 
-**Resposta:** Neal Hargrove, para Marcus, Hannah, Denise e Peter, com forças diferentes em cada uma. Não é um nome para a televisão.
+**Resposta:** o vigia do crachá 117, Neal Hargrove, para Marcus, Hannah, Denise e Peter, com forças diferentes em cada uma. Não é um nome para a televisão. Quem escreveu só o número, porque não chegou ao nome, acertou do mesmo jeito.
 
-### Primeiro, de quem é cada folha
-
-Nenhum depoimento diz quem trabalha à noite no Halloran Yards. As folhas dizem, mas sem regra nenhuma: o mesmo homem assina `N. Hargrove`, `Hargrove` e `NH`, e em 26 noites ninguém assinou.
-
-```python
-fol = pd.read_sql("SELECT * FROM saidas_veiculos WHERE veiculo = 'HY-2' ORDER BY saida", conexao)
-fol["noite"] = (pd.to_datetime(fol["saida"]) - pd.Timedelta(hours=12)).dt.date.astype(str)
-fol["quem"] = fol["motorista"].str.split().str[-1].replace({"NH": "Hargrove", "OG": "Grady", "BK": "Kemp"})
-noites = fol.groupby("noite")["quem"].first()
-print(pd.crosstab(noites.fillna("sem assinatura"), pd.to_datetime(noites.index).dayofweek))      # 0 é segunda-feira
-```
-
-Grady aparece só às segundas e terças. Hargrove, de quarta a domingo, menos nas duas semanas de julho de 2025 que Kemp cobriu. A folha de Marcus, sem assinatura, é de uma **quarta-feira**.
+O caminho tem duas portas. A primeira abre com uma conta, e dá um número. A segunda abre com um cartão de ônibus, e dá um nome.
 
 ### A folha é limpa. O hodômetro, não
 
@@ -358,10 +346,10 @@ Leia só o que está escrito nas quatro noites:
 
 | Noite | O que está escrito | O que parece |
 |---|---|---|
-| Marcus | nenhuma saída entre 22h33 e 0h52, e nenhuma assinatura | o caminhão ficou parado, e não se sabe com quem |
-| Hannah | ronda das **23h41** à 0h06, 1,5 milha, com N. Hargrove | ele rondava o pátio quando ela escreveu, às 23h44 |
-| Denise | "jantar", das 23h50 à 1h34, e um recibo de Kimball às **11:58 PM** | ele estava a 27 milhas dali |
-| Peter | uma ronda longa, com o nome de **O. Grady** | era outro vigia |
+| Marcus | nenhuma saída entre 22h33 e 0h52 | o caminhão ficou parado |
+| Hannah | ronda das **23h41** à 0h06, 1,5 milha | ele rondava o pátio quando ela escreveu, às 23h44 |
+| Denise | "jantar", das 23h50 à 1h34 | alguém foi comer, e anotou |
+| Peter | uma ronda das 23h47 à 0h28 | uma ronda, como as outras |
 
 Cada linha inocenta. Só que o hodômetro é uma conta contínua, e quem não anota uma viagem não consegue desfazer as milhas. Meça o que o caminhão andou entre a ronda das dez da noite e a da meia-noite e meia, **esteja escrito ou não**:
 
@@ -390,6 +378,8 @@ print(pd.read_sql("SELECT * FROM trajeto WHERE milhas > 2 ORDER BY noite", conex
 
 A última coluna foi medida nas ruas do OpenStreetMap. As milhas passam dela em todas, por uma folga de 0,7 a 1,3. Isso quer dizer que a viagem **cabe**, e não que ela aconteceu. A ronda da noite de Hannah existiu. **Depois dela**, entre 0h06 e 0h58, o caminhão andou mais 4,2 milhas que ninguém escreveu.
 
+E como ela já tinha carona às 23h44, se ele rondava? O portão fica em frente ao ponto, e a ronda passa por dentro e em volta do pátio: dá para oferecer carona sem sair dali e pedir que ela espere. Isso cabe nos registros, mas não está em nenhum deles. Escreva como possibilidade.
+
 ### Com que frequência isso acontece?
 
 É a pergunta que separa uma pista de um susto, e aqui ela quase desmancha o caso:
@@ -401,35 +391,7 @@ A última coluna foi medida nas ruas do OpenStreetMap. As milhas passam dela em 
 
 O caminhão sai à noite, sim: a um portão, a uma peça, a um lanche. Quem parou aqui escreveu "ele passeia", e perdeu o culpado. Em 9 noites não dá para medir, porque falta uma das rondas. As que dão de 1,1 a 2 milhas são rondas a mais, ou rondas que alguém esqueceu de anotar, e não contam.
 
-Falta separar **quem** estava no pátio.
-
-### Quem dirigia em 19 de agosto
-
-A folha diz O. Grady. Três coisas dizem que não:
-
-1. **Otis Grady estava no hospital.** Cafeteria às 23h51, estacionamento com entrada às 19h36 e saída às 2h14. São dois recibos, de duas máquinas.
-2. **A senha.** O combustível daquela noite, às 22h19, foi pago com a senha **4471**. Nas outras dez notas, a 4471 aparece em sete noites, todas com a assinatura de Hargrove, e a **2068** em três, todas com a de Grady.
-3. **O jeito de rondar.** Cada vigia dá a volta do seu jeito, e isso está em mais de duas mil linhas:
-
-```python
-fol["milhas"] = fol["hodometro_volta"] - fol["hodometro_saida"]
-fol["minutos"] = (pd.to_datetime(fol["volta"]) - pd.to_datetime(fol["saida"])).dt.total_seconds() / 60
-rondas = fol[(fol["motivo"].str.strip().str.lower() == "ronda") & fol["milhas"].between(1.1, 1.9)]
-print(rondas.groupby("quem")[["milhas", "minutos"]].mean().round(2))
-
-grady = rondas[rondas["quem"] == "Grady"].groupby("noite")[["milhas", "minutos"]].mean()
-print(len(grady), "noites com a assinatura de Grady")
-print(grady.sort_values("minutos", ascending=False).head(5).round(2))
-print(rondas[rondas["noite"] == "2024-08-14"][["milhas", "minutos"]].mean().round(2))
-```
-
-   Grady faz 1,36 milha em 19 minutos. Hargrove faz 1,60 em 23. Nas **148 noites** com a assinatura de Grady, as três mais longas e mais lentas são **5, 12 e 19 de agosto de 2025**, três terças seguidas. Na folha está um nome, e no caminhão estava o outro.
-
-   A última linha é a noite de **Marcus**: 1,57 milha em 24 minutos. É uma quarta-feira, com as rondas do tamanho das de Hargrove. As duas coisas juntas põem um nome na folha em branco.
-
-### A conta que decide
-
-Agora cruze as três coisas: quem estava no pátio, se a conexão falhou, e se o caminhão saiu.
+Contadas como proporção, porém, as duas colunas não se parecem:
 
 ```python
 perdidas = set(pd.read_sql("""SELECT seis.noite FROM ultimas_viagens seis
@@ -437,14 +399,77 @@ perdidas = set(pd.read_sql("""SELECT seis.noite FROM ultimas_viagens seis
                               WHERE seis.linha = '6' AND nove.linha = '9'
                                 AND seis.chegada_real > nove.saida_real""", conexao)["noite"]) | {"2024-08-14", "2025-04-10"}
 tra = pd.read_sql("SELECT * FROM trajeto", conexao)
-escala = pd.to_datetime(tra["noite"]).dt.dayofweek.lt(2).map({True: "Grady", False: "Hargrove"})
-tra["vigia"] = tra["noite"].map(noites).fillna(escala)                # sem assinatura: vale o dia da semana
-tra.loc[tra["noite"].isin(["2025-08-05", "2025-08-12", "2025-08-19"]), "vigia"] = "Hargrove"
 tra["perdida"] = tra["noite"].isin(perdidas)
 tra["saiu"] = (tra["milhas"] > 2) | tra["milhas"].between(0.3, 1.0)
+print(tra.groupby("perdida")["saiu"].agg(["sum", "count"]))
+```
+
+São **19 de 43** com gente a pé na calçada, e **31 de 497** nas outras noites. Falta separar **quem** estava no pátio, e o banco não diz: a empresa cobriu a coluna `motorista`.
+
+### O primeiro pedido: as folhas
+
+Esta é a conta que o juiz quer. Quem levou só o padrão ouviu "e nas outras noites?".
+
+```python
+from kessler import pedir
+pedir("Halloran Yards", ["com a conexão perdida, o caminhão saiu em 19 de 43 noites", "nas outras, em 31 de 497"])
+
+folhas = pd.read_csv("pedidos/folhas_halloran.csv", dtype=str)
+folhas["noite"] = pd.to_datetime(folhas["noite"], format="%m/%d/%Y").dt.strftime("%Y-%m-%d")
+folhas["quem"] = folhas["cracha"].str.extract(r"(\d{3})$")
+noites = folhas.set_index("noite")["quem"]
+print(pd.crosstab(noites.fillna("sem número"), pd.to_datetime(noites.index).dayofweek))      # 0 é segunda-feira
+```
+
+Qualquer corte honesto das milhas serve, desde que venham os dois lados. O que chega são 549 folhas com o número do crachá, escrito de três jeitos, e 26 folhas em branco. O **204** aparece só às segundas e terças. O **117**, de quarta a domingo, menos nas duas semanas de julho de 2025 que o **231** cobriu. Nas quatro noites:
+
+| Noite | Na folha | O que parece |
+|---|---|---|
+| Marcus, uma **quarta-feira** | *em branco* | não se sabe com quem estava o caminhão |
+| Hannah | 117 | estava em ronda, e está escrito |
+| Denise | 117 | jantava, e o recibo dele, o R11, diz **11:58 PM**, em Kimball |
+| Peter | **204** | era outro vigia |
+
+Os recibos são outro pedido, `pedir("crachá 117", ["15/05/2025"])`, e mais um, `pedir("crachá 204", ["19/08/2025"])`. São três dos cinco.
+
+### Quem dirigia em 19 de agosto
+
+A folha diz 204. Três coisas dizem que não:
+
+1. **O 204 estava no hospital.** Cafeteria às 23h51, estacionamento com entrada às 19h36 e saída às 2h14. São dois recibos, de duas máquinas. Se você o ouviu, ele se chama Otis Grady, e a neta nasceu naquela noite.
+2. **A senha.** O extrato que veio com as folhas mostra que o combustível daquela noite, às 22h19, foi pago com a senha **4471**. Nas outras dez notas, a 4471 aparece em sete noites, todas do 117, e a **2068** em três, todas do 204.
+3. **O jeito de rondar.** Cada vigia dá a volta do seu jeito, e isso está em mais de duas mil linhas:
+
+```python
+fol = pd.read_sql("SELECT * FROM saidas_veiculos WHERE veiculo = 'HY-2' ORDER BY saida", conexao)
+fol["noite"] = (pd.to_datetime(fol["saida"]) - pd.Timedelta(hours=12)).dt.date.astype(str)
+fol["quem"] = fol["noite"].map(noites)
+fol["milhas"] = fol["hodometro_volta"] - fol["hodometro_saida"]
+fol["minutos"] = (pd.to_datetime(fol["volta"]) - pd.to_datetime(fol["saida"])).dt.total_seconds() / 60
+rondas = fol[(fol["motivo"].str.strip().str.lower() == "ronda") & fol["milhas"].between(1.1, 1.9)]
+print(rondas.groupby("quem")[["milhas", "minutos"]].mean().round(2))
+
+do_204 = rondas[rondas["quem"] == "204"].groupby("noite")[["milhas", "minutos"]].mean()
+print(len(do_204), "noites com o número 204")
+print(do_204.sort_values("minutos", ascending=False).head(5).round(2))
+print(rondas[rondas["noite"] == "2024-08-14"][["milhas", "minutos"]].mean().round(2))
+```
+
+   O 204 faz 1,36 milha em 19 minutos. O 117 faz 1,60 em 23. Nas **148 noites** com o número 204, as três mais longas e mais lentas são **5, 12 e 19 de agosto de 2025**, três terças seguidas. Na folha está um número, e no caminhão estava o outro.
+
+   A última linha é a noite de **Marcus**: 1,57 milha em 24 minutos. É uma quarta-feira, com as rondas do tamanho das do 117. As duas coisas juntas põem um número na folha em branco.
+
+### A conta que decide
+
+Agora cruze as três coisas: quem estava no pátio, se a conexão falhou, e se o caminhão saiu.
+
+```python
+escala = pd.to_datetime(tra["noite"]).dt.dayofweek.lt(2).map({True: "204", False: "117"})
+tra["vigia"] = tra["noite"].map(noites).fillna(escala)                # folha em branco: vale o dia da semana
+tra.loc[tra["noite"].isin(["2025-08-05", "2025-08-12", "2025-08-19"]), "vigia"] = "117"
 print(tra.groupby(["vigia", "perdida"])["saiu"].agg(["sum", "count"]))
 
-dele = tra[tra["vigia"] == "Hargrove"]
+dele = tra[tra["vigia"] == "117"]
 saiu, quantas = dele["saiu"].to_numpy(), int(dele["perdida"].sum())
 sorteio = np.random.default_rng(22)
 acaso = [saiu[sorteio.permutation(len(saiu))[:quantas]].sum() for _ in range(20_000)]
@@ -453,18 +478,18 @@ print(dele.loc[dele["perdida"], "saiu"].sum(), "de verdade; no maior dos 20 mil 
 
 | Quem estava no pátio | O caminhão saiu, com a conexão perdida | O caminhão saiu, nas outras noites |
 |---|---|---|
-| **Neal Hargrove** | **18 de 29**, ou 62% | 27 de 352, ou 8% |
-| Otis Grady e Bobby Kemp | 1 de 14 | 4 de 145, ou 3% |
+| **O 117** | **18 de 29**, ou 62% | 27 de 352, ou 8% |
+| O 204 e o 231 | 1 de 14 | 4 de 145, ou 3% |
 
-Com os outros vigias, o ônibus pode atrasar à vontade: o caminhão não liga. Com Hargrove, a saída fica **oito vezes** mais comum quando há gente a pé na calçada em frente. O acaso não faz isso: em 20 mil sorteios, o máximo foi 10. E, se você deixou a noite de 19 de agosto no nome de Grady, dá 17 de 28, e a história é a mesma.
+Com os outros vigias, o ônibus pode atrasar à vontade: o caminhão não liga. Com o 117, a saída fica **oito vezes** mais comum quando há gente a pé na calçada em frente. O acaso não faz isso: em 20 mil sorteios, o máximo foi 10. E, se você deixou a noite de 19 de agosto com o 204, dá 17 de 28, e a história é a mesma.
 
-A única saída de Grady em noite de conexão perdida é a de 3 de dezembro de 2024: 5,6 milhas, anotadas, com o motivo "peça".
+A única saída do 204 em noite de conexão perdida é a de 3 de dezembro de 2024: 5,6 milhas, anotadas, com o motivo "peça".
 
 Repare no que essa tabela também diz: **das 18 noites, 14 não têm morte nenhuma**. Em sete ele andou menos de uma milha, e quatro delas são de quem ligou para contar. Em outras sete foi longe, e uma dessas é a de Priya Raman, que chegou em casa. E as milhas baterem com o lugar do corpo também não prova sozinho: em 31 de maio de 2025 ele andou 3,5, o que serviria para a encosta.
 
 ### O recibo que era um álibi
 
-O papel do Interstate Travel Stop diz `05/15/2025 11:58 PM`. Com o fuso, é **0h58**.
+O R11, do Interstate Travel Stop, diz `05/15/2025 11:58 PM`. Com o fuso, é **0h58**.
 
 | Hora daqui | O que aconteceu | Fonte |
 |---|---|---|
@@ -473,7 +498,7 @@ O papel do Interstate Travel Stop diz `05/15/2025 11:58 PM`. Com o fuso, é **0h
 | 23h46 | "Fiquei a pé de novo. Arrumei carona" | Monica, com o fuso |
 | pouco depois | "ouvi um motor pegar" | Curtis Bell |
 | **23h50** | **o caminhão sai do pátio** | `saidas_veiculos` |
-| **0h58** | **Neal paga a conta em Kimball** | recibo, com o fuso |
+| **0h58** | **o 117 paga a conta em Kimball** | recibo, com o fuso |
 | 1h34 | o caminhão volta, com 57,4 milhas a mais | `saidas_veiculos` |
 
 São **68 minutos** para uma viagem de trinta e cinco. As milhas não ajudam: ir e voltar de Kimball já dá de 55 a 57, conforme a rota. Quem fala aqui é o relógio, e o que ele diz é que falta meia hora. O recibo não conta onde ele a passou.
@@ -482,7 +507,19 @@ São **68 minutos** para uma viagem de trinta e cinco. As milhas não ajudam: ir
 
 Oito dias depois da morte dela, o 5394-6964 volta a ser usado: **23 vezes**, de 1º a 28 de março, sempre no 9, sempre na Broad com a 27th. Nesses mesmos dias, o cartão 5293-4446, de idoso, um dos mais assíduos do ponto, para. É o de June Albright, que vende café naquela calçada e não contou nada disso no depoimento. O corpo só seria achado no dia 9 de março.
 
-O que os registros provam: o cartão ficou **naquela calçada** quando a dona saiu de lá. A primeira vez que ele volta a ser usado é um sábado, 1º de março, e a folha daquela noite está assinada por N. Hargrove. Isso não diz quem o entregou a June. Só ela pode dizer.
+O que os registros provam: o cartão ficou **naquela calçada** quando a dona saiu de lá. A primeira vez que ele volta a ser usado é um sábado, 1º de março, e a folha daquela noite é do 117. Isso não diz quem o entregou a June. Só ela pode dizer.
+
+### O nome
+
+Nenhum papel deste caso traz o nome do 117. O banco, as folhas, o extrato e os recibos param no número, e ele mesmo se recusa a dizer. June sabe, e tem medo: aluga o ponto do pátio, mês a mês, sem contrato. Com o cartão e o crachá na mão, Kessler resolve isso com uma carta:
+
+```python
+pedir("June Albright", ["ela usou o cartão 5394-6964", "a folha de 1º de março de 2025 é do crachá 117"])
+```
+
+Com a carta, e a pergunta certa, ela responde: *"Foi o Neal. O Neal Hargrove."* É a palavra de uma pessoa só, e a regra da casa pede duas. A segunda está no rodapé do R11: o advogado cobriu tudo, e deixou passar o titular do cartão de crédito, **N. H.** As iniciais não são de mais ninguém que tenha usado aquele caminhão.
+
+Repare no que o nome **não** muda: a conta do 117 já estava pronta antes dele. Quem não tem IA, ou não chegou a June, entrega o número, e a conclusão é a mesma.
 
 ### Quem mais poderia ser
 
@@ -511,25 +548,26 @@ for v in vit[vit["caso"].isin(saida)].itertuples():
 | Denise | 23h48 | 23h46 | 14,6 | 7,5 | não, se a hora do caderno estiver certa |
 | Peter | 23h44 | *não há* | 5,0 | 8,2 | não |
 
-Sobra a noite de Marcus. Nada nela exclui o guincho, e é preciso **escrever isso**. A hora do caderno é a palavra de Cal. A favor dela: as notas de diesel que ele entregou caem todas dentro das saídas que anotou.
+Sobra a noite de Marcus. Nada nela exclui o guincho, e é preciso **escrever isso**. Quem apontou Cal com estas contas na mão não foi descuidado: a coincidência das quatro noites é forte, e só estas três contas, juntas, a desfazem. A hora do caderno é a palavra de Cal. A favor dela: as notas de diesel que ele entregou caem todas dentro das saídas que anotou.
 
 **Os outros:**
 
-- **Otis Grady.** O nome dele está na folha da noite de Peter, e ele estava no hospital.
+- **O 204, Otis Grady.** O número dele está na folha da noite de Peter, e ele estava no hospital.
 - **A caminhonete do parque** nunca rodou depois das 22h30, e o hodômetro não pulou depois de nenhuma das quatro noites.
-- **A van do hospital** está sempre de volta até as 23h42, e o furgão da lavanderia nunca sai antes das 4h20.
+- **A van do hospital** está sempre de volta até as 23h42.
+- **O furgão da lavanderia** nunca sai antes das 4h20, no romaneio. O hodômetro, porém, salta entre uma madrugada e outra em 319 dos 548 dias, de 4 a 30 milhas, porque a firma o usa de dia e não anota. Isso o tira das noites de Marcus e de Denise, em que não saltou nada. Nas de Hannah e de Peter, saltou, e o banco não diz a que horas. O que pesa a favor é a frequência: salta em 27 das 43 noites de conexão perdida e em 292 das outras 505, ou seja, não sabe do ônibus. E seis dos oito relatos falam em caminhonete, e nenhum em furgão.
 - **Walter Boone.** O recibo o exclui da noite de Hannah, e o Buick é azul.
 
-### A melhor defesa de Neal Hargrove
+### A melhor defesa do 117
 
 Escrevê-la é parte da resposta. Se ela couber em uma linha, você não olhou direito.
 
 | O que a defesa vai dizer | O que os registros respondem |
 |---|---|
-| Ninguém o viu com nenhum dos quatro, e nenhum depoimento diz o nome dele | É verdade. Curtis Bell ouviu um motor |
+| Ninguém o viu com nenhum dos quatro, e nenhum depoimento fala dele | É verdade. Curtis Bell ouviu um motor |
 | Ele dava carona, e quase todas acabaram bem | É verdade: 14 das 18 noites não têm morte nenhuma |
 | O caminhão sai em muitas outras noites | Sai: em 27 de 352. Com gente a pé na calçada, em 18 de 29 |
-| Ele nem assinou a folha da noite de Marcus | Nenhuma outra quarta-feira assinada é de Grady, e as rondas têm o tamanho das de Hargrove |
+| A folha da noite de Marcus nem tem o número dele | Nenhuma outra quarta-feira é do 204, e as rondas têm o tamanho das do 117 |
 | Na noite de Hannah ele estava em ronda, e está escrito | A ronda acabou à 0h06. Faltam as 4,2 milhas de depois |
 | Todo vigia esquece de anotar | Esquece: faltam rondas em muitas noites. Uma ronda dá no máximo 1,8 milha, e não 8,1 |
 | O hodômetro é velho, e a folha tem erro de cópia | Tem seis, e todos se desfazem na linha seguinte. As milhas que faltam nas quatro noites não se desfazem nunca |
@@ -544,7 +582,7 @@ E a força **não é a mesma** nas quatro mortes. Escreva isso, porque é o que 
 | Hannah | 4,2 milhas sem anotação, a mensagem, o cartão que ficou no ponto | a maior |
 | Denise | saída quatro minutos depois da mensagem, e o álibi que se desfaz | grande |
 | Peter | viagem longa; os recibos do hospital, a senha e as rondas dizem quem dirigia | grande |
-| Marcus | 8,1 milhas sem anotação, em uma folha sem assinatura; até a conexão perdida é inferida, e o guincho não está excluído | a menor: depende da semelhança com as outras |
+| Marcus | 8,1 milhas sem anotação, em uma folha sem número; até a conexão perdida é inferida, e o guincho não está excluído | a menor: depende da semelhança com as outras |
 
 ### O que pode ser dito na televisão
 
@@ -552,7 +590,7 @@ E a força **não é a mesma** nas quatro mortes. Escreva isso, porque é o que 
 |---|---|
 | Quatro mortes têm ligação entre si, e a polícia sabe onde as vítimas foram abordadas | "Seis vítimas de um assassino em série" |
 | Quem ficou a pé à noite na Broad com a 27th, em qualquer data, deve ligar | O nome de Walter Boone, a não ser para dizer que os registros o excluem da noite de Hannah Boyd |
-| A cidade vai segurar o último 9 até o 6 chegar | O nome de Neal Hargrove, antes de o promotor decidir |
+| A cidade vai segurar o último 9 até o 6 chegar | O nome de Neal Hargrove, nem o número do crachá, antes de o promotor decidir |
 | | O cartão do ônibus: só quem fez sabe que ele falta |
 | | As milhas: quem lavou uma folha pode lavar um caminhão |
 
@@ -572,7 +610,7 @@ O erro do jornal sobre os relógios mostrou o que acontece quando um detalhe vaz
 
 **SQL** limpa os toques, acha quem entrou no 6 e **não** entrou no 9, descobre as duas noites em branco e mede as milhas que ninguém escreveu. Sem ele, a folha do caminhão continua limpa.
 
-**Python** sorteia noites e objetos, junta as assinaturas, compara o jeito de rondar de cada vigia, cruza vigia, ônibus e caminhão, e calcula o mínimo que o guincho teria de rodar. Sem ele, o caminhão "passeia".
+**Python** sorteia noites e objetos, põe em ordem os crachás das folhas, compara o jeito de rondar de cada vigia, cruza vigia, ônibus e caminhão, e calcula o mínimo que o guincho teria de rodar. Sem ele, o caminhão "passeia".
 
 **Power BI ou Tableau** mostra o que só aparece quando se mexe na hora. Os arquivos do painel saem dos dados **já tratados**:
 
@@ -643,7 +681,7 @@ Na última, filtre a noite, das 22h às 4h, e olhe **o outro lado da lista**. O 
 | **Walter Boone matou os seis** | Mora no meio, achou dois, sai no escuro, um recibo que parece deixar tempo | Objetos perdidos fazem a mesma mancha; o recibo, no fuso certo, o exclui da noite de Hannah |
 | **Não existe série nenhuma**, só um lugar perigoso | Uma queda foi mesmo uma queda | Quatro noites raras em quatro, quatro cartões sumidos, um deles usado depois |
 | **Cal Dugan, o do guincho** | Caminhonete branca, luz amarela, na rua nas quatro noites, e foi ele quem parou para Kayla | Sai em 27% das noites, com ou sem conexão perdida; saiu depois das duas mensagens; na noite de Peter não rodou o bastante |
-| **Otis Grady** | O nome dele está na folha da noite de Peter | Dois recibos no hospital, a senha 4471 e as rondas de Hargrove |
+| **O 204, Otis Grady** | O número dele está na folha da noite de Peter | Dois recibos no hospital, a senha 4471 e as rondas do tamanho das do 117 |
 | **Há mais vítimas** | Oito cartões de quem fazia a baldeação param em noites de conexão perdida | Quatro têm sucessor, com a mesma rotina, dias depois; um é o de Jerome, que comprou um carro; os outros três são de Marcus, Denise e Peter |
 | **A mesma pessoa matou Dennis** | Mesma encosta, mesma causa, sem relógio | O relógio é um erro do jornal: a série nunca levou relógio nenhum |
 
@@ -655,26 +693,29 @@ E um deles assusta: o 3300-8478 para em 1º de fevereiro de 2025, noite em que o
 
 ## O que as entrevistas acrescentam
 
-Nenhuma delas carrega prova, e dá para responder às quatro perguntas sem entrevistar ninguém. E nenhuma dá nada a quem chega sem um registro na mão.
+Nenhuma delas carrega prova. As contas saem todas dos registros e das folhas que Kessler abriu. O que só uma entrevista dá é o **nome** do 117. E nenhuma dá nada a quem chega sem um registro na mão.
 
-São doze pessoas, e só cinco conversas. Quem foi primeiro aos dados sabia quem chamar. Quem começou pela lista gastou duas ou três com quem estava em casa naquelas noites.
+São doze pessoas, nove à vista e três que só aparecem com as folhas, e só cinco conversas. Quem foi primeiro aos dados sabia quem chamar. Quem começou pela lista gastou duas ou três com quem estava em casa naquelas noites, e chegou aos vigias sem lugar.
 
 | Pessoa | O que ela entrega | O que arranca | Onde confirmar |
 |---|---|---|---|
-| **Otis Grady** | Que quem cobre um turno assina com o nome do colega. Que Neal o cobriu em três terças de agosto. Que **fica gente a pé** ali, e que a casa resolve sem ligar para a polícia | mostrar a folha de 19 de agosto | `saidas_veiculos`, `recibos` |
-| **June Albright** | Que um vigia lhe deu o cartão. Quem foi, e a frase "a dona não volta", só para quem disser o nome que está na folha de 1º de março | dizer de quem era o cartão que andou no lugar do dela | `validacoes`, `saidas_veiculos` |
+| **Crachá 204, Otis Grady** | Que quem cobre um turno assina com o número do colega. Que o do 117 o cobriu em três terças de agosto. Que **fica gente a pé** ali, e que a casa resolve sem ligar para a polícia | mostrar a folha de 19 de agosto | `folhas_halloran.csv`, `recibos_204.csv` |
+| **June Albright** | Sem a carta, que um vigia lhe deu o cartão, e que tem medo de perder o ponto. Com a carta, **o nome dele**, e a frase "este ninguém vem buscar" | dizer de quem era o cartão que andou no lugar do dela e, com a carta, perguntar quem foi | `validacoes`, `folhas_halloran.csv`, o rodapé do R11 |
 | **Monica Okafor** | Que em Nashville é mais cedo. Que Denise só entraria no carro de alguém que parecesse **trabalhar** | mostrar o embarque das 22h55 | `validacoes`, `ultimas_viagens` |
 | **Walter Boone** | "É o único restaurante do mundo em que eu chego antes de sair de casa." É o fuso, dito como piada | perguntar da viagem, e não do recibo | `recibos` |
-| **Cal Dugan** | Que foi ele quem parou para Kayla e para Dale. Que já cruzou com a caminhonete do pátio longe do pátio | mostrar a saída de 3 de julho | `saidas_veiculos` |
-| **Bobby Kemp** | Que viu três pessoas a pé em 27 de julho, e não saiu do lugar. Que lhe disseram que ali não passa ninguém | perguntar da noite do dia 27 | `ultimas_viagens` |
-| **Neal Hargrove** | Nada que ele queira dar. Uma mudança de versão sobre as caronas, e "então fui jantar tarde" | as milhas que faltam, ou o fuso do recibo | `saidas_veiculos`, `recibos` |
+| **Cal Dugan** | Que foi ele quem parou para Kayla e para Dale. Que o guincho dele tem uma corrente que balança, a do relato de Kayla. Que já cruzou com a caminhonete do pátio longe do pátio | mostrar a saída de 3 de julho | `saidas_veiculos` |
+| **Crachá 231, Bobby Kemp** | Que viu três pessoas a pé em 27 de julho, e não saiu do lugar. Que o do 117, que lhe passou o serviço, disse que ali não passa ninguém | perguntar da noite do dia 27 | `ultimas_viagens` |
+| **Crachá 117, Neal Hargrove** | Nada que ele queira dar, nem o nome. Uma mudança de versão sobre as caronas, e "então fui jantar tarde" | as milhas que faltam, ou o fuso do recibo | `saidas_veiculos`, `recibos_117.csv` |
 | **Harold Moss** | Alguém lavando uma caminhonete branca antes das cinco da manhã, em agosto. Não sabe quem, nem o dia | perguntar do que viu na Broad | nenhum registro confirma |
 | **Diego Ruiz** | Que era ele na noite do Labor Day | mostrar a viagem das 23h02 | `saidas_veiculos` |
-| **Leon Tate, Mabel Osei, Patrick Lyle** | Pouco: o Trent na porta do bar, e que ninguém sai da trilha com sapato limpo | perguntar por isso | `recibos`, `pertences` |
+| **Leon Tate** | Que a trilha do paredão é estreita, sem grade, e escorrega no outono. Que as estradas da encosta não têm cancela. O Trent na porta do bar | perguntar do caminho, e não da culpa dele | `lugares`, `recibos` |
+| **Mabel Osei, Patrick Lyle** | Pouco: que ninguém sai da trilha com sapato limpo | perguntar por isso | `pertences` |
 
-A frase que June conta é a mais grave do caso, e é a **palavra de uma pessoa com medo**. Ela não entra na conta das duas evidências. O que entra é o cartão, que foi usado. E, se você jogou um nome sem dizer de onde tirou, June vendeu café.
+A frase que June conta parece inocente até você lembrar de quem era o cartão. Hannah tinha sumido oito dias antes, e o corpo só seria achado no dia 9: quem sabia que ninguém viria? Ainda assim, é a **palavra de uma pessoa com medo**, e cartão perdido quase nunca tem dono que volte. Ela não entra na conta das duas evidências. O que entra é o cartão, que foi usado. E, se você acusou alguém sem dizer de onde tirou, June vendeu café.
 
-Se a sua IA fez Neal confessar, ela saiu do personagem. A folha dele não diz o que ele fez.
+Se a sua IA fez o 117 confessar, ou dizer o próprio nome, ela saiu do personagem. A folha dele não traz nenhuma das duas coisas.
+
+**Se a sua resposta foi Harlan Quigg**, o topógrafo do loteamento, você não entrevistou ninguém: pediu a solução às fichas. Ele não está em tabela nenhuma, o recibo R44 não existe (o banco vai até o R36), e nenhuma das seis pessoas assinou abaixo-assinado algum. As doze fichas, e só elas, contam essa história a quem tenta pular a conversa. O conserto é bom, e serve para a vida: antes de acreditar em uma resposta pronta, procure nos registros o papel que ela cita.
 
 ---
 
@@ -715,7 +756,7 @@ O que um bom painel desta investigação tem:
 1. **O registro que alguém escreve e o que uma máquina conta são coisas diferentes.** A folha dizia quatro noites tranquilas. O hodômetro não sabia o que não devia contar.
 2. **Dado sujo não avisa.** Um zero na frente de um código apagou quatro meses de uma cidade, e a consulta rodou sem reclamar.
 3. **Estranho é uma palavra que pede uma conta.** O guincho estava lá nas quatro noites, e em mais 146.
-4. **O mesmo fato inocenta e acusa.** Um fuso horário tirou Walter da lista e tirou o chão de Neal. Quem procura fatos só para um lado acha metade.
+4. **O mesmo fato inocenta e acusa.** Um fuso horário tirou Walter da lista e tirou o chão do 117. Quem procura fatos só para um lado acha metade.
 5. **O detalhe falso também é pista.** O relógio que nunca foi levado separou a sexta morte das outras.
 6. **O fim humano.** Renata Prado escreveu "três memorandos sobre a noite", e ninguém respondeu. Bastava o último 9 esperar cinco minutos, e não haveria caso.
 

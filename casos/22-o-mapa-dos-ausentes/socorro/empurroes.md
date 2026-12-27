@@ -1,6 +1,6 @@
 # Empurrões
 
-Dois para cada pergunta da sargento. São perguntas, e não respostas. Abra o primeiro, volte ao caso, e só abra o segundo se nada mudar em uma hora.
+Dois para cada pergunta da sargento, e dois no fim: um para quando você achar que já entendeu, e um para quando ela devolver o seu pedido. São perguntas, e não respostas. Abra o primeiro, volte ao caso, e só abra o segundo se nada mudar em uma hora.
 
 ## 1. O que o xerife vai dizer
 
@@ -56,4 +56,20 @@ Escolha duas tabelas que falam do mesmo momento. Elas concordam sempre, ou só e
 <summary>Segundo empurrão</summary>
 
 Conte as linhas antes e depois de cada junção. Quando o número muda e você não esperava, quem sumiu?
+</details>
+
+## Quando você já tem uma explicação
+
+<details>
+<summary>Um empurrão para qualquer uma das quatro</summary>
+
+Suponha que ela está certa. Que outro registro, ou que outra pessoa, deveria mostrar a mesma coisa? Escreva o que você espera encontrar antes de olhar, e só então vá olhar.
+</details>
+
+## Quando a sargento devolve o seu pedido
+
+<details>
+<summary>Um empurrão, e só um</summary>
+
+Ponha-se no lugar do juiz, que nunca ouviu falar do caso. Um número sozinho é grande ou é pequeno? Leve também aquilo com que ele se compara.
 </details>

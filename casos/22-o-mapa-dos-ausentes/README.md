@@ -32,7 +32,7 @@ Na sexta-feira, dia 21, às dez da manhã, o xerife vai para a televisão dizer 
 
 A primeira célula prepara os arquivos. Se ela mostrar `Tudo pronto!`, pode começar. Reserve umas trinta horas, contando o painel, e não faça tudo em um dia.
 
-> Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas`, menos o `como-usar.md`, são para a sua IA ler, não você.
+> Não abra o `gabarito.md`, o `gerar_dados.py`, o `textos.py`, o `trancados.py`, o `verificar.py` nem a pasta `imagens` antes de terminar: eles contam o final. Os arquivos de `entrevistas`, menos o `como-usar.md`, são para a sua IA ler, não você. Os `.md` que aparecerem na pasta `pedidos` também.
 
 **Se você travar e quiser desistir,** a pasta [socorro](socorro/LEIA-ANTES.md) é para esse momento, e só para ele. Ela traz empurrões e exemplos de comandos. Nenhum arquivo dali conta a resposta, mas o caso é melhor sem eles.
 
@@ -52,7 +52,7 @@ O [caderno](caderno.ipynb) abre o banco e o mapa, tem uma célula em branco para
 
 O banco [caso22.db](caso22.db) tem quinze tabelas e cobre de 1º de maio de 2024 a 31 de outubro de 2025.
 
-> **Ninguém limpou estes dados.** Cada tabela veio do sistema de alguém, ou da mão de alguém, e entrou no banco como chegou. O que parecer errado pode ser defeito da máquina, preguiça de quem preencheu, ou a verdade. Descobrir qual dos três é trabalho seu, e a quarta pergunta da sargento é sobre isso.
+> **Ninguém limpou estes dados.** Cada tabela veio do sistema de alguém, ou da mão de alguém, e entrou no banco como chegou. Cada data, cada hora e cada distância está do jeito que a fonte escreveu, e ninguém padronizou nada. O que parecer errado pode ser defeito da máquina, preguiça de quem preencheu, ou a verdade. Descobrir qual dos três é trabalho seu, e a quarta pergunta da sargento é sobre isso.
 
 | Tabela | O que contém |
 |---|---|
@@ -70,7 +70,7 @@ O banco [caso22.db](caso22.db) tem quinze tabelas e cobre de 1º de maio de 2024
 | `ultimas_viagens` | 2.745 linhas, uma por linha de ônibus e por noite: `noite`, `linha`, `saida_prevista`, `saida_real`, `chegada_prevista` e `chegada_real` |
 | `empresas` | 5 linhas: `empresa`, `ramo`, `lugar`, `veiculo`, `descricao` e `como_registra` |
 | `saidas_veiculos` | 7.146 linhas, uma por saída que alguém anotou: `empresa`, `veiculo`, `motorista`, `saida`, `volta`, `hodometro_saida`, `hodometro_volta` e `motivo` |
-| `recibos` | 36 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
+| `recibos` | 30 linhas: `recibo`, `pessoa`, `estabelecimento`, `cidade`, `impresso`, `valor_usd`, `itens` e `pagamento` |
 
 Como os registros funcionam:
 
@@ -80,11 +80,29 @@ Como os registros funcionam:
 - **O ônibus.** São cinco linhas, todas as noites do ano com o mesmo horário. A tabela `validacoes` traz os embarques das três últimas viagens de cada linha. O passageiro encosta o cartão ao **entrar**, em cada ônibus que pega, e não encosta ao sair. `ordem` diz a sequência das paradas, e uma parada pode servir a mais de uma linha.
 - **Os cartões** comuns são comprados em máquina e não têm nome. As empresas também dão cartões aos funcionários.
 - **`ultimas_viagens`** traz só a última viagem da noite: quando ela saiu da primeira parada e quando chegou à última. Quem anota é o fiscal, à mão. `validacoes` vem das máquinas de dentro dos ônibus.
-- **Os veículos.** Em outubro, a força-tarefa pediu os registros de cinco empresas que rodam à noite. Quem preenche é o motorista, e só o serviço da noite: de dia os veículos também rodam, e isso ninguém mandou. O hodômetro, o contador do painel do carro, está em **milhas**.
-- **Os recibos** foram entregues pelas próprias pessoas ou pedidos às lojas. `impresso` é o que está no papel, do jeito que a máquina de cada loja imprime: mês primeiro, e `AM` ou `PM` no fim.
+- **Os veículos.** Em outubro, a força-tarefa pediu os registros de cinco empresas que rodam à noite. Quem preenche é o motorista, e só o serviço da noite: de dia os veículos também rodam, e isso ninguém mandou. O hodômetro, o contador do painel do carro, está em **milhas**. Três das cinco cobriram a coluna `motorista` antes de entregar. Empresa com advogado faz isso por costume, e não é confissão de nada.
+- **Os recibos** foram entregues pelas próprias pessoas ou pedidos às lojas. `impresso` é o que está no papel, do jeito que a máquina de cada loja imprime: mês primeiro, e `AM` ou `PM` no fim. A numeração é a da força-tarefa.
 - **O que não existe:** os registros das operadoras de telefone dependem de um juiz e não chegam antes de sexta. O laboratório não achou nada que aponte alguém.
 
 O [mapa-fundo.png](mapa-fundo.png) é um mapa da cidade para você pôr os seus pontos em cima. Ele vai da latitude **34,982** à **35,080** e da longitude **-85,385** à **-85,235**, sem margem.
+
+## Os pedidos à sargento
+
+Nem tudo o que a força-tarefa recebeu está no banco. Há papéis cobertos, e há papéis que ficaram de fora. Kessler pode abrir alguns, mas precisa de um motivo que um juiz aceite, e o juiz só atende **cinco vezes** antes de sexta.
+
+No caderno, ou no terminal com `py kessler.py`:
+
+```python
+from kessler import pedir
+pedir("de quem são os papéis", ["um motivo", "outro motivo"])
+```
+
+- **De quem:** uma empresa ou uma pessoa que esteja nos registros.
+- **Os motivos são números, e não opiniões**: uma contagem de noites, uma distância, uma data, um cartão. "Acho estranho" volta sem ser lido. O juiz conhece a regra da casa, e ela está logo abaixo das perguntas.
+- **Pedido recusado não gasta.** Pedido aceito gasta um dos cinco, mesmo que não venha nada de novo: o juiz assina o que está justificado, e não o que vai dar certo.
+- **O que chega vai para a pasta `pedidos`**, e pode vir tão sujo quanto o resto.
+
+Peça depois das contas. Quem pede cedo gasta os cinco com quem não tem nada para mostrar.
 
 ## Os depoimentos
 
@@ -97,9 +115,9 @@ Eles dizem para onde olhar, e não a quem culpar. São 39, colhidos por gente di
 
 ## As entrevistas
 
-Doze pessoas aceitaram falar com você: Walter Boone, Monica Okafor, June Albright e as nove que dirigem para as cinco empresas. Na pasta [entrevistas](entrevistas/) há um arquivo para cada uma.
+Nove pessoas já aceitaram falar com você: Walter Boone, Monica Okafor, June Albright e seis que dirigem para as empresas. Na pasta [entrevistas](entrevistas/) há um arquivo para cada uma.
 
-**Só dá tempo de ouvir cinco antes de sexta.** Escolher quem, e em que ordem, é parte do trabalho. Cinco é o limite, e não a meta: dá para responder a tudo sem entrevistar ninguém.
+**Só dá tempo de ouvir cinco antes de sexta.** Escolher quem, e em que ordem, é parte do trabalho. Um pedido à sargento pode trazer mais gente, e essas pessoas contam nas mesmas cinco. Cinco é o limite, e não a meta: as contas todas saem dos registros. **Os papéis, porém, podem parar em um número.** Se isso acontecer, o nome não está em tabela nenhuma. Alguém tem que dizer.
 
 **Como funciona:** envie **um arquivo por conversa** para a sua IA, seja ela paga ou gratuita, e converse. Envie sem ler: o arquivo diz como aquela pessoa reage, e ler antes estraga a conversa. A lista de nomes e as regras estão no [como-usar.md](entrevistas/como-usar.md), que você pode ler.
 
@@ -111,7 +129,7 @@ São quatro perguntas. Nenhuma diz por onde começar.
 
 1. **O que o xerife vai dizer.** São três afirmações: que as seis pessoas foram mortas pela mesma mão, que o mapa mostra onde essa pessoa mora, e que ela é Walter Boone. Quais ficam de pé? Para cada uma, traga a conta, e diga que registro mudaria a sua resposta.
 2. **A última noite.** Para cada uma das seis pessoas: onde ela esteve, a que horas, e onde a história dela muda de rumo. Ao lado de cada linha, escreva se está **provado**, se é **provável** ou se **não dá para saber**.
-3. **A sexta-feira.** Os registros sustentam algum nome? Se sustentam, diga qual, com que provas, e escreva você mesmo a melhor defesa que essa pessoa teria. Diga também quem mais poderia ser, e por que não é. Depois, o que pode ser dito na televisão, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
+3. **A sexta-feira.** Os registros apontam para alguém? Se apontam, diga para quem, pelo nome ou pelo número que você tiver, com que provas, e escreva você mesmo a melhor defesa que essa pessoa teria. Diga também quem mais poderia ser, e por que não é. Depois, o que pode ser dito na televisão, o que não pode, e o que Kessler deve dizer a cada uma das seis famílias.
 4. **Os dados.** O que está errado, repetido ou faltando neste banco? Como você descobriu, o que fez com cada defeito, e que conclusão teria saído errada se você não tivesse visto?
 
 **A regra da casa:** nenhum nome é apontado com base em uma fonte só. Para cada pessoa ou acontecimento que você afirmar, traga pelo menos **duas evidências independentes**, ou seja, em que um erro na primeira não causaria o mesmo erro na segunda. Dois depoimentos de quem conversou entre si valem como um. Nem tudo o que você precisa saber está no banco: quando usar um fato de fora, traga a fonte. E, se chamar alguma coisa de estranha, mostre com que frequência ela acontece nas outras noites.
@@ -139,7 +157,7 @@ Além da conclusão, faça no Power BI ou no Tableau **um painel de uma página*
 2. **O caderno**, com as consultas, as contas e os gráficos. Quem clicar em **Executar tudo** tem que chegar aos mesmos números.
 3. **O painel**: o arquivo da ferramenta (`.pbix` ou `.twbx`), uma imagem da página e as quatro respostas da prova do clique. Se abriu a pasta de socorro, diga o que abriu.
 4. **Os depoimentos que você usou**, com o que cada um virou: que dia, que hora, que ponto no mapa. Diga também quais você descartou, e por quê.
-5. **A lista de quem você ouviu e do que perguntou**, por que escolheu essas pessoas, e o que cada resposta mudou na sua investigação. Inclusive as que não deram em nada.
+5. **A lista de quem você ouviu e do que perguntou**, por que escolheu essas pessoas, e o que cada resposta mudou na sua investigação. Inclusive as que não deram em nada. Junto dela, a lista dos seus pedidos à sargento, com os motivos: `pedidos()` escreve essa lista para você.
 
 Quando terminar, compare com o [gabarito.md](gabarito.md).
 

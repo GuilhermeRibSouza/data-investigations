@@ -12,7 +12,7 @@ A resposta diz qual arquivo abrir:
 
 | O que te trava | Abra |
 |---|---|
-| Não sei o que procurar | [empurroes.md](empurroes.md). Há dois para cada pergunta da sargento, e nenhum deles responde |
+| Não sei o que procurar | [empurroes.md](empurroes.md). Há dois para cada pergunta da sargento, um que serve para todas e um para quando ela devolve o seu pedido, e nenhum deles responde |
 | Sei o que quero, e não sei fazer em SQL | [sql.md](sql.md) |
 | Sei o que quero, e não sei fazer em Python | [python.md](python.md) |
 | Sei o que quero, e não sei fazer no Power BI ou no Tableau | [painel.md](painel.md) |
