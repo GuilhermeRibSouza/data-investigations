@@ -19,6 +19,37 @@ INSERT INTO collected VALUES ('Ana',  '2025-05-03 08:20'), ('Bia',  '2025-05-03 
 They are a bakery's phone orders, and the orders collected at the counter.
 
 <details>
+<summary><b>Check whether a join lost or made up rows</b>: count before and after</summary>
+
+Each clerk types the neighborhood their own way:
+
+```python
+rehearsal.executescript("""
+CREATE TABLE neighborhoods (neighborhood TEXT, driver TEXT);
+CREATE TABLE deliveries (neighborhood TEXT, day TEXT, loaves INTEGER);
+INSERT INTO neighborhoods VALUES ('Center', 'Davi'), ('North', 'Elis');
+INSERT INTO deliveries VALUES ('Center', '2025-05-03', 20), ('North', '2025-05-03', 12), ('North', '2025-05-03', 12),
+                              ('CENTER', '2025-05-04', 25), ('North ', '2025-05-04', 9);
+""")
+pd.read_sql("""
+SELECT (SELECT count(*) FROM deliveries)                                                        AS deliveries,
+       (SELECT count(*) FROM deliveries d JOIN neighborhoods n ON n.neighborhood = d.neighborhood) AS joined,
+       (SELECT count(*) FROM deliveries d JOIN neighborhoods n
+        ON lower(n.neighborhood) = lower(trim(d.neighborhood)))                                 AS now_yes,
+       (SELECT count(*) FROM (SELECT DISTINCT * FROM deliveries))                               AS without_repeats
+""", rehearsal)
+```
+
+There are 5 deliveries, and only 3 join. No error shows up: `JOIN` silently throws away whatever doesn't find a match. `trim` takes the spaces off the ends, `lower` turns everything into lowercase, and all 5 come back. `DISTINCT` shows that one delivery went in twice. Before you delete a repeated row, ask whether two identical deliveries could really have happened.
+</details>
+
+<details>
+<summary><b>Find what is blank</b>: <code>IS NULL</code></summary>
+
+An empty field isn't zero, and it isn't equal to anything, not even to another empty one. `WHERE time = NULL` never returns any row: the right way is `WHERE time IS NULL`. And be careful with comparisons: `time > '08:00'` also leaves out whatever is blank, without telling you. Count the empty ones before you compare anything.
+</details>
+
+<details>
 <summary><b>Compare a row with the previous one</b>: <code>LAG</code></summary>
 
 How much did Ana's order change from one day to the next? `LAG` brings the value from the row before, inside the group you choose:
@@ -31,7 +62,7 @@ FROM orders
 """, rehearsal)
 ```
 
-Each customer's first row is empty, because there is no previous one. The full explanation is in [Case 04](../../04-the-salty-cheese-bread/README.md).
+Each customer's first row is empty, because there is no previous one. The same command finds what is missing in a sequence: if the invoices are numbered, the difference between one and the previous one has to be 1. The full explanation is in [Case 04](../../04-the-salty-cheese-bread/README.md).
 </details>
 
 <details>

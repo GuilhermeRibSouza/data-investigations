@@ -1,13 +1,13 @@
 # Nudges
 
-Two for each of the sergeant's questions. They are questions, not answers. Open the first one, go back to the case, and only open the second one if nothing changes in an hour.
+Two for each of the sergeant's questions, and two at the end: one for when you think you have understood, and one for when she sends your request back. They are questions, not answers. Open the first one, go back to the case, and only open the second one if nothing changes in an hour.
 
-## 1. The map
+## 1. What the sheriff is going to say
 
 <details>
 <summary>First nudge</summary>
 
-The map answers a question. Write down which one. Now write down the question the task force thinks it answers. Are they the same?
+They are three sentences, and each one answers a different question. Write down the three questions. Does any of the sentences depend on another one to be true?
 </details>
 
 <details>
@@ -16,7 +16,7 @@ The map answers a question. Write down which one. Now write down the question th
 Is "close" a lot or a little? To know that, you need something to compare it with. What else, in this database, has a latitude and a longitude?
 </details>
 
-## 2. The deaths
+## 2. The last night
 
 <details>
 <summary>First nudge</summary>
@@ -27,47 +27,49 @@ Pick one person only. Write down what an ordinary night was like for them, hour 
 <details>
 <summary>Second nudge</summary>
 
-The newspaper made a list with six names. Who said the list is right? And who wrote down each date, and based on what someone said?
+Your map shows all twenty-four hours at once. Did the six people live through all of that at the same time?
 </details>
 
-## 3. The place
+## 3. Friday
 
 <details>
 <summary>First nudge</summary>
 
-You know where each person was found, and the statements tell where they were seen. Between one place and the other, what do the records show?
+Next to each strange thing you found, write down on how many other dates it happens. Do the ones that are left have anything in common?
 </details>
 
 <details>
 <summary>Second nudge</summary>
 
-Reread what Edna Marsh says. She is talking about neighborhoods. How do you measure, with these tables, what she describes?
+Split the records into two piles: the ones a person wrote, and the ones a machine counted on its own. Do the two piles tell the same story?
 </details>
 
-## 4. The alibis
+## 4. The data
 
 <details>
 <summary>First nudge</summary>
 
-Build the timeline of one night with every source, including the text messages. Does anything happen before it should?
+Pick two tables that talk about the same moment. Do they always agree, or only in some months?
 </details>
 
 <details>
 <summary>Second nudge</summary>
 
-Every record was made by someone, or by a machine, somewhere. For each time on your timeline, ask where it was written down.
+Count the rows before and after each join. When the number changes and you didn't expect it to, who disappeared?
 </details>
 
-## 5. The name
+## When you already have an explanation
 
 <details>
-<summary>First nudge</summary>
+<summary>A nudge for any of the four</summary>
 
-Next to each strange thing you found, write down on how many other nights it happens. Do the ones that are left have anything in common?
+Suppose it is right. Which other record, or which other person, should show the same thing? Write down what you expect to find before you look, and only then go and look.
 </details>
 
-<details>
-<summary>Second nudge</summary>
+## When the sergeant sends your request back
 
-One piece of paper says who **should** be somewhere. Which other piece of paper says who **was**?
+<details>
+<summary>One nudge, and only one</summary>
+
+Put yourself in the place of the judge, who has never heard of the case. Is a number on its own big or small? Bring along what it should be compared with.
 </details>
