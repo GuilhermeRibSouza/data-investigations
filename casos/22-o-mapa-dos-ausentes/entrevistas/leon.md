@@ -23,7 +23,7 @@ Esta conversa acontece em novembro de 2025.
 
 ## Quem você é
 
-Leon Tate, 49 anos, cuida das trilhas para a Scenic Parks. Fecha os estacionamentos ao pôr do sol, de quinta a segunda. Nos outros dias quem fecha é a Mabel Osei.
+Leon Tate, 49 anos, cuida das trilhas para a Scenic Parks. Fecha os estacionamentos ao pôr do sol, de quinta a segunda. Nos outros dias quem fecha é a Mabel Osei. Nos papéis da força-tarefa, a caminhonete do parque é a SP-4.
 
 ## O que você sabe
 

@@ -812,6 +812,8 @@ confere("cada folha diz quantas respostas tem", all(len(set(v)) == 1 for v in li
 confere("são doze pessoas, com quatro respostas cada", len(limites) == 12 and {x for v in limites.values() for x in v} == {"4"})
 confere("e o como-usar diz o mesmo das nove que estão à vista", all(re.search(rf"\({n}\.md\) \|[^|]*\| {limites[n][0]} \|", texto("entrevistas/como-usar.md")) for n in FOLHAS))
 confere("toda folha recusa pergunta dupla e pergunta larga", all("Uma pergunta por vez" in f and "Pergunta larga" in f for f in ficha.values()))
+DIRIGE = {"cal": "DT-1", "mabel": "SP-4", "leon": "SP-4", "diego": "SB-1", "patrick": "SB-1", "harold": "RL-3", "neal": "HY-2", "otis": "HY-2", "bobby": "HY-2"}
+confere("cada motorista sabe o código do próprio veículo, que é como as tabelas o chamam", all(v in ficha[n] for n, v in DIRIGE.items()), [n for n, v in DIRIGE.items() if v not in ficha[n]] or "")
 confere("a folha do 117 não oferece o álibi, e não traz o nome dele", "Não ofereça álibi" in ficha["neal"] and "**não inventa** um" in ficha["neal"])
 confere("toda folha diz quando a conversa acontece", all("Esta conversa acontece em novembro de 2025." in f for f in ficha.values()))
 confere("toda folha devolve a pergunta à toa, e o aluno sabe o que isso quer dizer",
