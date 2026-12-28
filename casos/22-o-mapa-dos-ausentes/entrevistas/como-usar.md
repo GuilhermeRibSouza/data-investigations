@@ -36,7 +36,7 @@ Se a sua IA não aceitar arquivos, copie o conteúdo e cole como primeira mensag
 
 ## O que esperar
 
-- **Cada pessoa responde quatro perguntas.** Ela conta em voz alta ("resposta 3 de 4") e, no fim, encerra. Se for a pessoa que te perguntar alguma coisa, responder a ela não gasta nada.
+- **Cada pessoa responde quatro perguntas.** Ela conta em voz alta ("resposta 3 de 4") e, no fim, encerra. Se for a pessoa que te perguntar alguma coisa, responder a ela não gasta nada. Um papel que você entregar no meio da conversa pode dar direito a uma pergunta a mais, e então ela mesma avisa.
 - **Uma pergunta por vez.** Se você mandar duas juntas, só a primeira é respondida.
 - **Ninguém oferece nada.** São poucas respostas, e uma pergunta larga gasta uma delas à toa. Quem chega com um registro na mão ouve outra conversa.
 - **Ninguém sabe o caso inteiro.** Fora do que ela sabe, a resposta é "não sei".

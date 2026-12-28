@@ -13,17 +13,9 @@ from pathlib import Path
 PASTA = Path(__file__).resolve().parent
 LIMITE = 5
 PRIMO = 2 ** 127 - 1
-# de quem são os papéis de cada um
-PAPEIS = {
-    "Halloran Yards": "Halloran Yards", "Dugan Towing": "Dugan Towing", "Scenic Parks": "Scenic Parks",
-    "Hospital St. Brendan": "Hospital St. Brendan", "River City Linen": "River City Linen",
-    "Cal Dugan": "Dugan Towing", "Leon Tate": "Scenic Parks", "Mabel Osei": "Scenic Parks",
-    "Diego Ruiz": "Hospital St. Brendan", "Patrick Lyle": "Hospital St. Brendan", "Harold Moss": "River City Linen",
-    "Walter Boone": "Walter Boone", "June Albright": "June Albright", "Grant Sewell": "Grant Sewell",
-}
 MESES = "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro".split()
 
-COMO = """De quem: uma das cinco empresas, uma pessoa que esteja nos registros, ou um crachá, pelo número.
+COMO = """De quem: uma empresa ou uma pessoa que esteja nos registros, pelo nome ou por um número.
 Por quê: até três motivos, um em cada linha, com o número que os registros mostram:
   uma contagem de noites (3 de 10), uma distância em milhas (3,1), uma data (31/12/2025),
   uma hora (0h30), um cartão de ônibus (1234-5678) ou um recibo (R99)."""
@@ -89,14 +81,15 @@ def junta(partes):
     return hashlib.sha256(segredo.to_bytes(16, "big")).digest()
 
 
-def quem_e(nome):
+def quem_e(nome, pasta=PASTA):
     """De quem são os papéis que essa palavra pede, ou None."""
     n = limpa(nome)
     numero = re.fullmatch(r"(?:[a-z]+[ ,-]+)*(?:n[.o]* ?)?0*(\d{2,3})", n)
     if numero:
         return f"crachá {numero[1]}"
-    certos = {de for quem, de in PAPEIS.items() if n and (n == limpa(quem) or n in limpa(quem).split())}
-    return certos.pop() if len(certos) == 1 else None
+    d = json.loads((pasta / "kessler.dat").read_text(encoding="utf-8"))
+    k = chave("de quem|" + re.sub(r"[^a-z0-9 ]", "", n), bytes.fromhex(d["sal"]))
+    return abre(k, d["nomes"][etiqueta(k)]) if etiqueta(k) in d["nomes"] else None
 
 
 def avalia(alvo, motivos, pasta=PASTA):
@@ -125,7 +118,7 @@ def lidos(pasta=PASTA):
 
 def pedir(quem, motivos=(), pasta=PASTA):
     motivos = [str(m) for m in ([motivos] if isinstance(motivos, str) else motivos) if str(m).strip()][:3]
-    feitos, alvo = lidos(pasta), quem_e(quem)
+    feitos, alvo = lidos(pasta), quem_e(quem, pasta)
     repetido = alvo in [p["de"] for p in feitos]
     if alvo is None:
         print('Kessler: "Esse nome não está nos papéis que eu tenho. Se está em um deles por um número, peça pelo número."')

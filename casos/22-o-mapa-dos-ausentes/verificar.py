@@ -111,6 +111,9 @@ VAZIOS = {"Dugan": "4 de 4", "Cal Dugan": "150 de 549", "Scenic Parks": "3/11/20
 confere("quem pede o papel errado com um motivo certo gasta o pedido e não recebe arquivo", all(leva(q, m)[0] == {} for q, m in VAZIOS.items()), [q for q, m in VAZIOS.items() if leva(q, m)[0] != {}] or "")
 confere("crachá se escreve de qualquer jeito", {kessler.quem_e(x) for x in ("117", "crachá 117", "Cracha nº 117", "HY-117", "0117", "vigia 117", "o crachá 117")} == {"crachá 117"})
 confere("nome que não está nos papéis não é aceito", not any(map(kessler.quem_e, ("Neal Hargrove", "Neal", "Otis Grady", "Bobby Kemp", "o vigia", ""))))
+PEDACOS = {"st. brendan": "Hospital St. Brendan", "Halloran": "Halloran Yards", "river city": "River City Linen", "Cal": "Dugan Towing", "June": "June Albright", "dugan": "Dugan Towing"}
+confere("um pedaço do nome basta", {p: kessler.quem_e(p) for p in PEDACOS} == PEDACOS)
+confere("o código que o aluno abre não lista quem tem papel, nem fala em crachá na ajuda", not re.search(r"Halloran|Sewell|Albright|Boone|Dugan|Tate", (AQUI / "kessler.py").read_text(encoding="utf-8")) and "crach" not in kessler.COMO)
 with tempfile.TemporaryDirectory() as pasta, contextlib.redirect_stdout(io.StringIO()) as dito:
     pasta = Path(pasta)
     (pasta / "kessler.dat").write_bytes((AQUI / "kessler.dat").read_bytes())
@@ -132,6 +135,9 @@ confere("os papéis da gaveta não trazem nome nenhum, só as iniciais", not re.
         and "titular N. H." in str(guardados) and "titular O. G." in str(guardados))
 so_dele = {q: "".join(p[0] for p in n.split()) for q, n in trancados.CRACHA.items()}
 confere("as iniciais só servem a um dos três", len(set(so_dele.values())) == 3 and so_dele["117"] == "NH", so_dele)
+com_iniciais = {" ".join(m) for (tab,) in sql("SELECT name FROM sqlite_master WHERE type = 'table'") for l in sql(f"SELECT * FROM {tab}") for x in l
+                for m in re.findall(r"\b([A-Z][a-zé]+) (?:[A-Z][a-zé]+ )?([A-Z][a-zé]+)\b", str(x)) if m[1] != "Hwy" and m[0][0] + m[1][0] in so_dele.values()}
+confere("e ninguém no banco tem as mesmas iniciais de um deles", not com_iniciais, com_iniciais or "")
 confere("a numeração dos recibos fecha: o que falta no banco está na gaveta",
         sorted([r for r, in sql("SELECT recibo FROM recibos")] + [l["recibo"] for l in guardados]) == [f"R{i:02d}" for i in range(1, 37)])
 
@@ -716,6 +722,8 @@ frases = {
     "o jeito de cada um": f"O 204 faz {br(JEITO['Grady'][0], 2)} milha em {JEITO['Grady'][1]:.0f} minutos. O 117 faz {br(JEITO['Hargrove'][0], 2)} em {JEITO['Hargrove'][1]:.0f}",
     "o jeito na noite de Marcus": f"**Marcus**: {br(media[QUATRO['V1']][0], 2)} milha em {media[QUATRO['V1']][1]:.0f} minutos",
     **{f"milhas na noite de {v}": f"| {NOME_CURTO[v]} | {br(rodou[n], 1)} |" for v, n in QUATRO.items()},
+    "centro dos quatro": f"a uns **{round(1000 * km(tuple(sum(CORPO[v][i] for v in QUATRO) / 4 for i in (0, 1)), casa), -1):.0f} metros** da casa",
+    "reboques de estrada": "há **sete reboques** de estrada" if sum(s[3] > 57.4 for s in guincho) == 7 else "?",
     "guincho": f"**{len(tarde)} das {len(NOITES)} noites**, {100 * len(tarde) / len(NOITES):.0f}% do tempo",
     "guincho e conexão": f"em {len(tarde & FALHA)} de {len(FALHA)}. Nas outras, em {len(tarde - FALHA)} de {len(NOITES) - len(FALHA)}",
     "acaso do guincho": f"uma vez em {round(math.comb(len(NOITES), 4) / math.comb(len(tarde), 4))}", "guincho nas outras": f"em mais {len(tarde) - 4}",

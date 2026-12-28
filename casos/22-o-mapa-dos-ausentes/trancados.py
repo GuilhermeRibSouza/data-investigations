@@ -3,7 +3,7 @@
 O gerar_dados.py junta estes textos com as folhas, o extrato e os recibos que saíram do banco, e tranca
 tudo no kessler.dat. Cada motivo certo é uma chave: sem os números, o arquivo não diz nada.
 """
-import base64, hashlib, hmac, json, random, zlib
+import base64, hashlib, hmac, json, random, re, zlib
 
 from kessler import PRIMO, chave, cifra, etiqueta, limpa
 
@@ -190,8 +190,8 @@ FALAS = {
                       "com a senha de cada nota. E os três vigias aceitaram falar, pelo número. Contam nas suas cinco conversas, como "
                       "todo mundo.\n\n"
                       "Os recibos que faltam na nossa numeração são deles, e o juiz quer um pedido para cada um. Peça pelo crachá.",
-    "crachá 117": "São três recibos, e o advogado passou a caneta em tudo o que pudesse dizer quem é. Quase tudo: ele não "
-                  "costuma ler o rodapé.",
+    "crachá 117": "São três recibos, e o advogado passou a caneta em tudo o que pudesse dizer quem é. Em tudo o "
+                  "que ele viu, pelo menos.",
     "crachá 204": "Três recibos. Este não pediu advogado: mandou perguntar se podia ficar com o original do segundo, de lembrança.",
     "crachá 231": "Foram dez noites, em julho, e nenhum papel além das folhas. Ele se ofereceu para trazer o contracheque.",
     "June Albright": "Isto não passa por juiz nenhum, é comigo. A June tem medo de perder o ponto, e quem tem medo não mente "
@@ -213,7 +213,7 @@ SO_O_PADRAO = "O juiz refez a sua conta, e ela está certa. Aí ele tirou os óc
 SO_AS_OUTRAS = "A conta está certa. Só que é a conta das noites comuns. O juiz quer saber o que aconteceu nas que importam."
 SO_O_LUGAR = "É verdade, e o juiz conferiu. Só que isso é sobre a calçada, e o que você pediu é a folha de uma caminhonete."
 SO_O_CARTAO = ("O cartão está certo, eu conferi com a Renata Prado. Mas a June tem medo de alguém, e eu não escrevo uma carta no "
-               "escuro. Quem estava de serviço quando esse cartão voltou a andar? Traga as duas coisas.")
+               "escuro. Diga-me de quem, nem que seja por um número, e traga as duas coisas.")
 SO_O_CRACHA = "Eu sei de quem você está falando. Só não sei o que a June tem com isso. Traga as duas coisas."
 
 # ----------------------------------------------- os motivos que o juiz aceita -
@@ -238,6 +238,26 @@ NADA_DE_NOVO = {                                                   # verdadeiros
     "Walter Boone": ["36 de 240", "36 de 216", "2 de 6", "22h58", "23h58", "2025-02-21"],
     "Grant Sewell": ["r29", "r31", "21h52", "9h06", "2025-09-27", "2025-09-29"],
 }
+
+# de quem são os papéis de cada um; vale o nome inteiro, ou um pedaço que só sirva a um
+PAPEIS = {
+    "Halloran Yards": "Halloran Yards", "Dugan Towing": "Dugan Towing", "Scenic Parks": "Scenic Parks",
+    "Hospital St. Brendan": "Hospital St. Brendan", "River City Linen": "River City Linen",
+    "Cal Dugan": "Dugan Towing", "Leon Tate": "Scenic Parks", "Mabel Osei": "Scenic Parks",
+    "Diego Ruiz": "Hospital St. Brendan", "Patrick Lyle": "Hospital St. Brendan", "Harold Moss": "River City Linen",
+    "Walter Boone": "Walter Boone", "June Albright": "June Albright", "Grant Sewell": "Grant Sewell",
+}
+
+
+def pedacos():
+    """Cada nome que a sargento entende, inteiro ou em parte, e de quem são os papéis."""
+    donos = {}
+    for nome, de in PAPEIS.items():
+        p = re.sub(r"[^a-z0-9 ]", "", limpa(nome)).split()
+        for i in range(len(p)):
+            for j in range(i + 1, len(p) + 1):
+                donos.setdefault(" ".join(p[i:j]), set()).add(de)
+    return {n: de.pop() for n, de in donos.items() if len(de) == 1 and len(n) > 2}
 
 
 def tranca_tudo(folhas, extrato, recibos):
@@ -275,5 +295,6 @@ def tranca_tudo(folhas, extrato, recibos):
     cofre("June Albright", {"carta-para-june.md": CARTA}, [(CARTAO, [1], SO_O_CARTAO), (["cracha 117"], [2], SO_O_CRACHA)])
     for alvo, verdades in NADA_DE_NOVO.items():
         cofre(alvo, {}, [(verdades, [1, 2], "")])
-    return json.dumps({"sal": sal.hex(), "motivos": dict(sorted(motivos.items())), "falas": dict(sorted(falas.items())),
+    nomes = {etiqueta(k): fecha(k, de) for k, de in ((chave(f"de quem|{n}", sal), de) for n, de in pedacos().items())}
+    return json.dumps({"sal": sal.hex(), "nomes": dict(sorted(nomes.items())), "motivos": dict(sorted(motivos.items())), "falas": dict(sorted(falas.items())),
                        "entregas": dict(sorted(entregas.items()))}, indent=0) + "\n"
