@@ -80,7 +80,7 @@ Nenhuma tabela diz onde as vítimas foram vistas pela última vez. O registro de
 | Denise | Tasha Reed | "na porta da velha fábrica de pianos", antes das onze | Edifício Corwin, 15/05/2025, antes das 23h |
 | Peter | Samuel Price | saiu "uns quarenta minutos" antes da "meia-noite de quarta-feira, dia 20" | Hotel Marlow, **19**/08/2025, 23h20 |
 | Carol | Robert Whitfield, Leon Tate | "aquela pedra virada para o oeste", o carro em Cravens | Sunset Rock, 03/11/2024, à tarde |
-| Dennis | Kelly Rourke, Nell Haskins | "falei com ele no sábado, às sete e meia. Ainda estava na loja" | loja em Brainerd, 27/09/2025, 19h30 |
+| Dennis | Kelly Rourke, Nell Dunaway | "falei com ele no sábado, às sete e meia. Ainda estava na loja" | loja em Brainerd, 27/09/2025, 19h30 |
 
 O porteiro não mentiu e não errou. A "meia-noite de quarta-feira" é o instante em que a terça acaba. Quarenta minutos antes disso ainda era **terça-feira, dia 19**. A filha confirma, sem saber: na quarta de manhã, no café, ele já não estava. E o cartão também: o último embarque é de 19 de agosto.
 
@@ -320,6 +320,8 @@ print(perto / 5000)
 
 Em **44%** dos sorteios, seis luvas "acusam" o Walter a menos de 500 metros. Cair a menos de 100, como os corpos, é mais raro, uns 2%. Mas "menos de 100" foi escolhido **depois** de ver o resultado, e a encosta inteira cabe em três quilômetros. O centro de qualquer coisa achada ali cai perto da casa de quem mora no meio dela.
 
+E tirar Carol e Dennis do mapa não resolve: com os quatro que sobram, o centro continua a uns **140 metros** da casa. Quem esperava ver o centro fugir pode achar que o xerife tinha razão. O centro descreve a encosta, e não uma pessoa.
+
 ### Terceira: ela é Walter Boone
 
 - **"Ele achou dois dos corpos."** Achou também **36 dos 240 objetos**, 15% de tudo, sempre cedo de manhã. Com 15% de chance em cada, achar dois ou mais de seis acontece em mais de uma a cada cinco vezes.
@@ -351,7 +353,7 @@ Leia só o que está escrito nas quatro noites:
 | Denise | "jantar", das 23h50 à 1h34 | alguém foi comer, e anotou |
 | Peter | uma ronda das 23h47 à 0h28 | uma ronda, como as outras |
 
-Cada linha inocenta. Só que o hodômetro é uma conta contínua, e quem não anota uma viagem não consegue desfazer as milhas. Meça o que o caminhão andou entre a ronda das dez da noite e a da meia-noite e meia, **esteja escrito ou não**:
+Cada linha inocenta. Ordenar as saídas por milhas também não resolve: acima do jantar de Denise há **sete reboques** de estrada do Cal, e as noites de Marcus e de Hannah nem aparecem. Só que o hodômetro é uma conta contínua, e quem não anota uma viagem não consegue desfazer as milhas. Meça o que o caminhão andou entre a ronda das dez da noite e a da meia-noite e meia, **esteja escrito ou não**:
 
 ```python
 conexao.executescript("""

@@ -23,7 +23,7 @@ Esta conversa acontece em novembro de 2025.
 
 ## Quem você é
 
-Cal Dugan, 52 anos, dono da Dugan Towing, que é você, um galpão e um guincho. Trabalha de noite há vinte anos.
+Cal Dugan, 52 anos, dono da Dugan Towing, que é você, um galpão e um guincho. Trabalha de noite há vinte anos. Nos papéis da força-tarefa, o seu guincho é o DT-1.
 
 ## O que você sabe
 

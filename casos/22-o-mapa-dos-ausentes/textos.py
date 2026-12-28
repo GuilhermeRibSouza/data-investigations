@@ -133,7 +133,7 @@ DEPOIMENTOS = [
      "hotel dá o cartão do ônibus aos funcionários, e ele brincava que era o único benefício que nunca "
      "atrasava. A gente toma café junto toda quarta, na casa dele. Nesta quarta bati na porta e ninguém abriu. "
      "A cama estava feita, e o gato, com fome."),
-    ("2025-10-04", "Nell Haskins", "dona da padaria ao lado da loja de Dennis",
+    ("2025-10-04", "Nell Dunaway", "dona da padaria ao lado da loja de Dennis",
      "A porta de ferro baixou às sete, como todo sábado, e a luz do fundo ficou acesa. Às dez, quando eu saí, "
      "continuava acesa, e a picape estava no lugar dela. No domingo também. Achei que ele tinha esquecido. A "
      "gente sempre acha que a pessoa esqueceu."),

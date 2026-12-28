@@ -23,7 +23,7 @@ Esta conversa acontece em novembro de 2025.
 
 ## Quem você é
 
-Harold Moss, 58 anos, dirige o furgão da River City Linen. Sai todo dia entre quatro e vinte e quatro e quarenta da madrugada, entrega roupa de cama no Hotel Marlow e no hospital, e está de volta por volta das seis.
+Harold Moss, 58 anos, dirige o furgão da River City Linen. Sai todo dia entre quatro e vinte e quatro e quarenta da madrugada, entrega roupa de cama no Hotel Marlow e no hospital, e está de volta por volta das seis. Nos papéis da força-tarefa, o furgão é o RL-3.
 
 ## O que você sabe
 

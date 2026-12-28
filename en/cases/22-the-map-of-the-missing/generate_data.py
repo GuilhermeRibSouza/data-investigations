@@ -10,24 +10,35 @@ Every record is born from the same timeline. The order is always this one:
           -> trips of the truck -> odometer -> receipts
 
 That way no record contradicts another by accident: whatever doesn't match is what the
-case is hiding. After generating it, run verify.py, which tries to knock down the solution.
+case is hiding. Only at the end, when the story is ready, each system spoils the data in
+its own way: a clock that didn't go back an hour, replaced cards, repeated rows, blank
+arrivals, trips nobody wrote down, sheets nobody signed, numbers copied wrong. The odometer
+doesn't forget. And, in the last step, the guards' names, PINs and receipts leave the
+database and go into kessler.dat, locked.
+After generating it, run verify.py, which tries to knock down the solution.
 """
 
 import bisect
+import csv
+import io
 import json
 import math
 import os
 import random
+import re
 import sqlite3
 from datetime import date, datetime, timedelta
 
+import locked
 import texts
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATABASE = os.path.join(HERE, "case22.db")
 R = random.Random(22112025)      # nights, buses and cards
-S = random.Random(17112025)      # calls, trails, missing persons
+S = random.Random(17112025)      # trails and missing persons
 T = random.Random(27092025)      # vehicles and receipts
+C = random.Random(24102025)      # calls
+U = random.Random(25122025)      # what each system spoiled
 
 START, END = date(2024, 5, 1), date(2025, 10, 31)
 NIGHTS = [START + timedelta(days=n) for n in range((END - START).days + 1)]
@@ -161,9 +172,10 @@ ADDRESS = {"V1": (35.00052, -85.32862), "V2": (35.00735, -85.32655), "V3": (35.0
 
 REPORTS = [date(2024, 10, 31), date(2024, 11, 27), date(2025, 3, 9), date(2025, 4, 20), date(2025, 7, 3)]
 GOOD_RIDE = date(2025, 6, 12)
-NEVER_MISSED = {date(2024, 11, 3), date(2025, 8, 20), date(2025, 9, 27), date(2025, 8, 5), date(2025, 8, 12)}
+NEVER_MISSED = {date(2025, 2, 9), date(2024, 11, 3), date(2025, 8, 20), date(2025, 9, 27), date(2025, 8, 5), date(2025, 8, 12)}
 VACATION = (date(2025, 7, 14), date(2025, 7, 27))
 SWAPS = {date(2025, 8, 5), date(2025, 8, 12), date(2025, 8, 19)}
+SUPER_BOWL = date(2025, 2, 9)      # the night one of the reports mentions, and when nothing happened
 
 
 def missed_nights():
@@ -358,6 +370,98 @@ def build_cards(delay):
     return sorted(cards), sorted(taps, key=lambda x: (x[1], x[0])), owners
 
 
+# ------------------------------------------------ what each system spoiled ----
+PETERS_NEW_CARD = date(2025, 3, 12)             # the hotel gave him another card
+LINE_6_CLOCK = (datetime(2024, 11, 3, 2), datetime(2025, 3, 9, 2))      # the machines on line 6 didn't go back an hour
+TWO_DIGITS = datetime(2025, 7, 1)               # the new system writes "06" instead of "6"
+
+
+def night_of(t):
+    return (t - timedelta(hours=6)).date()
+
+
+def changers(taps):
+    """For each night, who took the last 6 and who also took the 9, among the people with that habit."""
+    six, nine = {}, {}
+    sequence = {CODE[p[0]]: i for i, p in enumerate(LINES["6"])}
+    for c, t, line, stop in taps:
+        n = night_of(t)
+        if line == "6" and t >= at(n, 22, 35) + 2 * sequence[stop] * MIN:      # the last trip, and not the one before
+            six.setdefault(n, set()).add(c)
+        if line == "9" and stop == CODE[LINES["9"][0][0]]:
+            nine.setdefault(n, set()).add(c)
+    times = {}
+    for n, who in six.items():
+        for c in who & nine.get(n, set()):
+            times[c] = times.get(c, 0) + 1
+    regulars = {c for c, k in times.items() if k >= 8}
+    return {n: (six.get(n, set()) & regulars, six.get(n, set()) & nine.get(n, set()) & regulars) for n in NIGHTS}
+
+
+def erase_arrivals(last, taps):
+    """Nights when nobody wrote down the arrival. On line 6, the cards still tell what happened."""
+    who = changers(taps)
+    missed = [n for n in sorted(MISSED) if n not in CASE_NIGHT.values() and n not in REPORTS and n != GOOD_RIDE
+              and len(who[n][0]) >= 3 and not who[n][1]]
+    ordinary = [n for n in NIGHTS if n not in MISSED and n not in NEVER_MISSED and len(who[n][1]) >= 2]
+    blank = {("6", n) for n in [CASE_NIGHT["V1"], U.choice(missed), *U.sample(ordinary, 10)]}
+    for line in ("2", "4", "9", "11"):
+        blank |= {(line, n) for n in U.sample([n for n in NIGHTS if n not in CASE_NIGHT.values()], U.randint(5, 9))}
+    return [(*u[:5], None if (u[1], date.fromisoformat(u[0])) in blank else u[5]) for u in last]
+
+
+def spoil_cards(cards, taps, owners):
+    """Cards replaced along the way, a clock running fast, a new line code and repeated rows."""
+    cards, taps = list(cards), list(taps)
+    used = {c[0] for c in cards}
+    data = {c[0]: c for c in cards}
+
+    def replace(old, last_night, issued):
+        """The old card stops on `last_night`; the new one, with the same routine, starts on `issued`."""
+        new = old
+        while new in used or new[5:] in ("0619", "0707"):
+            new = f"{U.randint(1000, 9899)}-{U.randint(0, 9999):04d}"
+        used.add(new)
+        cards.append((new, data[old][1], data[old][2], issued.isoformat()))
+        taps[:] = [(new if c == old and night_of(t) >= issued else c, t, line, p) for c, t, line, p in taps
+                   if not (c == old and last_night < night_of(t) < issued)]
+        return new
+
+    owners = dict(owners)
+    owners["V5 old"] = owners["V5"]
+    owners["V5"] = replace(owners["V5"], PETERS_NEW_CARD - timedelta(days=1), PETERS_NEW_CARD)
+
+    # living passengers who lost their card right after a night with a missed connection
+    who, replaced = changers(taps), []
+    middle = [n for n in sorted(MISSED) if date(2024, 8, 1) < n < date(2025, 9, 1) and n not in CASE_NIGHT.values()]
+    U.shuffle(middle)
+    for n in middle:
+        free = sorted(c for c in who[n][0] if c not in owners.values() and c not in [t[0] for t in replaced]
+                      and all(sum(1 for x, t, *_ in taps if x == c and (t < at(n, 0)) == before) >= 40
+                              for before in (True, False)))
+        if free and len(replaced) < 4:
+            c = U.choice(free)
+            replaced.append((c, replace(c, n, n + timedelta(days=U.randint(2, 6))), n))
+    # and others, on any night
+    times = {}
+    for c, *_ in taps:
+        times[c] = times.get(c, 0) + 1
+    others = sorted(c for c, k in times.items() if k >= 90 and c not in owners.values()
+                    and c not in {x for t in replaced for x in t[:2]} and data.get(c, ("", "", ""))[2] == "machine")
+    for c in U.sample(others, 7):
+        n = U.choice([n for n in NIGHTS if date(2024, 9, 1) < n < date(2025, 8, 15) and n not in MISSED])
+        replace(c, n, n + timedelta(days=U.randint(2, 9)))
+
+    rows = []
+    for c, t, line, p in taps:
+        if line == "6" and LINE_6_CLOCK[0] <= t < LINE_6_CLOCK[1]:
+            t += 60 * MIN
+        rows.append((c, t, line if t < TWO_DIGITS else line.zfill(2), p))
+        if U.random() < 0.015:
+            rows.append(rows[-1])
+    return sorted(cards), sorted(rows, key=lambda x: (x[1], x[0])), owners, replaced
+
+
 # ------------------------------------------------------------- on the map -----
 def pieces(categories):
     """Stretches of street with the cumulative length, to draw points on them."""
@@ -392,15 +496,15 @@ def activity(p):
 def in_the_void(p):
     """The area of the private security: the yard and both sides of Broad."""
     yard = 35.0222 <= p[0] <= 35.0291 and -85.3200 <= p[1] <= -85.3112
-    return yard or km(p, STOP) < 0.42
+    return yard or km(p, STOP) < 0.52
 
 
-def draw_point(stretches, cumulative, spread):
+def draw_point(stretches, cumulative, spread, luck):
     while True:
-        a, b = stretches[bisect.bisect(cumulative, S.random() * cumulative[-1])]
-        f = S.random()
+        a, b = stretches[bisect.bisect(cumulative, luck.random() * cumulative[-1])]
+        f = luck.random()
         lat, lon = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
-        p = (round(lat + S.gauss(0, spread) / 110950, 5), round(lon + S.gauss(0, spread) / 91150, 5))
+        p = (round(lat + luck.gauss(0, spread) / 110950, 5), round(lon + luck.gauss(0, spread) / 91150, 5))
         if 34.9860 < p[0] < 35.0790 and -85.3840 < p[1] < -85.2360:
             return p
 
@@ -409,24 +513,32 @@ TYPES = {"noise": 20, "traffic accident": 14, "theft": 15, "suspicious person": 
          "fight": 7, "abandoned vehicle": 6, "loose animal": 5, "power outage": 4, "vandalism": 6}
 
 
+def at_night(t):
+    """The hours when only the private security is in the yard."""
+    return t.hour < 6 or (t.hour, t.minute) >= (21, 30)
+
+
+LANDMARKS = [(la, lo) for *_, la, lo in texts.PLACES] + [(p[1], p[2]) for listed in LINES.values() for p in listed]
+
+
+def on_the_edge(p):
+    """At 500 meters from a place, nobody stands right on the line: the count can't depend on the formula."""
+    return any(abs(km(p, m) - 0.5) < 0.004 for m in LANDMARKS)
+
+
 def build_calls():
+    """By day, people call from everywhere. At night, around the yard, nobody calls the police."""
     stretches, cumulative = pieces({"street": 1.0, "wide street": 1.6, "avenue": 2.3})
     rows, avoided = [], 0
-    while len(rows) < 1400:
-        p = draw_point(stretches, cumulative, 12)
-        if in_the_void(p):
-            avoided += 1
-            continue
-        t = at(S.choice(NIGHTS), S.choices(range(24), [5, 4, 3, 2, 1, 1, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 7, 8, 9, 9, 8])[0],
-               S.randrange(60))
-        rows.append((t, S.choices(list(TYPES), list(TYPES.values()))[0], *p))
-    # around the area, the calls thin out little by little: nobody patrols with a compass
-    state = S.getstate()
-    for i, (t, kind, *p) in enumerate(rows):
-        while in_the_void(p) or S.random() > (km(p, STOP) - 0.42) / 0.38:
-            p = draw_point(stretches, cumulative, 12)
-        rows[i] = (t, kind, *p)
-    S.setstate(state)
+    while len(rows) < 2400:
+        p = draw_point(stretches, cumulative, 12, C)
+        t = at(C.choice(NIGHTS), C.choices(range(24), [5, 4, 3, 2, 1, 1, 2, 3, 4, 4, 4, 5, 5, 5, 5, 6, 7, 7, 7, 7, 8, 9, 9, 8])[0],
+               C.randrange(60))
+        avoided += at_night(t) and in_the_void(p)
+        # at night, around the yard, the calls thin out little by little: nobody patrols with a compass
+        while on_the_edge(p) or at_night(t) and (in_the_void(p) or C.random() > (km(p, STOP) - 0.52) / 0.38):
+            p = draw_point(stretches, cumulative, 12, C)
+        rows.append((t, C.choices(list(TYPES), list(TYPES.values()))[0], *p))
     rows.sort()
     return [(f"C{i:04d}", stamp(t), kind, la, lo) for i, (t, kind, la, lo) in enumerate(rows, 1)], avoided
 
@@ -466,6 +578,8 @@ def build_finds(house):
         else:
             t = at(n, S.randint(8, 18), S.randrange(60))
             who = S.choices(["park staff", "visitor"], [3, 2])[0]
+        if any(x[2:4] == p for x in rows):
+            p = (round(p[0] + 0.00012, 5), p[1])
         rows.append((t, S.choice(OBJECTS), *p, who))
     rows.sort()
     return [(f"F{i:03d}", stamp(t), o, la, lo, q) for i, (t, o, la, lo, q) in enumerate(rows, 1)]
@@ -474,7 +588,7 @@ def build_finds(house):
 FIRST_NAMES = ["Alan", "Bonnie", "Carl", "Dora", "Eddie", "Faye", "Gus", "Hazel", "Ian", "Joyce", "Kurt", "Lila", "Miles",
                "Nina", "Oscar", "Pearl", "Quincy", "Rhonda", "Seth", "Trudy", "Vince", "Wanda", "Yusuf", "Zoe", "Amir",
                "Celia", "Dwight", "Elena", "Felix", "Greta"]
-LAST_NAMES = ["Abbott", "Barlow", "Conner", "Dalton", "Easley", "Farrow", "Gibbs", "Hollis", "Ivey", "Jarvis",
+LAST_NAMES = ["Abbott", "Barlow", "Conner", "Dalton", "Easley", "Farrow", "Gibbs", "Lassiter", "Ivey", "Jarvis",
               "Keller", "Lowry", "Mercer", "Nolan", "Osborne", "Pickett", "Quill", "Ramos", "Sutter", "Thorne",
               "Upton", "Vaughn", "Weller", "Yates", "Zimmer", "Ashby", "Bristow", "Cortez", "Draper", "Ellison"]
 OUTCOMES = [("came back on their own", 27), ("was with relatives", 15), ("was in a hospital", 9),
@@ -492,7 +606,7 @@ def build_missing():
         if (first_names[i], last_names[i]) in zip(first_names[:i], last_names[:i]):
             last_names[i], last_names[i - 1] = last_names[i - 1], last_names[i]
     for i, end in enumerate(outcomes):
-        home, found = (draw_point(stretches, cumulative, 15) for _ in range(2))
+        home, found = (draw_point(stretches, cumulative, 15, S) for _ in range(2))
         n = S.choice(NIGHTS[:-20])
         if end == "was in a hospital":
             found = (35.04865, -85.29165)
@@ -526,13 +640,25 @@ def sunset(day):
 # kilometers by road, one way, measured on the OpenStreetMap network from Broad at 27th
 STREET_KM = {"V1": 5.68, "V3": 2.81, "V4": 5.32, "V5": 4.05}
 KIMBALL_OUT, KIMBALL_BACK = 25.5, 27.3        # miles: from the mountainside to Kimball, and from Kimball to the yard
+DETOUR = {"V1": 1.0, "V3": 0.7, "V4": 1.3, "V5": 0.8}      # nobody takes the shortest way on the map
 HOMES_KM = [2.6, 3.3, 3.6, 4.4, 5.2, 6.1]      # rides that ended well
 # the nights of the people who called the tip line: he went out, offered a ride and came back to the yard
-APPROACHES = {date(2024, 10, 31): (51, 8, 0.4), date(2024, 11, 27): (47, 7, 0.5), date(2025, 3, 9): (48, 6, 0.4),
-              date(2025, 4, 20): (47, 12, 0.9), date(2025, 7, 3): (46, 19, 0.3)}      # minute of departure, duration, miles
-# the tow truck on the four nights: the times of its other three departures
-TOW_TRUCK = {"V1": ((18, 25), (20, 40), (26, 10)), "V3": ((18, 7), (20, 52), (24, 50)),
-             "V4": ((17, 58), (20, 31), (25, 48)), "V5": ((18, 41), (21, 3), (26, 27))}
+APPROACHES = {date(2024, 10, 31): (51, 8, 0.4), date(2024, 11, 27): (47, 7, 0.7), date(2025, 3, 9): (48, 6, 0.4),
+              date(2025, 4, 20): (47, 12, 0.9)}      # minute of departure, duration, miles
+KAYLA = date(2025, 7, 3)                       # the one who stopped for her was the tow truck
+# the tow truck on the nights that matter: the times of its other trips, and the trip near midnight (minute, duration, miles)
+TOW_TRUCK = {CASE_NIGHT["V1"]: ((18, 25), (20, 40), (26, 10)), CASE_NIGHT["V3"]: ((18, 7), (20, 52), (24, 50)),
+             CASE_NIGHT["V4"]: ((17, 58), (20, 31), (25, 48)), CASE_NIGHT["V5"]: ((18, 41), (21, 3), (26, 27)),
+             KAYLA: ((18, 12), (20, 25), (25, 20)), SUPER_BOWL: ((19, 2), (25, 35))}
+NEAR_MIDNIGHT = {CASE_NIGHT["V1"]: (46, 55, 11.8), CASE_NIGHT["V3"]: (51, 38, 9.4), CASE_NIGHT["V4"]: (48, 64, 14.6),
+                 CASE_NIGHT["V5"]: (44, 32, 5.0), KAYLA: (37, 49, 8.7), SUPER_BOWL: (45, 41, 9.9)}
+IN_THE_GARAGE = {date(2024, 11, 27), date(2025, 4, 20), GOOD_RIDE}      # on these it couldn't be the tow truck
+PIN = {"N. Hargrove": "4471", "O. Grady": "2068", "B. Kemp": "3950"}
+# the badge number goes at the top of the sheet, and each person writes it their own way
+SIGNS = {"N. Hargrove": ["117", "0117", "HY-117"], "O. Grady": ["204", "0204", "HY-204"], "B. Kemp": ["231", "0231", "HY-231"]}
+COVERED = {"HY-2", "SB-1", "RL-3"}             # three companies covered the name of whoever drove
+# (miles, minutes) of an ordinary patrol: each guard has their own way of going around the yard
+PATROL = {"O. Grady": ((1.2, 1.5), (17, 21)), "N. Hargrove": ((1.4, 1.8), (20, 26)), "B. Kemp": ((1.3, 1.6), (18, 24))}
 
 
 def on_schedule(n):
@@ -543,96 +669,187 @@ def on_schedule(n):
     return "N. Hargrove"
 
 
+def swap_neighbors(value):
+    """Whoever copies the number off the dashboard sometimes swaps two digits. It only counts if the number grows."""
+    d = list(f"{value:.1f}")
+    pairs = [i for i in range(len(d) - 5, len(d) - 3) if d[i] < d[i + 1]]
+    if not pairs:
+        return None
+    i = T.choice(pairs)
+    d[i], d[i + 1] = d[i + 1], d[i]
+    return float("".join(d))
+
+
 def build_vehicles():
-    """One row per trip, with a continuous odometer for each vehicle."""
-    departures, slips = {e[3]: [] for e in texts.COMPANIES}, []
+    """One row per trip somebody wrote down. The others don't become a row, but the odometer runs just the same."""
+    trips, slips = {e[3]: [] for e in texts.COMPANIES}, []
 
     by_neal = sorted(n for n in MISSED if on_schedule(n) == "N. Hargrove" and n < date(2025, 9, 1)
                      and n not in CASE_NIGHT.values() and n not in REPORTS and n != GOOD_RIDE)
+    by_otis = sorted(n for n in MISSED if on_schedule(n) == "O. Grady" and n not in CASE_NIGHT.values())
     rides = dict(zip(sorted(T.sample(by_neal, 6)), T.sample(HOMES_KM, 6)))
+    not_noted = set(T.sample(sorted(rides), 3)) | {GOOD_RIDE} | {date(2024, 11, 27), date(2025, 3, 9)}
     rides[GOOD_RIDE] = 6.3
+    told = set(CASE_NIGHT.values()) | set(rides) | set(REPORTS) | SWAPS | {SUPER_BOWL}
     refuels = {n for i, n in enumerate(NIGHTS) if i % 9 == 4}
     refuels = {n for n in refuels if n not in SWAPS and n not in MISSED} | {CASE_NIGHT["V5"]}
-    odd_trips = T.sample([n for n in NIGHTS if n not in MISSED and n not in refuels and n not in SWAPS], 14)
+    free = [n for n in NIGHTS if n not in MISSED and n not in refuels and n not in told]
+    T.shuffle(free)
+    odd_trips = [T.choice(by_otis)] + free[:27]          # the first 16, near midnight
+    forgotten = set(odd_trips[2:8] + odd_trips[17:21])
+    short = set(free[27:42]) | set(T.sample([n for n in by_neal if n not in rides], 3))
+    unsigned = set(free[42:67]) | {CASE_NIGHT["V1"]}     # sheets nobody signed
+    ordinary = [n for n in NIGHTS if n not in TOW_TRUCK and n not in IN_THE_GARAGE]      # the tow truck knows nothing about buses
+    late_tow = {n for group in ([n for n in ordinary if n in MISSED], [n for n in ordinary if n not in MISSED])
+                for n in T.sample(group, round(0.20 * len(group)))}
 
     for n in NIGHTS:
-        who, night = on_schedule(n), []
+        who, night = on_schedule(n), []              # (left, returned, miles, reason); reason None: nobody wrote it down
+        signature = "" if n in unsigned else SIGNS[who][0] if n in told else T.choices(SIGNS[who], [8, 2, 1])[0]
+        miles_, minutes_ = PATROL["N. Hargrove" if n in SWAPS else who]
+
+        def patrol(start):
+            forgot = n not in told and T.random() < 0.03
+            night.append((start, start + T.randint(*minutes_) * MIN, round(T.uniform(*miles_), 1), None if forgot else "patrol"))
+
         if n in refuels:
             start = at(n, 22, T.randint(4, 12))
             night.append((start, start + T.randint(12, 17) * MIN, round(T.uniform(0.7, 0.9), 1), "fuel"))
             slips.append((n, start + T.randint(5, 9) * MIN, who if n not in SWAPS else "N. Hargrove"))
-        start = at(n, 22, T.randint(30, 38) if n in refuels else T.randint(0, 14))
-        night.append((start, start + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "patrol"))
+        patrol(at(n, 22, T.randint(30, 38) if n in refuels else T.randint(0, 14)))
         case_id = next((v for v, d in CASE_NIGHT.items() if d == n), None)
         midnight = at(n, 24, T.randint(26, 41))
-        if case_id == "V4":
-            start, end = at(n, 23, 50), at(n, 25, 34)
-            night.append((start, end, round(STREET_KM[case_id] / MILE + KIMBALL_OUT + KIMBALL_BACK + 0.2, 1), "dinner"))
+        if case_id == "V1":                          # didn't write the trip down
+            night.append((at(n, 23, 49), at(n, 24, 36), round(2 * STREET_KM[case_id] / MILE + DETOUR[case_id], 1), None))
+            midnight = at(n, 24, 52)
+        elif case_id == "V3":                        # wrote down a patrol, and kept quiet about what came next
+            night.append((at(n, 23, 41), at(n, 24, 6), 1.5, "patrol"))
+            night.append((at(n, 24, 10), at(n, 24, 44), round(2 * STREET_KM[case_id] / MILE + DETOUR[case_id], 1), None))
+            midnight = at(n, 24, 58)
+        elif case_id == "V4":                        # wrote it all down, with a receipt in hand
+            night.append((at(n, 23, 50), at(n, 25, 34),
+                          round(STREET_KM[case_id] / MILE + KIMBALL_OUT + KIMBALL_BACK + DETOUR[case_id], 1), "dinner"))
             midnight = at(n, 25, 49)
-        elif case_id:
-            start = at(n, 23, {"V1": 49, "V3": 52, "V5": 47}[case_id])
-            lasts = {"V1": 47, "V3": 36, "V5": 41}[case_id]
-            night.append((start, start + lasts * MIN, round(2 * STREET_KM[case_id] / MILE + 0.1, 1), "patrol"))
-            midnight = start + (lasts + 14) * MIN
+        elif case_id == "V5":                        # wrote it down, on the sheet with somebody else's name
+            night.append((at(n, 23, 47), at(n, 24, 28), round(2 * STREET_KM[case_id] / MILE + DETOUR[case_id], 1), "patrol"))
+            midnight = at(n, 24, 42)
         elif n in rides:
             start = at(n, 23, T.randint(45, 54))
             lasts = round(2 * rides[n] / 38 * 60) + T.randint(4, 7)
-            night.append((start, start + lasts * MIN, round(2 * rides[n] / MILE + T.uniform(0.0, 0.3), 1), "patrol"))
+            night.append((start, start + lasts * MIN, round(2 * rides[n] / MILE * T.uniform(1.0, 1.25), 1),
+                          None if n in not_noted else "patrol"))
             midnight = max(midnight, start + (lasts + 12) * MIN)
         elif n in APPROACHES:
             minute, lasts, miles = APPROACHES[n]
-            night.append((at(n, 23, minute), at(n, 23, minute + lasts), miles, "patrol"))
+            night.append((at(n, 23, minute), at(n, 23, minute + lasts), miles, None if n in not_noted else "patrol"))
+        elif n in short:                             # a gate, a cover, a container: back soon
+            start = at(n, 23, T.randint(20, 55))
+            night.append((start, start + T.randint(5, 14) * MIN, round(T.uniform(0.3, 0.9), 1), T.choice([None, None, "back gate"])))
         elif n in odd_trips:
-            start = at(n, 23, T.randint(32, 58)) if odd_trips.index(n) < 4 else at(n, 25, T.randint(20, 55))
-            miles = round(T.uniform(1.8, 6.5), 1)
+            start = at(n, 23, T.randint(32, 58)) if odd_trips.index(n) < 16 else at(n, 25, T.randint(20, 55))
+            miles = round(T.uniform(2.3, 7.8), 1)
             end = start + round(miles * MILE / 34 * 60 + T.randint(6, 14)) * MIN
             reason = T.choice(["snack", "part", "bank"]) if T.random() < 0.6 else "patrol"
-            night.append((start, end, miles, "part" if who == "O. Grady" else reason))
+            night.append((start, end, miles, None if n in forgotten else "part" if who == "O. Grady" else reason))
             if start.hour == 23:
                 midnight = max(midnight, end + 9 * MIN)
-        night.append((midnight, midnight + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "patrol"))
+        elif n not in told and T.random() < 0.09:    # one more patrol, at no fixed time
+            patrol(at(n, 23, T.randint(12, 48)))
+            midnight = max(midnight, night[-1][1] + 9 * MIN)
+        patrol(midnight)
         for h in (27, 29):
-            start = at(n, h, T.randint(0, 16))
-            night.append((start, start + T.randint(17, 26) * MIN, round(T.uniform(1.2, 1.8), 1), "patrol"))
-        departures["HY-2"] += [(who, *s) for s in sorted(night)]
+            patrol(at(n, h, T.randint(0, 16)))
+        night.sort(key=lambda s: s[0])
+        if n not in told:                            # maneuvers inside the yard
+            for _, end, *_ in night[:-1]:
+                if T.random() < 0.18:
+                    trips["HY-2"].append((signature, end + 2 * MIN, end + 4 * MIN, T.choice([0.1, 0.1, 0.2]), None))
+        trips["HY-2"] += [(signature, a, b, m, reason if reason != "patrol" else T.choices(["patrol", "Patrol", "patrol "], [8, 2, 1])[0])
+                          for a, b, m, reason in night]
+        if T.random() < (0.7 if (n + timedelta(days=1)).weekday() < 5 else 0.15):       # the sheet only covers the night
+            trips["HY-2"].append((signature, at(n, 34), at(n, 41), round(T.uniform(0.8, 14.0), 1), None))
 
-        # the other vehicles go about their lives
-        t = at(n, 18, T.randint(0, 70))
-        if n in CASE_NIGHT.values():                      # four nights of ordinary work for the tow truck
-            early, evening, small_hours = TOW_TRUCK[case_id]
-            for a, b in (early, evening, (23, T.randint(8, 22)), small_hours):
-                start = at(n, a, b)
+        # the tow truck: goes out near midnight on almost a third of the nights, whether the buses connect or not
+        def tow(start, miles, lasts, noted=True):
+            job = T.choice(["tow", "breakdown", "lockout", "accident"])
+            name = T.choices(["C. Dugan", "Dugan", "Cal D."], [12, 3, 1])[0]
+            trips["DT-1"].append((name, start, start + lasts * MIN, miles, job if noted else None))
+            return start + lasts * MIN
+
+        if n in TOW_TRUCK:                           # nights of ordinary work
+            minute, lasts, miles = NEAR_MIDNIGHT[n]
+            tow(at(n, 23, minute), miles, lasts)
+            for a, b in TOW_TRUCK[n]:
                 miles = round(T.uniform(17, 26), 1)
-                end = start + round(miles * MILE / 42 * 60 + T.randint(30, 40)) * MIN
-                departures["DT-1"].append(("C. Dugan", start, end, miles, T.choice(["tow", "breakdown", "accident"])))
-            t = at(n, 29)
-        while t < at(n, 29):
-            miles = round(T.uniform(4, 26), 1)
-            end = t + round(miles * MILE / 42 * 60 + T.randint(18, 40)) * MIN
-            departures["DT-1"].append(("C. Dugan", t, end, miles, T.choice(["tow", "breakdown", "lockout", "accident"])))
-            t = end + T.randint(25, 200) * MIN
-        dusk = sunset(n)
-        start = dusk + T.randint(4, 14) * MIN
+                tow(at(n, a, b), miles, round(miles * MILE / 42 * 60 + T.randint(30, 40)))
+        else:
+            t = at(n, 18, T.randint(0, 70))
+            target = at(n, 23, T.randint(40, 59)) if n in late_tow else None
+            while t < at(n, 29):
+                if target and t + 102 * MIN > target:
+                    t, target = target, None
+                if n in IN_THE_GARAGE and at(n, 21, 45) < t < at(n, 24, 20):
+                    t = at(n, 24, T.randint(20, 60))
+                miles = round(T.uniform(4, 26), 1)
+                t = tow(t, miles, round(miles * MILE / 42 * 60 + T.randint(18, 40)), n in IN_THE_GARAGE or T.random() > 0.05)
+                t += T.randint(25, 200) * MIN
+                if target:
+                    t = min(t, target)
+        if T.random() < 0.5:
+            trips["DT-1"].append(("", at(n, 34), at(n, 40), round(T.uniform(3, 40), 1), None))
+
+        start = sunset(n) + T.randint(4, 14) * MIN
         if n == date(2024, 11, 3):
             start = at(n, 17, 52)
-        who = "L. Tate" if n.weekday() not in (1, 2) else "M. Osei"
-        departures["SP-4"].append((who, start, start + T.randint(48, 66) * MIN, round(T.uniform(14.2, 17.8), 1), "closing"))
+        name = T.choices(["L. Tate", "Tate"], [5, 1])[0] if n.weekday() not in (1, 2) else T.choices(["M. Osei", "Osei"], [5, 1])[0]
+        trips["SP-4"].append((name, start, start + T.randint(48, 66) * MIN, round(T.uniform(14.2, 17.8), 1), "closing"))
+        if case_id is None and T.random() < 0.45:
+            trips["SP-4"].append(("", at(n, 32), at(n, 38), round(T.uniform(1.5, 18.0), 1), None))
         for h, who in ((19, "D. Ruiz"), (23, "D. Ruiz"), (31, "P. Lyle")):
             start = at(n, h, T.randint(0, 9))
-            departures["SB-1"].append((who, start, start + T.randint(24, 33) * MIN, round(T.uniform(5.8, 6.6), 1), "staff"))
+            trips["SB-1"].append((who, start, start + T.randint(24, 33) * MIN, round(T.uniform(5.8, 6.6), 1), "staff"))
         start = at(n, 28, T.randint(20, 40))
-        departures["RL-3"].append(("H. Moss", start, start + T.randint(70, 95) * MIN, round(T.uniform(10.5, 13.0), 1), "delivery"))
+        trips["RL-3"].append(("H. Moss", start, start + T.randint(70, 95) * MIN, round(T.uniform(10.5, 13.0), 1), "delivery"))
+        if T.random() < 0.6:
+            trips["RL-3"].append(("", at(n, 33), at(n, 39), round(T.uniform(4, 30), 1), None))
+
+    # every now and then the car broke down far away, on the highway: whoever sorts the trips by miles sees the tow truck first
+    E, of_the_tow, fitting = random.Random(57), sorted(trips["DT-1"], key=lambda s: s[1]), []
+    for a, b in zip(of_the_tow, of_the_tow[1:]):
+        miles = round(E.uniform(44, 71), 1)
+        end = a[1] + round(miles * MILE / 75 * 60 + E.randint(30, 50)) * MIN
+        n = (a[1] - timedelta(hours=12)).date()
+        if a[4] and end + 20 * MIN < b[1] and not (n in told or n in TOW_TRUCK or n in IN_THE_GARAGE):
+            fitting.append((a, (a[0], a[1], end, miles, "tow")))
+    long_ones = dict(E.sample(fitting, 14))
+    trips["DT-1"] = [long_ones.get(s, s) for s in of_the_tow]
 
     rows = []
     odometer = {"HY-2": 41207.4, "DT-1": 118930.2, "SP-4": 60114.8, "SB-1": 87450.0, "RL-3": 73012.6}
     company = {e[3]: e[0] for e in texts.COMPANIES}
-    for vehicle, listed in departures.items():
+    for vehicle, listed in trips.items():
         o = odometer[vehicle]
         for who, start, end, miles, reason in sorted(listed, key=lambda s: s[1]):
-            rows.append((company[vehicle], vehicle, who, stamp(start), stamp(end), round(o, 1), round(o + miles, 1), reason))
+            if reason:
+                rows.append((company[vehicle], vehicle, who, stamp(start), stamp(end), round(o, 1), round(o + miles, 1), reason))
             o = round(o + miles, 1)
     rows.sort(key=lambda l: (l[3], l[1]))
-    return rows, slips, rides
+
+    # eleven numbers copied wrong, far from the nights that matter
+    def allowed(l):
+        n = (datetime.strptime(l[3], "%Y-%m-%d %H:%M") - timedelta(hours=12)).date()
+        if n in told or n in TOW_TRUCK or n in IN_THE_GARAGE:
+            return False
+        return l[1] == "DT-1" or l[1] == "HY-2" and l[3][11:13] in ("03", "05")
+
+    for vehicle, how_many in (("HY-2", 6), ("DT-1", 5)):
+        while how_many:
+            i = T.choice([i for i, l in enumerate(rows) if l[1] == vehicle and allowed(l)])
+            wrong = swap_neighbors(rows[i][6])
+            if wrong and wrong - rows[i][6] > 8:
+                rows[i] = (*rows[i][:6], wrong, rows[i][7])
+                how_many -= 1
+    return rows, slips, rides, not_noted
 
 
 def build_receipts(slips):
@@ -645,7 +862,7 @@ def build_receipts(slips):
          for d, v in (((2025, 1, 31, 22, 54), 17.20), ((2025, 2, 7, 22, 51), 17.20), ((2025, 2, 21, 22, 58), 18.45),
                       ((2025, 3, 7, 22, 49), 17.20), ((2025, 5, 16, 22, 55), 17.90), ((2025, 8, 15, 22, 52), 17.90))]
     r += [
-        ("Neal Hargrove", "Interstate Travel Stop", kimball, paper(2025, 5, 15, 23, 58), 11.35, "sandwich, large coffee", "credit card"),
+        ("Neal Hargrove", "Interstate Travel Stop", kimball, paper(2025, 5, 15, 23, 58), 11.35, "sandwich, large coffee, to go", "credit card"),
         ("Neal Hargrove", "Jasper Hardware", "Jasper, TN", paper(2025, 9, 8, 15, 12), 42.80, "filter, oil", "credit card"),
         ("Neal Hargrove", "Interstate Travel Stop", kimball, paper(2025, 9, 29, 13, 5), 9.80, "coffee, magazine", "cash"),
         ("Otis Grady", "St. Brendan Hospital Cafeteria", city, paper(2025, 8, 19, 23, 51), 6.75, "coffee, muffin", "debit card"),
@@ -653,7 +870,8 @@ def build_receipts(slips):
         ("Otis Grady", "Main Street Market", city, paper(2025, 8, 21, 10, 40), 23.10, "diapers, flowers", "debit card"),
         ("Grant Sewell", "Main Street Market", city, paper(2025, 9, 26, 18, 22), 31.05, "groceries", "credit card"),
         ("Grant Sewell", "Scenic Gas", city, paper(2025, 9, 27, 21, 52), 38.60, "gasoline, coffee", "credit card"),
-        ("Grant Sewell", "Downtown Library", city, paper(2025, 9, 29, 12, 10), 1.50, "copies, 6 pages", "cash"),
+        ("Grant Sewell", "County Register's Office", city, paper(2025, 9, 29, 9, 6), 9.00, "copy of partnership agreement, 6 pages", "cash"),
+        ("Trent Voss", "The Lamplighter", city, paper(2025, 9, 28, 2, 20), 96.00, "doorman's pay, 6:00 PM to 2:00 AM", "signed receipt"),
         ("Carol Ann Whitfield", "Cravens parking lot", city, paper(2024, 11, 3, 16, 41), 3.00, "day ticket", "credit card"),
         ("Dennis Rourke", "Main Street Market", city, paper(2025, 9, 27, 12, 48), 9.40, "lunch", "debit card"),
         ("Cal Dugan", "Broad 23 Gas", city, paper(2025, 2, 22, 1, 12), 61.00, "diesel", "credit card"),
@@ -667,19 +885,55 @@ def build_receipts(slips):
     for n, t, who in slips:
         if n >= date(2025, 8, 1):
             r.append(("Halloran Yards", "Broad 23 Gas", city, t, round(T.uniform(34, 57), 2), "gasoline, HY-2",
-                      f"company card, PIN of {who}"))
+                      f"company card, PIN {PIN[who]}"))
     r.sort(key=lambda x: (x[3], x[0]))
     return [(f"R{i:02d}", person, store, where, t.strftime("%m/%d/%Y %I:%M %p"), amount, items, how)
             for i, (person, store, where, t, amount, items, how) in enumerate(r, 1)]
 
 
+# ------------------------------------------------ what Kessler holds back -----
+WHOSE = {"Neal Hargrove": "117", "Otis Grady": "204"}
+
+
+def csv_of(columns, rows):
+    out = io.StringIO()
+    csv.writer(out, lineterminator="\n").writerows([columns, *rows])
+    return out.getvalue()
+
+
+def set_apart(vehicles, receipts):
+    """The database goes out with the names and the PINs covered. The rest goes into the sergeant's drawer."""
+    sheets = {}
+    for l in vehicles:
+        if l[1] == "HY-2":
+            n = (datetime.strptime(l[3], "%Y-%m-%d %H:%M") - timedelta(hours=12)).date()
+            sheets.setdefault(n, l[2])
+    in_the_open = [(*l[:2], "[covered]", *l[3:]) if l[1] in COVERED else l for l in vehicles]
+    fuel = [(r[0], r[4], r[7].split("PIN ")[1]) for r in receipts if "PIN " in r[7]]
+    kept = {c: [] for c in WHOSE.values()}
+    for r in receipts:                         # the lawyer covered everything, except the initials of whoever paid by card
+        if r[1] in WHOSE:
+            initials = ", cardholder " + " ".join(p[0] + "." for p in r[1].split()) if "card" in r[7] else ""
+            kept[WHOSE[r[1]]].append((r[0], f"guard, badge {WHOSE[r[1]]}", *r[2:7], r[7] + initials))
+    visible = [(*r[:7], re.sub(r"PIN \d+", "PIN [covered]", r[7])) for r in receipts if r[1] not in WHOSE]
+    columns = ["receipt", "person", "store", "city", "printed", "amount_usd", "items", "payment"]
+    drawer = locked.lock_everything(
+        csv_of(["sheet", "night", "badge"], [(f"H{i:03d}", n.strftime("%m/%d/%Y"), c) for i, (n, c) in enumerate(sorted(sheets.items()), 1)]),
+        csv_of(["receipt", "printed", "pin"], fuel),
+        {c: csv_of(columns, l) for c, l in kept.items()})
+    return in_the_open, visible, drawer
+
+
 # --------------------------------------------------------------- database -----
 def main():
     delay, last = build_trips()
-    cards, taps, _ = build_cards(delay)
+    cards, taps, owners = build_cards(delay)
+    last = erase_arrivals(last, taps)
+    cards, taps, *_ = spoil_cards(cards, taps, owners)
     house = next((la, lo) for name, _, _, la, lo in texts.PLACES if name == "Boone residence")
     calls, avoided = build_calls()
-    vehicles, slips, _ = build_vehicles()
+    vehicles, slips, *_ = build_vehicles()
+    vehicles, receipts, drawer = set_apart(vehicles, build_receipts(slips))
 
     tables = {
         "victims": ("case_id TEXT, name TEXT, age INTEGER, occupation TEXT, missing_on TEXT, found_on TEXT, "
@@ -708,7 +962,7 @@ def main():
         "vehicle_trips": ("company TEXT, vehicle TEXT, driver TEXT, left_at TEXT, returned_at TEXT, "
                           "odometer_out REAL, odometer_in REAL, reason TEXT", vehicles),
         "receipts": ("receipt TEXT, person TEXT, store TEXT, city TEXT, printed TEXT, amount_usd REAL, "
-                     "items TEXT, payment TEXT", build_receipts(slips)),
+                     "items TEXT, payment TEXT", receipts),
     }
     if os.path.exists(DATABASE):
         os.remove(DATABASE)
@@ -720,7 +974,9 @@ def main():
     con.commit()
     con.execute("VACUUM")
     con.close()
-    print("Calls that would have fallen in the area of the private security:", avoided)
+    with open(os.path.join(HERE, "kessler.dat"), "w", encoding="utf-8", newline="\n") as file:
+        file.write(drawer)
+    print("Night calls that would have fallen in the area of the private security:", avoided)
     print("Database ready:", DATABASE)
 
 

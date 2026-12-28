@@ -588,7 +588,7 @@ def monta_achados(casa):
 NOMES = ["Alan", "Bonnie", "Carl", "Dora", "Eddie", "Faye", "Gus", "Hazel", "Ian", "Joyce", "Kurt", "Lila", "Miles",
          "Nina", "Oscar", "Pearl", "Quincy", "Rhonda", "Seth", "Trudy", "Vince", "Wanda", "Yusuf", "Zoe", "Amir",
          "Celia", "Dwight", "Elena", "Felix", "Greta"]
-SOBRENOMES = ["Abbott", "Barlow", "Conner", "Dalton", "Easley", "Farrow", "Gibbs", "Hollis", "Ivey", "Jarvis",
+SOBRENOMES = ["Abbott", "Barlow", "Conner", "Dalton", "Easley", "Farrow", "Gibbs", "Lassiter", "Ivey", "Jarvis",
               "Keller", "Lowry", "Mercer", "Nolan", "Osborne", "Pickett", "Quill", "Ramos", "Sutter", "Thorne",
               "Upton", "Vaughn", "Weller", "Yates", "Zimmer", "Ashby", "Bristow", "Cortez", "Draper", "Ellison"]
 DESFECHOS = [("voltou por conta própria", 27), ("estava com parentes", 15), ("estava em um hospital", 9),
@@ -812,6 +812,17 @@ def monta_veiculos():
         saidas["RL-3"].append(("H. Moss", ini, ini + T.randint(70, 95) * MIN, round(T.uniform(10.5, 13.0), 1), "entrega"))
         if T.random() < 0.6:
             saidas["RL-3"].append(("", hora(n, 33), hora(n, 39), round(T.uniform(4, 30), 1), None))
+
+    # de vez em quando o carro parou longe, na estrada: quem ordena as saídas por milhas vê o guincho primeiro
+    E, do_guincho, cabem = random.Random(57), sorted(saidas["DT-1"], key=lambda s: s[1]), []
+    for a, b in zip(do_guincho, do_guincho[1:]):
+        milhas = round(E.uniform(44, 71), 1)
+        fim = a[1] + round(milhas * MILHA / 75 * 60 + E.randint(30, 50)) * MIN
+        n = (a[1] - timedelta(hours=12)).date()
+        if a[4] and fim + 20 * MIN < b[1] and not (n in contadas or n in GUINCHO or n in NA_GARAGEM):
+            cabem.append((a, (a[0], a[1], fim, milhas, "reboque")))
+    longos = dict(E.sample(cabem, 14))
+    saidas["DT-1"] = [longos.get(s, s) for s in do_guincho]
 
     linhas = []
     odometro = {"HY-2": 41207.4, "DT-1": 118930.2, "SP-4": 60114.8, "SB-1": 87450.0, "RL-3": 73012.6}

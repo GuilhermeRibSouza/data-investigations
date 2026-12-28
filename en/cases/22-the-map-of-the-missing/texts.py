@@ -66,7 +66,7 @@ PLACES = [
 COMPANIES = [
     ("Halloran Yards", "container yard, with its own security", "Halloran Yards", "HY-2",
      "white pickup, amber light bar on the roof",
-     "one sheet per night, already printed with the name on the schedule; the guard fills in time and odometer"),
+     "one sheet per night, with time, odometer and reason; the name of whoever drove came covered"),
     ("Dugan Towing", "towing", "Dugan Towing", "DT-1",
      "white tow truck, amber light bar on the roof",
      "driver's notebook, with time, odometer and type of job"),
@@ -74,9 +74,9 @@ COMPANIES = [
      "white pickup, amber light bar on the roof",
      "closing form for the parking lots"),
     ("St. Brendan Hospital", "staff van", "St. Brendan Hospital", "SB-1",
-     "blue van, with the name of the hospital", "shift spreadsheet"),
+     "blue van, with the name of the hospital", "shift spreadsheet; the name of whoever drove came covered"),
     ("River City Linen", "bed linen delivery", "River City Linen", "RL-3",
-     "white van, no light on the roof", "delivery log"),
+     "white van, no light on the roof", "delivery log; the name of whoever drove came covered"),
 ]
 
 # (taken on, person, role, text)
@@ -85,8 +85,9 @@ STATEMENTS = [
      "Marcus has washed hospital sheets for nine years. He gets off at eleven, gets home a little after "
      "midnight, eats standing up, at the sink, and asks me about my class. On Thursday I woke up at three in the "
      "morning and the plate was still covered. He never wore a watch: he said the bus was his watch. On that "
-     "lanyard around his neck he always keeps two things together, his ID badge and his bus card. The card ends in "
-     "0619, and we got married on a June 19. He showed it to everybody, as if the machine had guessed."),
+     "lanyard around his neck he always keeps two things together, his ID badge and his bus card. We got married on "
+     "Juneteenth, and the last four numbers on the card are that date. He showed it to everybody, as if the machine "
+     "had guessed."),
     ("2024-08-16", "Rosa Delgado", "worked with Marcus in the hospital laundry",
      "We left together on Wednesday, same as always. I have a car, he doesn't. I drove past him at ten past eleven: "
      "he was at the stop, under the whale, swinging his lanyard, and he waved me on, everything was fine. I offered "
@@ -95,13 +96,12 @@ STATEMENTS = [
     ("2024-11-04", "Robert Whitfield", "husband of Carol Ann Whitfield",
      "Every Sunday, from spring until it gets cold, Carol goes up to watch the evening come down on that rock that "
      "faces west. I have a bad knee, so I stay. She starts out at four thirty, sits up there until six sharp and is "
-     "back at the car by seven, with light to spare. Thirty-one years of teaching: she does everything by the clock. "
+     "back at the car by seven, with light to spare. Thirty-one years of teaching, and she never got anywhere late. "
      "Yesterday she left at the same time as always. At eight I called the park."),
     ("2024-11-05", "Dana Pruitt", "park ranger",
      "We found her around ten in the morning, below a narrow stretch of the bluff trail, maybe twenty-five feet down. "
-     "Wet leaves on the edge and one long boot scrape in the dirt. Only her footprints, and none beside them. She had "
-     "no flashlight. Every year somebody gets lost in this same week. I've already asked for a sign: people set their "
-     "clocks at home and don't set their hike."),
+     "Wet leaves on the edge. Footprints up there, you get everybody's. Her husband said she'd been going up for "
+     "years and knew the trail better than I do. Could be. I don't like it when it's the ones who know it that die."),
     ("2025-02-23", "Brianna Cole", "shared an apartment with Hannah Boyd",
      "On Friday, at eleven forty-four at night, she texted me: 'got a ride, wait up for me'. I waited until three. She "
      "didn't say whose ride it was, and I figured it was somebody from the restaurant. Hannah moved here on the first "
@@ -113,14 +113,13 @@ STATEMENTS = [
      "away. I saw her get on, I saw her sit by the window. Nobody followed that bus. I would have seen it: the street "
      "was empty."),
     ("2025-03-09", "Megan Ortiz", "found Hannah Boyd",
-     "I run up there on Sundays. I stopped to tie my shoe and saw the backpack. It was about fifteen steps from the "
-     "road, it wasn't even really on the trail. I remember thinking that whoever left it there didn't feel like "
-     "walking much."),
+     "I run up there on Sundays. I stopped to tie my shoe and saw the backpack, about fifteen steps from the road. I "
+     "thought somebody had forgotten it. I actually picked it up by the strap."),
     ("2025-05-18", "Monica Okafor", "sister of Denise Okafor, lives in Nashville",
      "I was doing the dishes, at home, with the clock on the stove right in front of me: ten forty-six at night, "
-     "Thursday. The text said: 'Got stranded again. Found a ride, I'll call you tomorrow.' I answered with a heart, "
-     "and she never saw the heart. Denise kept count of everything, her money and her time. She even picked her own "
-     "bus card: the one that ended in 0707, because that's her birthday."),
+     "Thursday. The text said: 'Stranded again. Found a ride, I'll call you tomorrow.' I answered with a heart, "
+     "and she never saw the heart. Denise kept count of everything, her money and her days. She even picked her bus "
+     "card by the last four numbers, which were her birthday: three days after the Fourth of July."),
     ("2025-05-19", "Tasha Reed", "worked with Denise at the call center",
      "Our shift ends at ten forty-five. That Thursday we went down together and stood talking at the door of the old "
      "piano factory until her bus showed up. It was the last one, and it comes by there before eleven. She got on, I "
@@ -129,129 +128,124 @@ STATEMENTS = [
      "I did the midnight round for Wednesday the 20th and wrote it in the log: front desk relieved, all in order. "
      "Peter had already been gone about forty minutes. He went past me through the revolving door, wished me a night "
      "with no guests and walked to the stop on the corner, with that book under his arm. That was the last time I saw "
-     "Peter. Wednesday the 20th: it's there in my own handwriting."),
+     "Peter."),
     ("2025-08-22", "Ingrid Lindqvist", "daughter of Peter Lindqvist",
      "My father works the front desk from three to eleven, Monday to Friday. He hasn't driven since his eye surgery. "
      "The hotel gives its employees their bus card, and he used to joke that it was the only benefit that was never "
      "late. We have breakfast together every Wednesday, at his place. This Wednesday I knocked and nobody opened. The "
      "bed was made, and the cat was hungry."),
-    ("2025-10-04", "Grant Sewell", "business partner of Dennis Rourke",
-     "We closed the store at seven, on Saturday. Dennis stayed to count the register, I went straight home and didn't "
-     "go out again. It's obviously the same man: the same mountain, the same way of doing it, and he took Dennis's "
-     "watch, like he took the others'. I just want this guy caught before the next one."),
+    ("2025-10-04", "Nell Dunaway", "owns the bakery next to Dennis's store",
+     "The metal shutter came down at seven, like every Saturday, and the light in the back stayed on. At ten, when I "
+     "left, it was still on, and his pickup was in its spot. On Sunday too. I figured he forgot. You always figure the "
+     "person forgot."),
     ("2025-10-05", "Kelly Rourke", "daughter of Dennis Rourke",
-     "My father slept with his watch on. It was my grandfather's. The bus? He'd had a pickup since he was sixteen, I "
-     "don't think he ever set foot on one. The pickup was still at the store, locked. He and Grant had been fighting "
-     "over the partnership: by the contract, if one of them dies, the other one keeps the whole store. My father "
-     "wanted to undo that. They were going to sign on Monday."),
+     "I talked to him on Saturday, at seven thirty. He was still at the store, waiting for a supplier from Atlanta, the "
+     "kind that collects even on a Sunday. My father slept with his watch on. It was my grandfather's. He doesn't go to "
+     "the corner without his pickup, but it was left there, locked, and nobody can tell me why. It was a bad year. In "
+     "August he let Trent go, and Trent yelled at him in front of the customers."),
+    ("2025-10-07", "Trent Voss", "used to work for Dennis Rourke",
+     "He fired me, and I said things I shouldn't have. I said he'd be sorry, and there were people listening. The "
+     "Saturday he disappeared I was at the door of the Lamplighter, checking IDs. That's what I do now. Go ahead and "
+     "ask."),
     ("2025-10-10", "Rev. Amos Tully", "reverend in Highland Park",
      "Everyone who goes missing in this city gets their name on the board at the entrance of my church. There were "
      "sixty-six in eighteen months. I erased sixty, because they came back: an argument, a debt, a hospital, some "
-     "shame. The paper only prints the six. When somebody tells you the six are alike, ask them: alike compared to "
-     "whom?"),
+     "shame. The paper only prints the other six, always together, always in the same order."),
     ("2025-10-12", "Ray Colley", "phoned the tip line from Knoxville",
      "It was me. All six. I went up there with them and I kept the watches. They're all put away, I just don't "
      "remember where. Go ahead and write down my name, it's with two L's."),
     ("2025-10-13", "Olivia Tran", "called the tip line",
-     "It was Halloween night last year, and I was dressed as a bee, which doesn't help. I got off at the end of the "
-     "line and there were no more buses. A white pickup pulled over, with a yellow light on the roof. The man said "
-     "nobody else comes by at that hour, and that he'd drop me at home. He was polite. It was the politeness that "
-     "scared me. I called my sister right in front of him, and he left."),
+     "It was Halloween night last year, and I was dressed as a bee, which doesn't help. I got off the bus and there "
+     "wasn't another one. Something big pulled over, white or silver, with a yellow light on top, and the man said he'd "
+     "drop me at home. He was polite. It was the politeness that scared me. I called my sister right in front of him, "
+     "and he left."),
     ("2025-10-14", "Ben Castellano", "called the tip line",
-     "The night before Thanksgiving, last year, me with a pie in my lap. The kiosk was already closed. A guy in a dark "
-     "jacket, with something embroidered on the chest, pulled up in his pickup and asked which way I was headed. He "
-     "looked at the pie, he looked at me, I'm six foot five, and he said: 'You'll manage on foot.' I did. But then why "
-     "did he stop?"),
+     "The night before Thanksgiving, last year, me with a pie in my lap and no bus. A guy in a cap pulled up in his "
+     "pickup and asked which way I was headed. Gray, I think. It was dark. He looked at the pie, he looked at me, I'm "
+     "six foot five, and he said: 'You'll manage on foot.' I did. But then why did he stop?"),
     ("2025-10-14", "Ruth Ann Mabry", "called the tip line",
-     "It was the Sunday we set the clocks forward, this year. I got mixed up with the time, of course, and was left "
-     "stranded. The young man in the pickup said: 'Nobody else comes by at this hour, ma'am.' I told him I was waiting "
-     "for my son-in-law. I don't have a son-in-law. I'm seventy-one years old and I can still tell a lie."),
+     "It was the Sunday we set the clocks forward, this year. I was left stranded. The young man in the pickup said: "
+     "'Nobody else comes by at this hour, ma'am.' I told him I was waiting for my son-in-law. I don't have a "
+     "son-in-law. I'm seventy-one years old and I can still tell a lie."),
     ("2025-10-15", "Priya Raman", "called the tip line",
-     "People are speaking ill of a decent man. On June 12 I got stranded, late at night, and a security guard in a "
-     "white pickup took me all the way to my door, in Lookout Valley, and waited until I turned the light on. He "
+     "People are speaking ill of a decent man. On June 12 I got stranded, late at night, and a gray-haired gentleman in "
+     "a white pickup took me all the way to my door, in Lookout Valley, and waited until I turned the light on. He "
      "wouldn't take any money. If everybody were like that, this would be a different city."),
     ("2025-10-16", "Jerome Fields", "called the tip line",
-     "Easter Sunday, me in my suit. I waited alone, with containers stacked up behind me and the freeway humming. A "
-     "white pickup went by, turned around and went by again, slowly. It didn't stop. I went home on foot, looking over "
-     "my shoulder. The week after that I bought a car."),
+     "Easter Sunday, me in my suit. I waited alone, with the freeway humming. A white pickup went by, turned around and "
+     "went by again, slowly. It didn't stop. I went home on foot, looking over my shoulder. The week after that I bought "
+     "a car."),
     ("2025-10-17", "Kayla Brooks", "called the tip line",
-     "It was the night before the Fourth of July, people were already setting off fireworks. He stopped and asked "
-     "which way I was going. I said my boyfriend was on his way on his motorcycle, and he wanted to know my "
-     "boyfriend's name. Who asks that? I made up a name. He didn't leave: he stayed there with me, engine running, "
-     "until I pretended to answer my phone."),
+     "It was the night before the Fourth of July, people were already setting off fireworks. A pickup stopped, with a "
+     "chain swinging in the back, and he asked which way I was going. I said my boyfriend was on his way on his "
+     "motorcycle, and he wanted to know my boyfriend's name. Who asks that? I made up a name. He didn't leave: he stayed "
+     "there with me, engine running, until I pretended to answer my phone."),
     ("2025-10-18", "Curtis Bell", "called the tip line",
-     "I was on the bus with the woman from the call center, the night she disappeared. We got off at the end of the "
-     "line, three of us stranded. I live close by and I walked; so did the other fellow. She stayed under the light, "
-     "doing something on her phone. When I turned the corner, I heard an engine start. For five months I told myself I "
-     "hadn't heard anything."),
+     "I was on the bus with the woman from the call center, the night she disappeared. We got off at the same stop, "
+     "three of us on foot. I live close by and I walked; so did the other fellow. She stayed under the light, doing "
+     "something on her phone. For five months I told myself I hadn't seen anything. And I didn't. I just heard an engine "
+     "start."),
+    ("2025-10-19", "Wendy Sparks", "called the tip line",
+     "It was Labor Day, this year. I went down to take out the trash, in my pajamas. A blue van stopped, the driver "
+     "opened the door and asked if I was going to the laundry. I said no. He said sorry and left. I kept thinking about "
+     "that young man who washed sheets."),
     ("2025-10-20", "Gladys Moreau", "neighbor of Walter Boone",
      "He leaves the house while it's still dark and comes back with things in his pockets. And in the small hours, more "
-     "than once, I saw headlights on the road: a light-colored pickup, with a yellow light on top, going up slowly. I'm "
-     "not saying it's him. I'm saying I haven't slept well since last year."),
+     "than once, I saw headlights on the road, going up slowly, like somebody who doesn't want to wake anyone. I'm not "
+     "saying it's him. I'm saying I haven't slept well since last year."),
+    ("2025-10-21", "Dale Purvis", "called the tip line",
+     "It was Super Bowl Sunday, this year. I left my brother-in-law's place, got stranded, and a white pickup offered me "
+     "a ride. It had a yellow light, that much I remember. I'd been drinking, so don't ask me what time it was. I said "
+     "thanks and walked, which was better for everybody."),
     ("2025-10-22", "Madame Celeste", "psychic, called the tip line",
      "I dreamed of still water and of the letter W. The first reading is free for the police."),
-    ("2025-10-28", "Victor Halloran", "owner of Halloran Yards",
-     "The yard is private property, and our security takes care of it and of everything around it, from the freeway to "
-     "the creek. Whatever happens there, my men handle it. It's been that way since my father. The camera at the gate "
-     "records over itself every thirty days, so I can't help you with dates. The truck sheets and the fuel receipts for "
-     "the last three months I've already sent. Nobody has told me what they're for."),
     ("2025-10-28", "Cal Dugan", "tow truck driver",
-     "My truck is white and it has a yellow light, yes. Since June half the city has been giving me dirty looks over "
-     "it. I drive at night because at night is when cars break down. It's all in the notebook: time, mileage and job. "
-     "You can take the notebook."),
-    ("2025-10-29", "Neal Hargrove", "night guard, Halloran Yards",
-     "Wednesday to Sunday, from nine thirty at night to six. I look after the gate, the yard and the sidewalk. After "
-     "eleven nobody else comes by here, the stop is empty. You asked me about the night of the woman from the call "
-     "center, and that one I can answer, because I keep my receipts for taxes. I went out to dinner, which I'm entitled "
-     "to, and at eleven fifty-eight I was in Kimball, paying the check. That's twenty-seven miles. The other nights I "
-     "don't remember."),
-    ("2025-10-29", "Otis Grady", "night guard, Halloran Yards",
-     "I do Mondays and Tuesdays. Neal does the rest of the week: he's from Jasper, he likes the night. The truck sheet "
-     "comes already printed with the name of whoever is on the schedule, and we just fill in the time and the odometer. "
-     "In August I became a grandfather: it's a girl, seven pounds and one ounce. Want to see the picture?"),
+     "White truck, yellow light: I've been pulled over twice since you people opened that tip line. I drive at night "
+     "because at night is when cars break down, and at midnight the bars empty out. It's all in the notebook: time, "
+     "mileage and job. When I forget to write it down, I forget. You can take it, just give it back, it has customers' "
+     "phone numbers in it."),
+    ("2025-10-29", "Det. Carla Simms", "task force, note on the companies",
+     "Five companies have a vehicle on the street after sunset, and all five handed over their records. I talked to the "
+     "nine people who drive. Nobody saw anything, everybody was polite, and the only argument was over my parking spot. "
+     "You have the papers. I didn't have time to read them."),
     ("2025-10-30", "Walter Boone", "lives on the mountainside",
      "I find things. A glove, a key, a set of dentures once. I've been walking up there at six in the morning with "
      "Biscuit for eleven years, and I hand it all in at the park station, with the day and the time. Two of those "
      "bodies, I'm the one who found them, yes. Who else was going to? The night of the young woman from the smokehouse "
      "I was in Kimball, like every Friday: soup, pecan pie and Patty telling me about her granddaughter. I keep the "
-     "receipts in a shoebox. I gave them to the investigator. He looked at the time and smiled."),
+     "receipts in a shoebox. I gave them to the investigator."),
     ("2025-10-30", "Leon Tate", "trail maintenance",
-     "I close the parking lots when the sun goes down, and the time changes every day. The Sunday the teacher went "
-     "missing I got to Cravens at ten past six. It was already dark, and there was only one car, a green Subaru. I left "
-     "the notice on the windshield and the gate open, which is what the manual says to do. I should have waited."),
-    ("2025-10-31", "June Albright", "owner of the coffee kiosk",
-     "I've been selling coffee on that sidewalk since the stop has been there. I close at eleven fifteen, catch the last "
-     "bus and go home. What happens after that I don't know, and I didn't see anything. People leave everything behind: "
-     "umbrellas, lunch boxes, cards. It goes in a cigar box, in the guard booth. This year, on the first Saturday of "
-     "March, my card was down to zero and I was short on money, and I was given one from the box, with a balance on it. "
-     "I used it until it ran out. Is that a crime?"),
+     "I close the parking lots when the sun goes down. The Sunday the teacher went missing I got to Cravens at ten past "
+     "six, and there was only one car, a green Subaru. I left the notice on the windshield and the gate open, which is "
+     "what the manual says to do. I should have waited."),
+    ("2025-10-31", "June Albright", "owner of a coffee kiosk",
+     "I've been selling coffee and newspapers on the sidewalk for twenty-two years, Monday to Saturday. Nobody buys the "
+     "newspaper anymore. I close at eleven fifteen and take the bus home. They brought me the photos and asked if I knew "
+     "anybody. I see two hundred people a day, hon, and I look at the hands, because that's where the money is."),
     ("2025-11-03", "Edna Marsh", "supervisor at the 911 call center",
-     "Twenty-nine years answering the phone in this city. You want to know what a neighborhood is like? Look at what it "
-     "complains about. One calls over a dog, another one over a gunshot, and where nobody lives it's the alarm that "
-     "calls. Every place that people pass through complains about something. The pastor says there are no complaints in "
-     "paradise. Well, in twenty-nine years, detective, I have never taken a call from paradise. Think about what that "
-     "means. It isn't what the pastor thinks."),
+     "Twenty-nine years answering the phone in this city. Every neighborhood complains in its own way: one calls over a "
+     "dog, another one over a gunshot, and where nobody lives it's the alarm that calls. The reverend says there are no "
+     "complaints in paradise. Could be. In twenty-nine years, detective, I have never taken a call from up there."),
     ("2025-11-05", "Renata Prado", "night coordinator, Scenic City Transit",
      "I came from Belo Horizonte, in Brazil, eleven years ago, and I've coordinated the night since 2021. There are five "
-     "lines, and each one has its last trip. The rule is an old one: the last bus leaves on time, with or without "
-     "whoever was about to arrive. I've already written three memos asking for five minutes of tolerance. I sent you the "
-     "spreadsheet with the last trips of every line, scheduled and actual, and the card taps."),
+     "lines. I've already written three memos about the night, and nobody answered. I sent you what you asked for: the "
+     "card taps and the spreadsheet with the last trips. They came out of the system just as they are. Nobody here has "
+     "time to check them."),
     ("2025-11-05", "Lorraine Pike", "night bus driver",
      "When the freight train blocks the crossing, I turn off the engine and count cars. The passengers look at their "
-     "watches and don't talk to me. I know what they're thinking. I'm thinking it too, and there's nothing I can do."),
+     "watches and don't talk to me. There's nothing I can do. I'm looking too."),
     ("2025-11-06", "Patty Rowe", "waitress in Kimball",
-     "Walter? Corner stool, every Friday God sends. He gets here around nine thirty, when the room calms down, and he "
-     "doesn't get up until I start flipping the chairs. The kitchen closes at eleven, and he pays a few minutes before "
-     "that, so I don't have to open the register again. That Friday in February he brought a jar of honey for my "
-     "granddaughter, whose birthday is on the 21st. Your colleague said he'd call me at eight and he called at seven, me "
-     "still in my shower cap. That's a detective in a hurry for you."),
+     "Walter? Corner stool, every Friday God sends. He gets here when the room calms down, and he doesn't get up until I "
+     "start flipping the chairs. The kitchen closes at eleven, and he pays a few minutes before that, so I don't have to "
+     "open the register again. That Friday in February he brought a jar of honey for my granddaughter, whose birthday is "
+     "on the 21st."),
     ("2025-11-07", "Dr. Helen Zhou", "medical examiner",
-     "The causes, in order of date: undetermined, trauma, asphyxia, undetermined, trauma, asphyxia. Don't draw anything "
-     "with that. Almost all of them spent days out in the open, and 'undetermined' is the lack of an answer, it isn't an "
-     "answer. And take a look at the shoes."),
+     "The causes, in order of date: undetermined, trauma, asphyxia, undetermined, trauma, asphyxia. Almost all of them "
+     "spent days out in the open, and 'undetermined' is the lack of an answer, it isn't an answer. I won't sign off on "
+     "more than that."),
     ("2025-11-10", "Tess Calloway", "reporter at the Chattanooga Ledger",
-     "I published what I had. The map was mine, the six months of work were mine. About the watches, I had one source. "
-     "One. I'd rather not talk about it anymore."),
+     "I published what I had. The map was mine, the six months of work were mine. The source is somebody I've known for "
+     "years, and I'm not giving you a name."),
     ("2025-11-12", "Det. Paul Renner", "task force, memo for the press conference",
      "Six bodies, one mountainside. The center of the six points falls less than a hundred meters from the house of "
      "Walter Boone, 63, who lives alone and drives a blue Buick. He found two of the bodies. Five of the six victims "
@@ -283,7 +277,8 @@ NEWS = [
      "City hall is discussing closing the trails at night."),
     ("2025-10-03", "Sixth death pushes city to the limit",
      "Dennis Rourke, 47, owner of a hardware store in Brainerd, was found on Thursday. The county has set up a task "
-     "force. Police will not comment on what was found with the bodies."),
+     "force. Police will not comment on what was found with the bodies. The store remains open: under the contract, "
+     "his share passes in full to his partner."),
     ("2025-10-19", "Who is the man with the dog?",
      "He lives alone in the middle of the map and found two of the six bodies. Neighbors say he goes out before dawn. The "
      "Ledger has learned that the task force has already questioned him twice. When contacted, he asked the reporter "

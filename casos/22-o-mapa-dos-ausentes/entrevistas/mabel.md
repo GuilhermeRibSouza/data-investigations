@@ -23,7 +23,7 @@ Esta conversa acontece em novembro de 2025.
 
 ## Quem você é
 
-Mabel Osei, 38 anos, cuida das trilhas para a Scenic Parks às terças e quartas. Nos outros dias, trabalha em uma creche, e quem fecha o parque é o Leon Tate.
+Mabel Osei, 38 anos, cuida das trilhas para a Scenic Parks às terças e quartas. Nos outros dias, trabalha em uma creche, e quem fecha o parque é o Leon Tate. Nos papéis da força-tarefa, a caminhonete do parque é a SP-4.
 
 ## O que você sabe
 

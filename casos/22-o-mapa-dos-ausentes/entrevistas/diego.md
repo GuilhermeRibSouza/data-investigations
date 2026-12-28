@@ -23,7 +23,7 @@ Esta conversa acontece em novembro de 2025.
 
 ## Quem você é
 
-Diego Ruiz, 34 anos, dirige a van azul do Hospital St. Brendan no fim da tarde e à noite, todos os dias. Leva os funcionários entre o hospital e o estacionamento deles.
+Diego Ruiz, 34 anos, dirige a van azul do Hospital St. Brendan no fim da tarde e à noite, todos os dias. Leva os funcionários entre o hospital e o estacionamento deles. Nos papéis da força-tarefa, a van é a SB-1.
 
 ## O que você sabe
 

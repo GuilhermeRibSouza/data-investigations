@@ -163,4 +163,4 @@ Quando terminar, compare com o [gabarito.md](gabarito.md).
 
 ---
 
-Mapa: ruas, trilhas e rios © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), sob a licença ODbL. As coordenadas das tabelas foram sorteadas ou escolhidas sobre esse mapa, e o `base_mapa.json` é um recorte dele.
+Mapa: ruas, trilhas e rios © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), sob a licença ODbL. As coordenadas das tabelas foram sorteadas ou escolhidas sobre esse mapa, e o `base_mapa.json` é um recorte dele. Nesse arquivo as ruas se cruzam sem ter um ponto em comum: ele serve para desenhar, e não para calcular caminho por rua.
